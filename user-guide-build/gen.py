@@ -7,7 +7,7 @@ ORANGE = "#f28c28"; SOFT = "#f3f8f8"; LINE = "#dfe7ea"; MUTED = "#5a6b72"
 INK = "#14232b"; MINT = "#e9f7f0"; WARM = "#fff4e8"; LILAC = "#f1eafa"; PURPLE = "#4b2f7a"
 FONT = "Inter"
 IMG = "https://raw.githubusercontent.com/toothdoc17-ui/katahdin-dental/main/guide/"
-NEW = "https://raw.githubusercontent.com/toothdoc17-ui/toothdoc17-ui.github.io/b3c8c42adbf93c8ffd5a5486ce6ab120a75e0a9e/user-guide-build/img/"
+NEW = "https://raw.githubusercontent.com/toothdoc17-ui/toothdoc17-ui.github.io/9132b766cd70448a51b2a046a07fc5318d3020be/user-guide-build/img/"
 ICON = "https://toothdoc17-ui.github.io/assets/katahdin-icon.jpg"
 
 out = []
@@ -237,7 +237,7 @@ table(["Row", "When it shows"], [
     ["Cue Card Detail", "Advanced, Moderate or Simple, for Acadia TMD and airway visits."],
     ["Sleep Apnea Diagnosed?", "For Acadia TMD and airway visits. \"No\" adds the assistant screen with STOP-BANG."],
 ], widths=["32%", "68%"])
-shot("353-doctor-prefs.png", 400, 250, "Doctor Preferences, saved to each doctor's account.")
+shot(NEW + "354-doctor-prefs.png", 300, 278, "Doctor Preferences, saved to each doctor's account.")
 h2("Main page")
 table(["Setting", "What it does"], [
     ["Date of Service", "Today, unless you are writing up an earlier visit."],
@@ -344,11 +344,11 @@ callout("Where everything is saved", ["Each recording, transcript and chart note
 
 # Chart Tools
 section("+", "Chart Tools", "Every tool, one tap away (side menu)", color=TEAL)
-shot("353-chart-tools.png", 380, 244, "Chart Tools.")
+shot(NEW + "354-chart-tools.png", 300, 323, "Chart Tools.")
 p("Tap Chart Tools in the side menu to see every tool as a card: Dental Sherpa, Digital Sticky Note Vault, Echo Document List, PIE Sheets for Patients, Perio Chart by Voice, Add to an Earlier Note, Dental Auxiliaries and the Dental Analogies Guide. Each opens in its own pop-up over the recorder.")
 
 def perio():
-    shot("07-perio-chart.png", 330, 275, "Perio Chart by Voice.")
+    shot(NEW + "354-perio.png", 400, 250, "Perio Chart by Voice.")
     steps([
         "Enter the patient and the **Missing teeth** (type or use the mic).",
         "Tap **Start Charting** and call depths in order, three per tooth: upper facial #1 to #16, upper lingual #16 to #1, lower facial #32 to #17, lower lingual #17 to #32. Missing teeth are skipped.",
@@ -358,7 +358,7 @@ def perio():
 card("Perio Chart by Voice", "Chart Tool", perio, edge=DGREEN)
 
 def sherpa():
-    shot("08-dental-sherpa.png", 330, 275, "Dental Sherpa home.")
+    shot(NEW + "354-sherpa.png", 400, 250, "Dental Sherpa home.")
     p("Dental Sherpa turns an exam into a patient-ready Diagnostic and Treatment Strategy Report with a phased treatment plan. It opens with The Treatment Planning Climb: six base camps from the patient's first visit to the start of treatment. Every strategy lists its risks, benefits and alternatives, so the informed-consent conversation is documented, not just spoken.")
     steps([
         "**New Patient Case:** build the Problem List by typing or pasting, tapping teeth on the odontogram (or reading a photo or screenshot of it), speaking, uploading a file, or ticking Problem List Cues. **Organize the Problem List** sorts it and fills Case Details. **Load example** fills a fictitious sample case.",
