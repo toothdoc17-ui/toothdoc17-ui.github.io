@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Katahdin Doctor Logins (Admin)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f3f6f4;color:#0f2a20}
+header{background:linear-gradient(90deg,#2fc484,#f28c28);padding:18px 24px;color:#0f2a20}
+header h1{margin:0;font-size:1.35rem}header p{margin:4px 0 0;font-size:.9rem}
+main{max-width:860px;margin:24px auto;padding:0 16px;display:grid;gap:18px}
+.card{background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 6px 24px rgba(15,42,32,.08);border:1px solid #dfe9e3}
+.card h2{margin:0 0 6px;font-size:1.1rem}.card p.s{margin:0 0 14px;color:#4b5e55;font-size:.9rem;line-height:1.5}
+label{display:block;font-size:.82rem;font-weight:600;margin:10px 0 4px;color:#2b4a3c}
+input,select{width:100%;padding:10px 12px;border:1.5px solid #cfdcd5;border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus{outline:none;border-color:#2fc484;box-shadow:0 0 0 3px rgba(47,196,132,.18)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:620px){.row{grid-template-columns:1fr}}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:.9rem}.chk input{width:auto}
+.btn{border:0;border-radius:999px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer;color:#0f2a20;background:linear-gradient(90deg,#2fc484,#f28c28);background-origin:border-box;margin-top:14px}
+.btn.line{background:#fff;border:1.5px solid #f28c28;color:#8a4a10}.btn.sm{padding:6px 12px;font-size:.8rem;margin:0 4px 0 0}
+.btn:disabled{opacity:.55;cursor:default}
+.msg{margin-top:10px;font-size:.88rem;min-height:1.2em}.msg.err{color:#b4321f}.msg.ok{color:#1a7f52}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th{text-align:left;background:#0f3b4c;color:#fff;padding:8px 10px;font-weight:600}
+td{padding:8px 10px;border-bottom:1px solid #e6eee9;vertical-align:middle}tr.edit td{background:#fbf7f1}
+.tag{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:#fff1e3;color:#8a4a10}
+.note{font-size:.82rem;color:#4b5e55;line-height:1.5}[hidden]{display:none!important}
+</style></head><body>
+<header><h1>Katahdin Doctor Logins</h1><p>Admin page. Create each doctor's username and starting password, reset forgotten passwords, or remove a login.</p></header>
+<main>
+<section class="card" id="gate">
+  <h2>Admin Password</h2>
+  <p class="s">Type the admin password you saved in the uploader's Script Properties (KAT_ADMIN_PASSWORD). It is only kept on this page until you close it.</p>
+  <form id="gateF"><input id="adm" type="password" autocomplete="current-password" placeholder="Admin password"><button class="btn" id="gateGo">Open</button></form>
+  <div class="msg" id="gateMsg"></div>
+</section>
+<section class="card" id="list" hidden>
+  <h2>Doctor Logins</h2>
+  <p class="s">Doctors sign in on the Katahdin front page. Their settings follow their login to any computer. Login is on once at least one doctor is listed here.</p>
+  <table><thead><tr><th>Username</th><th>Doctor</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="msg" id="listMsg"></div>
+</section>
+<section class="card" id="add" hidden>
+  <h2>Add a Doctor Login</h2>
+  <form id="addF">
+    <div class="row">
+      <div><label for="aUser">Username</label><input id="aUser" autocomplete="off" placeholder="e.g. droy"></div>
+      <div><label for="aDoc">Doctor</label><select id="aDoc"><option value="">Pick the doctor&hellip;</option><option value="nick">Dr. Roy</option><option value="stalker">Dr. Stalker</option><option value="greenbaum">Dr. Greenbaum</option><option value="birde">Dr. Birde</option><option value="leverett">Dr. Leverett</option><option value="mender">Dr. Mender</option><option value="neil">Dr. Neil</option><option value="birchfield">Dr. Birchfield</option><option value="chang">Dr. Chang</option><option value="craig">Dr. Craig</option><option value="ding">Dr. Ding</option><option value="hicks">Dr. Hicks</option><option value="glinko">Dr. Glinko</option><option value="regan">Dr. Reagan</option><option value="phillips">Dr. Phillips</option><option value="labonte">Dr. Labonte</option></select></div>
+    </div>
+    <label for="aPass">Starting password (at least 8 characters)</label><input id="aPass" type="password" autocomplete="new-password">
+    <label class="chk"><input type="checkbox" id="aMust" checked> Ask the doctor to choose their own password at first sign-in</label>
+    <button class="btn" id="addGo">Add Login</button>
+  </form>
+  <div class="msg" id="addMsg"></div>
+  <p class="note">Give the doctor their username and starting password in person or by phone. Passwords are stored scrambled; nobody, including you, can read them back. This is a beta login, to be replaced by Google sign-in with the Google Cloud move.</p>
+</section>
+</main>
+<script>
+// Katahdin beta login client (Dec 20 2026). Shared by the suite front page and the admin page.
+// __API__ and __TOKEN__ are filled in by the website build (same values as the recorder's shim.js).
+(function(){
+  var API = "https://script.google.com/macros/s/AKfycbzTBjYvJ9Nu6vHzhOjq6pP6naWnf649UWnvR4kGEnm2g-CIzV5pQNm5Dc6GQOfh9M7E/exec", TOKEN = "nbMeq3mhSieXcLKpYIWZLijd";
+  var ready = API.indexOf("__") !== 0 && TOKEN.indexOf("__") !== 0;
+  async function call(action, payload){
+    if (!ready) throw { code: "unavailable", message: "Sign-in works on the live website." };
+    var r; try { r = await fetch(API, { method: "POST", body: JSON.stringify(Object.assign({ token: TOKEN, action: action }, payload || {})) }); }
+    catch (e) { throw { code: "unavailable", message: "Can't reach Katahdin right now. Try again in a moment." }; }
+    var j = null; try { j = await r.json(); } catch (e) { throw { code: "tool_error", message: "Bad reply from Katahdin." }; }
+    if (!j || !j.ok) throw { code: (j && j.code) || "tool_error", message: (j && j.error) || "Something went wrong." };
+    return j;
+  }
+  var stP = null;
+  function status(){
+    if (!ready) return Promise.resolve({ auth: false, reachable: false });
+    return stP || (stP = fetch(API + "?action=status&token=" + encodeURIComponent(TOKEN)).then(function(r){ return r.json(); })
+      .then(function(j){ return { auth: !!(j && j.auth), reachable: true }; }).catch(function(){ stP = null; return { auth: false, reachable: false }; }));
+  }
+  var SK = "katahdin.session";
+  function session(){ try { var s = JSON.parse(localStorage.getItem(SK) || "null"); if (s && s.token && s.exp > Date.now()) return s; } catch (e) {} return null; }
+  function keep(j){
+    var s = { token: j.token, exp: j.exp, id: j.id, doctor: j.doctor, username: j.username, must: !!j.must };
+    try { localStorage.setItem(SK, JSON.stringify(s)); localStorage.setItem("katahdin.doctor", j.id); localStorage.setItem("katahdin.authOn", "1"); } catch (e) {}
+    return s;
+  }
+  function signOut(){ try { localStorage.removeItem(SK); localStorage.removeItem("katahdin.doctor"); } catch (e) {} }
+  window.KAT_AUTH = {
+    ready: ready, status: status, session: session, signOut: signOut,
+    login: async function(u, p){ return keep(await call("auth_login", { username: u, password: p })); },
+    change: async function(oldP, newP){ var s = session(); if (!s) throw { code: "signed_out", message: "Please sign in again." }; return keep(await call("auth_change", { session: s.token, oldPassword: oldP, newPassword: newP })); },
+    check: async function(){ var s = session(); if (!s) return null; try { await call("auth_check", { session: s.token }); return s; } catch (e) { if (e.code === "signed_out") { signOut(); return null; } return s; } },
+    admin: function(action, payload){ return call(action, payload); }
+  };
+})();
+
+</script>
+<script>
+(function(){
+  var $ = function(i){ return document.getElementById(i); }, A = window.KAT_AUTH, ADM = "";
+  var NAMES = {}; [].forEach.call($("aDoc").options, function(o){ if (o.value) NAMES[o.value] = o.textContent; });
+  function msg(id, t, ok){ var m = $(id); m.textContent = t || ""; m.className = "msg" + (t ? (ok ? " ok" : " err") : ""); }
+  function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function when(t){ if (!t) return ""; var d = new Date(t); return isNaN(d) ? "" : d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
+  function draw(users){
+    var rows = (users || []).slice().sort(function(a, b){ return a.username < b.username ? -1 : 1; });
+    $("rows").innerHTML = rows.length ? rows.map(function(u){
+      return '<tr data-u="' + esc(u.username) + '"><td><b>' + esc(u.username) + '</b></td><td>' + esc(u.doctor) + '</td><td>' +
+        (u.must ? '<span class="tag">Must choose a password</span>' : 'Active') + '<br><small>' + esc(when(u.updated)) + '</small></td>' +
+        '<td><button class="btn line sm" data-act="reset">Reset Password</button><button class="btn line sm" data-act="del">Remove</button></td></tr>';
+    }).join("") : '<tr><td colspan="4">No logins yet. Doctors still pick their name from the list until you add the first one.</td></tr>';
+    USERS = rows;
+  }
+  var USERS = [];
+  async function run(action, payload, id){
+    try { var j = await A.admin(action, Object.assign({ admin: ADM }, payload || {})); draw(j.users); return j; }
+    catch (e) { msg(id, e.message || "Something went wrong."); if (e.code === "not_granted" && action === "admin_list") { ADM = ""; } throw e; }
+  }
+  if (!A.ready) msg("gateMsg", "This page works on the live website only.");
+  $("gateF").addEventListener("submit", async function(e){
+    e.preventDefault(); ADM = $("adm").value; msg("gateMsg", "");
+    if (!ADM) return msg("gateMsg", "Type the admin password.");
+    $("gateGo").disabled = true;
+    try { await run("admin_list", {}, "gateMsg"); $("adm").value = ""; $("gate").hidden = true; $("list").hidden = false; $("add").hidden = false; }
+    catch (e) {} finally { $("gateGo").disabled = false; }
+  });
+  $("addF").addEventListener("submit", async function(e){
+    e.preventDefault(); msg("addMsg", "");
+    var u = $("aUser").value.trim().toLowerCase(), id = $("aDoc").value, p = $("aPass").value;
+    if (!/^[a-z0-9._-]{2,40}$/.test(u)) return msg("addMsg", "Username: letters, numbers, dots or dashes.");
+    if (!id) return msg("addMsg", "Pick the doctor.");
+    if (p.length < 8) return msg("addMsg", "Use at least 8 characters for the starting password.");
+    if (USERS.some(function(x){ return x.username === u; })) return msg("addMsg", "That username already exists. Use Reset Password instead.");
+    $("addGo").disabled = true;
+    try { await run("admin_set", { username: u, id: id, doctor: NAMES[id], password: p, must: $("aMust").checked }, "addMsg");
+      $("aUser").value = ""; $("aPass").value = ""; $("aDoc").value = ""; msg("addMsg", "Added " + u + " for " + NAMES[id] + ".", true); }
+    catch (e) {} finally { $("addGo").disabled = false; }
+  });
+  $("rows").addEventListener("click", async function(e){
+    var b = e.target.closest("button[data-act]"); if (!b) return;
+    var tr = b.closest("tr"), u = tr.getAttribute("data-u"), info = USERS.filter(function(x){ return x.username === u; })[0] || {};
+    var old = $("rows").querySelector("tr.edit"); if (old) old.remove();
+    var ed = document.createElement("tr"); ed.className = "edit";
+    if (b.dataset.act === "reset") {
+      ed.innerHTML = '<td colspan="4"><label>New starting password for ' + esc(u) + ' (at least 8 characters)</label><input type="password" autocomplete="new-password" class="np">' +
+        '<label class="chk"><input type="checkbox" class="nm" checked> Ask them to choose their own password at next sign-in</label>' +
+        '<button class="btn sm go">Save New Password</button><button class="btn line sm no">Cancel</button><div class="msg" id="edMsg"></div></td>';
+    } else {
+      ed.innerHTML = '<td colspan="4">Remove the login <b>' + esc(u) + '</b> (' + esc(info.doctor) + ')? They are signed out everywhere. Their saved settings are kept. ' +
+        '<br><button class="btn sm go">Remove Login</button><button class="btn line sm no">Cancel</button><div class="msg" id="edMsg"></div></td>';
+    }
+    tr.after(ed);
+    ed.querySelector(".no").onclick = function(){ ed.remove(); };
+    ed.querySelector(".go").onclick = async function(){
+      var go = this; go.disabled = true;
+      try {
+        if (b.dataset.act === "reset") {
+          var p = ed.querySelector(".np").value; if (p.length < 8) { go.disabled = false; return msg("edMsg", "Use at least 8 characters."); }
+          await run("admin_set", { username: u, id: info.id, doctor: info.doctor, password: p, must: ed.querySelector(".nm").checked }, "edMsg");
+          msg("listMsg", "New password saved for " + u + ". Their old sign-ins are ended.", true);
+        } else { await run("admin_delete", { username: u }, "edMsg"); msg("listMsg", "Removed " + u + ".", true); }
+      } catch (e) { go.disabled = false; }
+    };
+  });
+})();
+</script>
+</body></html>

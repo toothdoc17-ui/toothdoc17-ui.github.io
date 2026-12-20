@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Katahdin Dental Efficiency Suite</title>
-<meta name="claude:search" content="Website for the Katahdin Dental Efficiency Suite, a set of voice-first dental software tools. A trailhead landing page offers three paths: Echo voice-to-chart notes, the Ryver Diagnostic Treatment Process for diagnosis-first treatment planning, and Cairn, the practice voice assistant, with Dental Sherpa as the clinical guide throughout. Illustrated mountain-at-dawn banner, product pages and a company footer.">
-<meta name="description" content="Katahdin Dental Efficiency Suite: Echo voice-to-chart notes, the Ryver Diagnostic Treatment Process for diagnosis-first treatment planning, Cairn the practice voice assistant, and Dental Sherpa, a clinical guide. Built in a working Maine dental practice.">
+<meta name="claude:search" content="Website for the Katahdin Dental Efficiency Suite, a set of voice-first dental software tools. A trailhead landing page offers three paths: Echo voice-to-chart notes, the Ryver Diagnostic Treatment Process for dental treatment planning (diagnosis first), and Cairn, the practice voice assistant, with Dental Sherpa as the clinical guide throughout. Illustrated mountain-at-dawn banner, product pages and a company footer.">
+<meta name="description" content="Katahdin Dental Efficiency Suite: Echo voice-to-chart notes, the Ryver Diagnostic Treatment Process for dental treatment planning (diagnosis first), Cairn the practice voice assistant, and Dental Sherpa, a clinical guide. Built in a working Maine dental practice.">
 <link rel="icon" href="assets/katahdin-icon.jpg">
 <link rel="apple-touch-icon" href="assets/katahdin-icon.jpg">
 <meta property="og:title" content="Katahdin Dental Efficiency Suite">
@@ -53,7 +53,7 @@ nav{display:flex;gap:4px;flex-wrap:wrap}
 nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px;color:var(--soft)}
 nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--panel)}
 header .btn{min-height:42px;padding:0 18px;font-size:15px}
-@media(max-width:860px){nav{display:none}}
+
 
 /* hero */
 .hero{position:relative;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 45%,var(--sky3) 70%);overflow:hidden}
@@ -251,6 +251,23 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
 .kx-tip .lk span{display:block;padding-left:12px;position:relative}
 .kx-tip .lk span:before{content:"";position:absolute;left:2px;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--tc,#2fc484)}
 .lp-hint{font-size:13px;opacity:.75;margin:6px 0 0}
+
+.reel img{cursor:zoom-in}
+#lbx{position:fixed;inset:0;z-index:9999;background:rgba(8,20,16,.9);display:none;align-items:center;justify-content:center;padding:3vh 3vw;cursor:zoom-out}
+#lbx.on{display:flex}#lbx img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#lbx button{position:absolute;top:16px;right:20px;background:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:22px;cursor:pointer}
+
+@media(max-width:860px){
+ header .wrap{flex-wrap:wrap;row-gap:6px;padding-bottom:8px}
+ header nav{display:flex!important;order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:2px;margin:0 -6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ header nav::-webkit-scrollbar{display:none}
+ header nav a{flex:none;padding:7px 10px;font-size:14px;white-space:nowrap}
+ header nav a{padding:6px 10px}
+}
+
+.lp-hint{margin-bottom:0!important}
+.lp-hint ~ h1{margin-top:32px!important}
+@media(max-width:860px){.lp-hint ~ h1{margin-top:24px!important}}
 </style>
 </head>
 <body>
@@ -290,7 +307,7 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
    <span class="lp-kicker"><span class="dot"></span>Katahdin Dental Efficiency Suite</span>
    <div class="lp-bubbles" aria-label="What is in the Katahdin suite">
     <a class="mb ec" href="#voice-charting" data-tip="voice"><svg class="mk" width="20" height="20" aria-hidden="true"><use href="#m-echo"/></svg><span><b>Echo</b> voice charting and legally compliant chart notes</span></a>
-    <a class="mb ry" href="#ryver" data-tip="ryver"><svg class="mk" width="20" height="20" aria-hidden="true"><use href="#m-ryver"/></svg><span><b>Ryver</b> diagnosis-first treatment planning</span></a>
+    <a class="mb ry" href="#ryver" data-tip="ryver"><svg class="mk" width="20" height="20" aria-hidden="true"><use href="#m-ryver"/></svg><span><b>Ryver</b> dental treatment planning (diagnosis first)</span></a>
     <a class="mb sh" href="#sherpa-guide" data-tip="sherpa"><svg class="mk" width="20" height="20" aria-hidden="true"><use href="#m-sherpa"/></svg><span><b>Dental Sherpa</b> the clinical intelligence powering the suite</span></a>
     <a class="mb cn" href="#cairn" data-tip="cairn"><svg class="mk" width="20" height="20" viewBox="0 0 100 122" aria-hidden="true"><use href="#cairn-s"/></svg><span><b>Cairn</b> and many other tools for the whole team</span></a>
    </div>
@@ -310,12 +327,28 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
     <label for="dlSel"><b>Doctor Login</b><small>Pick your name once. Every Katahdin product then works for you: Echo, Ryver, Cairn and Dental Sherpa.</small></label>
     <select id="dlSel"><option value="" disabled selected>Select your name&hellip;</option><option value="nick">Dr. Roy</option><option value="stalker">Dr. Stalker</option><option value="greenbaum">Dr. Greenbaum</option><option value="birde">Dr. Birde</option><option value="leverett">Dr. Leverett</option><option value="mender">Dr. Mender</option><option value="neil">Dr. Neil</option><option value="birchfield">Dr. Birchfield</option><option value="chang">Dr. Chang</option><option value="craig">Dr. Craig</option><option value="ding">Dr. Ding</option><option value="hicks">Dr. Hicks</option><option value="glinko">Dr. Glinko</option><option value="regan">Dr. Reagan</option><option value="phillips">Dr. Phillips</option><option value="labonte">Dr. Labonte</option></select>
    </div>
+   <form class="dl-auth" id="dlAuth" hidden autocomplete="on">
+    <label class="dl-t"><b>Doctor Login</b><small>Sign in once. Every Katahdin product then works for you, and your settings follow you to any computer.</small></label>
+    <input id="dlUser" name="username" autocomplete="username" placeholder="Username" required>
+    <input id="dlPass" name="password" type="password" autocomplete="current-password" placeholder="Password" required>
+    <button class="btn go" id="dlIn" type="submit">Sign In</button>
+    <p class="dl-err" id="dlErr" role="alert"></p>
+    <p class="dl-n">Forgot your password? Ask your practice administrator to reset it.</p>
+   </form>
+   <form class="dl-auth" id="dlChg" hidden>
+    <label class="dl-t"><b id="dlChgT">Choose your own password</b><small>At least 8 characters. Only you will know it.</small></label>
+    <input id="dlOld" type="password" autocomplete="current-password" placeholder="Current password" required>
+    <input id="dlNew" type="password" autocomplete="new-password" placeholder="New password" minlength="8" required>
+    <input id="dlNew2" type="password" autocomplete="new-password" placeholder="New password again" minlength="8" required>
+    <button class="btn go" id="dlChgGo" type="submit">Save Password</button>
+    <button class="btn line" id="dlChgX" type="button">Cancel</button>
+    <p class="dl-err" id="dlChgErr" role="alert"></p>
+   </form>
    <div class="dl-who" id="dlWho" hidden>
-    <span class="dl-dot" aria-hidden="true"></span><span>Logged in as <b id="dlName"></b></span>
-    <a class="btn go" id="dlGo" href="katahdin-dental/">Open Echo</a>
-    <button type="button" class="btn line" id="dlSwitch">Switch Doctor</button>
+    <span class="dl-av" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="dl-id"><small>Logged in as</small><b id="dlName"></b><button type="button" class="dl-out" id="dlSwitch">Log out</button><button type="button" class="dl-out" id="dlPw" hidden>Change password</button></span>
    </div>
-   <p class="dl-n">Your saved settings follow your name to any computer or browser. A secure sign-in screen will replace this list soon.</p>
+   <p class="dl-n"><span class="dl-menu">Choose Echo, Ryver, Cairn or Dental Sherpa from the menu above. </span>Your saved settings follow your name to any computer or browser.</p>
   </div>
  </div>
   </div>
@@ -349,6 +382,17 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
  <linearGradient id="riverv" gradientUnits="userSpaceOnUse" x1="0" y1="104" x2="0" y2="560"><stop offset="0" stop-color="#e6f6fd"/><stop offset=".5" stop-color="#6fbde3"/><stop offset="1" stop-color="#2f8fcb"/></linearGradient>
  <linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f1fb"/><stop offset=".45" stop-color="#7cc4e2"/><stop offset="1" stop-color="#3f8fb8"/></linearGradient>
  <clipPath id="lakeclip"><path d="M70 482 C160 466 330 462 470 470 C540 474 590 482 600 490 C520 500 300 506 120 500 C80 498 60 490 70 482Z"/></clipPath>
+
+ <linearGradient id="board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5434"/><stop offset=".5" stop-color="#5f3f24"/><stop offset="1" stop-color="#4a2f1a"/></linearGradient>
+ <linearGradient id="boardHi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <pattern id="grainW" width="60" height="8" patternUnits="userSpaceOnUse"><path d="M0 2 C15 1 30 3 60 2 M0 5.5 C20 6.5 40 4.5 60 5.5" stroke="#2c1a0c" stroke-opacity=".28" stroke-width=".8" fill="none"/></pattern>
+ <linearGradient id="lakeA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe8ef"/><stop offset=".35" stop-color="#8cc3d6"/><stop offset="1" stop-color="#3f8aa8"/></linearGradient>
+ <linearGradient id="reflFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <mask id="reflMask"><rect x="0" y="462" width="700" height="50" fill="url(#reflFade)"/></mask>
+ <radialGradient id="glint" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6df" stop-opacity=".85"/><stop offset="1" stop-color="#fff6df" stop-opacity="0"/></radialGradient>
+ <filter id="softR"><feGaussianBlur stdDeviation="0.9"/></filter>
+ <filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .2  0 0 0 0 .16  0 0 0 0 .1  0 0 0 .55 0"/></filter>
+ <linearGradient id="riverW" gradientUnits="userSpaceOnUse" x1="0" y1="138" x2="0" y2="489"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#87ceeb"/><stop offset="1" stop-color="#87ceeb"/></linearGradient>
 </defs>
 
 <!-- sun and rays -->
@@ -375,38 +419,36 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
 <!-- late snow in the gullies -->
 <path d="M888 96 C874 104 862 118 846 138 C856 140 866 132 874 126 C870 146 862 166 856 180 C868 170 878 150 884 132 C890 150 896 168 906 180 C902 158 898 130 896 112 C904 116 914 120 924 122 C912 112 900 102 888 96Z" fill="url(#snow)"/>
 <path d="M1094 140 C1110 136 1122 148 1134 162 C1120 160 1110 158 1100 162 C1104 154 1100 146 1094 140Z" fill="url(#snow)" opacity=".8"/>
+<!-- art pass: hatching, scree and rim light on Katahdin -->
+<g stroke="#0f2a20" stroke-opacity=".13" stroke-width="1.1" stroke-linecap="round" fill="none"><path d="M1369 388 l13.4 24.3"/><path d="M1024 306 l9.2 16.8"/><path d="M1069 272 l7.4 13.5"/><path d="M1025 333 l9.2 16.7"/><path d="M1200 339 l8.7 15.7"/><path d="M1014 350 l10.7 19.4"/><path d="M1260 313 l14.0 25.5"/><path d="M1139 345 l8.7 15.9"/><path d="M1225 322 l8.3 15.0"/><path d="M1025 279 l11.8 21.5"/><path d="M1232 273 l11.2 20.3"/><path d="M1065 211 l8.3 15.2"/><path d="M1037 193 l5.8 10.6"/><path d="M1103 302 l12.7 23.1"/><path d="M1126 255 l8.0 14.6"/><path d="M1115 349 l10.3 18.8"/><path d="M1096 195 l12.4 22.5"/><path d="M1280 361 l7.6 13.8"/><path d="M1214 381 l10.7 19.5"/><path d="M1322 328 l14.1 25.6"/><path d="M1320 388 l10.2 18.6"/><path d="M1132 394 l8.8 16.0"/><path d="M1069 187 l9.6 17.5"/><path d="M1071 385 l13.9 25.2"/><path d="M1079 194 l10.2 18.5"/><path d="M1060 295 l12.7 23.0"/><path d="M1094 267 l13.4 24.4"/><path d="M1172 249 l13.4 24.3"/><path d="M1324 376 l11.6 21.0"/><path d="M1159 329 l12.8 23.3"/><path d="M1111 264 l12.3 22.3"/><path d="M1218 296 l12.8 23.2"/><path d="M1034 315 l8.4 15.3"/><path d="M1219 362 l7.7 14.0"/><path d="M1220 295 l7.6 13.8"/><path d="M1220 278 l9.5 17.2"/><path d="M1145 351 l6.7 12.3"/><path d="M1174 267 l6.2 11.3"/><path d="M1272 294 l10.4 18.9"/><path d="M1206 238 l13.4 24.4"/><path d="M1025 372 l13.1 23.8"/><path d="M1194 349 l11.4 20.8"/><path d="M1121 250 l8.2 14.8"/><path d="M1149 266 l12.7 23.1"/><path d="M1186 297 l7.7 14.1"/><path d="M1104 190 l7.4 13.5"/><path d="M1098 366 l9.9 18.0"/><path d="M1035 276 l6.6 11.9"/><path d="M1222 272 l13.1 23.7"/><path d="M1096 366 l7.7 14.0"/><path d="M1007 356 l7.9 14.4"/><path d="M1139 204 l12.9 23.4"/><path d="M1027 340 l9.0 16.3"/></g>
+<g stroke="#fff4e0" stroke-opacity=".22" stroke-width="1" stroke-linecap="round" fill="none"><path d="M639 400 l-6.5 14.5"/><path d="M661 414 l-7.7 17.1"/><path d="M796 293 l-6.8 15.1"/><path d="M757 365 l-7.3 16.2"/><path d="M765 322 l-5.1 11.3"/><path d="M826 229 l-5.5 12.3"/><path d="M696 329 l-6.0 13.3"/><path d="M826 285 l-5.2 11.6"/><path d="M776 359 l-7.8 17.3"/><path d="M695 393 l-8.0 17.8"/><path d="M856 211 l-5.3 11.8"/><path d="M806 379 l-3.8 8.4"/><path d="M715 354 l-7.0 15.6"/><path d="M818 321 l-5.5 12.1"/><path d="M781 287 l-4.4 9.7"/><path d="M817 318 l-8.0 17.7"/><path d="M749 330 l-5.5 12.3"/><path d="M766 401 l-8.0 17.8"/><path d="M779 283 l-3.9 8.6"/><path d="M822 274 l-5.3 11.8"/><path d="M714 414 l-6.9 15.4"/><path d="M790 340 l-4.8 10.7"/><path d="M743 310 l-4.1 9.2"/><path d="M694 329 l-7.0 15.5"/><path d="M766 308 l-4.5 10.0"/><path d="M703 415 l-4.8 10.7"/><path d="M751 370 l-4.9 11.0"/></g>
+<g fill="#0f2a20" opacity=".12"><circle cx="1287" cy="303" r="1.6"/><circle cx="1154" cy="408" r="1.0"/><circle cx="1194" cy="414" r="1.5"/><circle cx="998" cy="411" r="1.8"/><circle cx="998" cy="399" r="0.9"/><circle cx="988" cy="395" r="1.5"/><circle cx="1285" cy="376" r="1.3"/><circle cx="1053" cy="369" r="1.8"/><circle cx="1180" cy="405" r="1.0"/><circle cx="1210" cy="388" r="0.9"/><circle cx="1239" cy="321" r="1.0"/><circle cx="981" cy="380" r="0.9"/><circle cx="1292" cy="300" r="1.6"/><circle cx="1218" cy="368" r="1.4"/><circle cx="1231" cy="376" r="0.9"/><circle cx="1231" cy="342" r="1.4"/><circle cx="1134" cy="408" r="1.2"/><circle cx="1250" cy="310" r="1.1"/><circle cx="1188" cy="373" r="1.6"/><circle cx="1031" cy="397" r="1.6"/><circle cx="1009" cy="317" r="1.4"/><circle cx="1292" cy="374" r="1.2"/><circle cx="1132" cy="397" r="1.3"/><circle cx="1142" cy="371" r="1.7"/><circle cx="1232" cy="401" r="1.1"/><circle cx="1164" cy="399" r="1.5"/><circle cx="1284" cy="410" r="0.9"/><circle cx="1133" cy="343" r="1.0"/><circle cx="1130" cy="418" r="1.6"/><circle cx="994" cy="330" r="1.2"/><circle cx="1261" cy="355" r="1.0"/><circle cx="1147" cy="330" r="0.8"/><circle cx="1162" cy="419" r="1.6"/><circle cx="1210" cy="318" r="1.4"/><circle cx="1177" cy="391" r="1.2"/><circle cx="978" cy="411" r="1.1"/><circle cx="1211" cy="356" r="1.6"/><circle cx="1075" cy="311" r="1.2"/><circle cx="1123" cy="395" r="1.2"/><circle cx="1187" cy="345" r="1.5"/></g>
+<path d="M888 96 C900 100 914 110 930 118 C960 128 990 132 1020 142 C1050 150 1072 146 1094 140 C1110 136 1122 148 1140 170 C1176 214 1220 252 1270 296" fill="none" stroke="#ffd9a0" stroke-opacity=".45" stroke-width="2"/>
 <!-- summit cairn and flag -->
 <use href="#cairn-s" x="879" y="84" width="16" height="20"/>
 <path d="M888 86 L888 50" stroke="#0f2a20" stroke-width="2.5"/>
 <path d="M888 50 Q900 52 912 50 Q906 57 912 64 Q900 66 888 62Z" fill="#f28c28"/>
 
 
-<!-- Ryver: tributaries off the snowfield funnel into one river that meanders down beside the Ryver trail -->
-<g fill="none" stroke-linecap="round" stroke-linejoin="round">
- <path d="M856 114 C862 126 872 138 884 150" stroke="#cfeefb" stroke-width="2.2"/>
- <path d="M872 104 C868 118 880 132 884 150" stroke="#cfeefb" stroke-width="2"/>
- <path d="M898 106 C902 120 890 136 884 150" stroke="#cfeefb" stroke-width="2"/>
- <path d="M914 120 C904 130 894 140 884 150" stroke="#cfeefb" stroke-width="1.8"/>
- <path d="M884 150 C876 160 892 170 884 180 C874 192 866 198 874 212 C882 226 856 230 860 244 C864 258 878 262 870 276 C862 290 850 296 856 310 C862 324 870 330 862 344 C852 358 846 366 852 380 C858 394 862 402 852 416 C842 430 836 438 844 452 C850 466 852 476 846 490" stroke="url(#riverv)" stroke-width="7"/>
- <path d="M884 150 C876 160 892 170 884 180 C874 192 866 198 874 212 C882 226 856 230 860 244 C864 258 878 262 870 276 C862 290 850 296 856 310 C862 324 870 330 862 344 C852 358 846 366 852 380 C858 394 862 402 852 416 C842 430 836 438 844 452 C850 466 852 476 846 490" stroke="#f4fbff" stroke-opacity=".85" stroke-width="1.4" stroke-dasharray="5 12"/>
-</g>
+<!-- Ryver: one river, white at the snowfield, sky blue by halfway, winding down the mountain -->
+<path d="M885 138 C884.0 141.0 877.7 150.3 879 156 C880.3 161.7 891.8 166.3 893 172 C894.2 177.7 890.8 183.7 886 190 C881.2 196.3 866.7 204.0 864 210 C861.3 216.0 869.0 223.3 870 226" fill="none" stroke="#2c6f8f" stroke-opacity=".35" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M885 138 C884.0 141.0 877.7 150.3 879 156 C880.3 161.7 891.8 166.3 893 172 C894.2 177.7 890.8 183.7 886 190 C881.2 196.3 866.7 204.0 864 210 C861.3 216.0 869.0 223.3 870 226" fill="none" stroke="url(#riverW)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M885 138 C884.0 141.0 877.7 150.3 879 156 C880.3 161.7 891.8 166.3 893 172 C894.2 177.7 890.8 183.7 886 190 C881.2 196.3 866.7 204.0 864 210 C861.3 216.0 869.0 223.3 870 226" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="4 13" stroke-linecap="round"/><path d="M870 226 C874.3 229.3 893.7 239.3 896 246 C898.3 252.7 890.0 259.7 884 266 C878.0 272.3 865.8 277.3 860 284 C854.2 290.7 846.3 298.7 849 306 C851.7 313.3 872.5 320.7 876 328 C879.5 335.3 875.2 343.7 870 350 C864.8 356.3 850.0 360.0 845 366 C840.0 372.0 839.0 379.7 840 386 C841.0 392.3 849.2 401.0 851 404" fill="none" stroke="#2c6f8f" stroke-opacity=".35" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M870 226 C874.3 229.3 893.7 239.3 896 246 C898.3 252.7 890.0 259.7 884 266 C878.0 272.3 865.8 277.3 860 284 C854.2 290.7 846.3 298.7 849 306 C851.7 313.3 872.5 320.7 876 328 C879.5 335.3 875.2 343.7 870 350 C864.8 356.3 850.0 360.0 845 366 C840.0 372.0 839.0 379.7 840 386 C841.0 392.3 849.2 401.0 851 404" fill="none" stroke="url(#riverW)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M870 226 C874.3 229.3 893.7 239.3 896 246 C898.3 252.7 890.0 259.7 884 266 C878.0 272.3 865.8 277.3 860 284 C854.2 290.7 846.3 298.7 849 306 C851.7 313.3 872.5 320.7 876 328 C879.5 335.3 875.2 343.7 870 350 C864.8 356.3 850.0 360.0 845 366 C840.0 372.0 839.0 379.7 840 386 C841.0 392.3 849.2 401.0 851 404" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="4 13" stroke-linecap="round"/>
 
 <!-- mist at the base of the mountain -->
 <ellipse cx="900" cy="402" rx="420" ry="22" fill="url(#mist)"/>
 <ellipse cx="760" cy="424" rx="300" ry="14" fill="url(#mist)" opacity=".7"/>
 
 <!-- the three trails up the mountain -->
-<path d="M862 560 C820 542 752 532 730 504 C708 476 790 468 800 440 C810 412 726 404 736 372 C746 342 818 340 820 310 C822 282 778 270 796 240 C814 212 858 208 862 178 C866 150 872 124 884 104" fill="none" stroke="#0f2a20" stroke-opacity=".18" stroke-width="9" stroke-linecap="round"/><path d="M862 560 C820 542 752 532 730 504 C708 476 790 468 800 440 C810 412 726 404 736 372 C746 342 818 340 820 310 C822 282 778 270 796 240 C814 212 858 208 862 178 C866 150 872 124 884 104" fill="none" stroke="var(--trail)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11"/><path d="M880 556 C920 542 964 522 954 494 C944 466 880 474 880 446 C880 418 952 414 952 386 C952 358 890 356 894 326 C898 298 936 294 932 264 C928 236 896 234 900 206 C904 178 918 156 904 134 C898 122 891 112 888 104" fill="none" stroke="#0f2a20" stroke-opacity=".18" stroke-width="9" stroke-linecap="round"/><path d="M880 556 C920 542 964 522 954 494 C944 466 880 474 880 446 C880 418 952 414 952 386 C952 358 890 356 894 326 C898 298 936 294 932 264 C928 236 896 234 900 206 C904 178 918 156 904 134 C898 122 891 112 888 104" fill="none" stroke="var(--trail)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11"/><path d="M900 560 C990 542 1100 522 1150 484 C1190 452 1100 442 1080 412 C1060 382 1150 370 1122 332 C1094 296 1020 302 1010 262 C1000 222 1052 202 1002 172 C962 148 924 128 893 104" fill="none" stroke="#0f2a20" stroke-opacity=".18" stroke-width="9" stroke-linecap="round"/><path d="M900 560 C990 542 1100 522 1150 484 C1190 452 1100 442 1080 412 C1060 382 1150 370 1122 332 C1094 296 1020 302 1010 262 C1000 222 1052 202 1002 172 C962 148 924 128 893 104" fill="none" stroke="var(--trail)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11"/>
+<path d="M862 560 C820 542 752 532 730 504 C708 476 790 468 800 440 C810 412 726 404 736 372 C746 342 818 340 820 310 C822 282 778 270 796 240 C814 212 858 208 862 178 C866 150 872 124 884 104" fill="none" stroke="#0f2a20" stroke-opacity=".18" stroke-width="9" stroke-linecap="round"/><path d="M862 560 C820 542 752 532 730 504 C708 476 790 468 800 440 C810 412 726 404 736 372 C746 342 818 340 820 310 C822 282 778 270 796 240 C814 212 858 208 862 178 C866 150 872 124 884 104" fill="none" stroke="var(--trail)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11"/><path d="M880 556 C879.3 552.0 876.3 540.7 876 532 C875.7 523.3 879.3 513.7 878 504 C876.7 494.3 868.7 483.7 868 474 C867.3 464.3 874.3 455.0 874 446 C873.7 437.0 867.7 427.0 866 420 C864.3 413.0 866.2 409.7 864 404 C861.8 398.3 854.0 392.3 853 386 C852.0 379.7 853.0 372.0 858 366 C863.0 360.0 877.8 356.3 883 350 C888.2 343.7 892.5 335.3 889 328 C885.5 320.7 864.7 313.3 862 306 C859.3 298.7 867.2 290.7 873 284 C878.8 277.3 891.0 272.3 897 266 C903.0 259.7 911.3 252.7 909 246 C906.7 239.3 888.3 232.0 883 226 C877.7 220.0 874.3 216.0 877 210 C879.7 204.0 894.2 196.3 899 190 C903.8 183.7 907.2 177.7 906 172 C904.8 166.3 893.3 161.7 892 156 C890.7 150.3 897.0 141.0 898 138" fill="none" stroke="#0f2a20" stroke-opacity=".18" stroke-width="9" stroke-linecap="round"/><path d="M880 556 C879.3 552.0 876.3 540.7 876 532 C875.7 523.3 879.3 513.7 878 504 C876.7 494.3 868.7 483.7 868 474 C867.3 464.3 874.3 455.0 874 446 C873.7 437.0 867.7 427.0 866 420 C864.3 413.0 866.2 409.7 864 404 C861.8 398.3 854.0 392.3 853 386 C852.0 379.7 853.0 372.0 858 366 C863.0 360.0 877.8 356.3 883 350 C888.2 343.7 892.5 335.3 889 328 C885.5 320.7 864.7 313.3 862 306 C859.3 298.7 867.2 290.7 873 284 C878.8 277.3 891.0 272.3 897 266 C903.0 259.7 911.3 252.7 909 246 C906.7 239.3 888.3 232.0 883 226 C877.7 220.0 874.3 216.0 877 210 C879.7 204.0 894.2 196.3 899 190 C903.8 183.7 907.2 177.7 906 172 C904.8 166.3 893.3 161.7 892 156 C890.7 150.3 897.0 141.0 898 138" fill="none" stroke="var(--trail)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11"/><path d="M900 560 C990 542 1100 522 1150 484 C1190 452 1100 442 1080 412 C1060 382 1150 370 1122 332 C1094 296 1020 302 1010 262 C1000 222 1052 202 1002 172 C962 148 924 128 893 104" fill="none" stroke="#0f2a20" stroke-opacity=".18" stroke-width="9" stroke-linecap="round"/><path d="M900 560 C990 542 1100 522 1150 484 C1190 452 1100 442 1080 412 C1060 382 1150 370 1122 332 C1094 296 1020 302 1010 262 C1000 222 1052 202 1002 172 C962 148 924 128 893 104" fill="none" stroke="var(--trail)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11"/>
 <!-- cairns along the Cairn trail -->
 <use href="#cairn-s" x="1073" y="396" width="13" height="16"/>
 <use href="#cairn-s" x="1004" y="249" width="11" height="13"/>
 <use href="#cairn-s" x="997" y="161" width="9" height="11"/>
 
-<!-- trail labels -->
-<g font-family="Inter,sans-serif" font-weight="700" font-size="16">
- <g class="kx-t" data-tip="voice" tabindex="0" transform="translate(586 388)"><rect x="0" y="-19" width="72" height="28" rx="14" fill="#2fc484"/><circle cx="14" cy="-5" r="4" fill="#0f2a20"/><text x="24" y="0" fill="#0f2a20">Echo</text></g>
- <g class="kx-t" data-tip="ryver" tabindex="0" transform="translate(952 330)"><rect x="0" y="-19" width="74" height="28" rx="14" fill="#2f8fcb"/><circle cx="14" cy="-5" r="4" fill="#fff"/><text x="24" y="0" fill="#fff">Ryver</text></g>
- <g class="kx-t" data-tip="cairn" tabindex="0" transform="translate(1180 330)"><rect x="0" y="-19" width="74" height="28" rx="14" fill="#fff4e6"/><circle cx="14" cy="-5" r="4" fill="#0f2a20"/><text x="24" y="0" fill="#0f2a20">Cairn</text></g>
+<!-- trail labels: carved plaques with each trail's blaze color -->
+<g>
+ <g class="kx-t" data-tip="voice" tabindex="0" transform="translate(655 372)"><path d="M36.0 9 v26" stroke="#4a2f1a" stroke-width="3"/><rect x="0" y="-19" width="74" height="28" rx="4" fill="url(#board)" stroke="#2c1a0c" stroke-width="1.2"/><rect x="0" y="-19" width="74" height="28" rx="4" fill="url(#grainW)"/><rect x="0" y="-19" width="74" height="28" rx="4" fill="url(#boardHi)"/><rect x="7" y="-12" width="6" height="14" rx="1.5" fill="#2fc484"/><text x="43.0" y="0" font-family="Fraunces,Georgia,'Times New Roman',serif" font-weight="600" font-size="15" letter-spacing=".5" fill="#f6ead2" text-anchor="middle">Echo</text></g>
+ <g class="kx-t" data-tip="ryver" tabindex="0" transform="translate(896 304)"><path d="M39.0 9 v26" stroke="#4a2f1a" stroke-width="3"/><rect x="0" y="-19" width="80" height="28" rx="4" fill="url(#board)" stroke="#2c1a0c" stroke-width="1.2"/><rect x="0" y="-19" width="80" height="28" rx="4" fill="url(#grainW)"/><rect x="0" y="-19" width="80" height="28" rx="4" fill="url(#boardHi)"/><rect x="7" y="-12" width="6" height="14" rx="1.5" fill="#4fb0e6"/><text x="46.0" y="0" font-family="Fraunces,Georgia,'Times New Roman',serif" font-weight="600" font-size="15" letter-spacing=".5" fill="#f6ead2" text-anchor="middle">Ryver</text></g>
+ <g class="kx-t" data-tip="cairn" tabindex="0" transform="translate(1140 352)"><path d="M38.0 9 v26" stroke="#4a2f1a" stroke-width="3"/><rect x="0" y="-19" width="78" height="28" rx="4" fill="url(#board)" stroke="#2c1a0c" stroke-width="1.2"/><rect x="0" y="-19" width="78" height="28" rx="4" fill="url(#grainW)"/><rect x="0" y="-19" width="78" height="28" rx="4" fill="url(#boardHi)"/><rect x="7" y="-12" width="6" height="14" rx="1.5" fill="#f7a24f"/><text x="45.0" y="0" font-family="Fraunces,Georgia,'Times New Roman',serif" font-weight="600" font-size="15" letter-spacing=".5" fill="#f6ead2" text-anchor="middle">Cairn</text></g>
 </g>
 
 <!-- forested foothills -->
@@ -414,16 +456,30 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
 <rect x="0.8" y="443.3" width="1.5" height="3.7" fill="#3a2a1c"/><path d="M-11.3 443.9 Q-4.2 443 1.6 431.4 Q7.4 443 14.5 443.9 Q1.6 442.4 -11.3 443.9z" fill="var(--pineA)"/><path d="M-7.7 434.7 Q-2.6 433.8 1.6 422.2 Q5.8 433.8 10.9 434.7 Q1.6 433.1 -7.7 434.7z" fill="var(--pineA)"/><path d="M-4.2 425.4 Q-1 424.5 1.6 413 Q4.2 424.5 7.3 425.4 Q1.6 423.9 -4.2 425.4z" fill="var(--pineA)"/><rect x="6.6" y="441.6" width="1.8" height="4.4" fill="#3a2a1c"/><path d="M-7.8 442.3 Q0.6 441.2 7.5 427.5 Q14.4 441.2 22.9 442.3 Q7.5 440.5 -7.8 442.3z" fill="var(--pineB)"/><path d="M-3.6 431.4 Q2.5 430.3 7.5 416.6 Q12.5 430.3 18.6 431.4 Q7.5 429.5 -3.6 431.4z" fill="var(--pineB)"/><path d="M0.7 420.4 Q4.4 419.3 7.5 405.6 Q10.6 419.3 14.3 420.4 Q7.5 418.6 0.7 420.4z" fill="var(--pineB)"/><rect x="22.9" y="433.7" width="1.4" height="3.3" fill="#3a2a1c"/><path d="M12.1 434.3 Q18.4 433.4 23.6 423.2 Q28.7 433.4 35 434.3 Q23.6 432.9 12.1 434.3z" fill="var(--pineB)"/><path d="M15.3 426.1 Q19.9 425.3 23.6 415 Q27.3 425.3 31.9 426.1 Q23.6 424.7 15.3 426.1z" fill="var(--pineB)"/><path d="M18.5 417.9 Q21.3 417.1 23.6 406.8 Q25.9 417.1 28.7 417.9 Q23.6 416.5 18.5 417.9z" fill="var(--pineB)"/><rect x="29.5" y="432" width="1.9" height="4.6" fill="#3a2a1c"/><path d="M14.4 432.8 Q23.2 431.6 30.4 417.3 Q37.6 431.6 46.4 432.8 Q30.4 430.9 14.4 432.8z" fill="var(--pineA)"/><path d="M18.9 421.3 Q25.2 420.2 30.4 405.9 Q35.6 420.2 42 421.3 Q30.4 419.4 18.9 421.3z" fill="var(--pineA)"/><path d="M23.3 409.9 Q27.2 408.8 30.4 394.5 Q33.6 408.8 37.5 409.9 Q30.4 408 23.3 409.9z" fill="var(--pineA)"/><rect x="42.4" y="431.2" width="1.6" height="3.9" fill="#3a2a1c"/><path d="M29.7 431.9 Q37.1 430.9 43.2 418.9 Q49.3 430.9 56.7 431.9 Q43.2 430.3 29.7 431.9z" fill="var(--pineB)"/><path d="M33.5 422.2 Q38.8 421.3 43.2 409.2 Q47.6 421.3 53 422.2 Q43.2 420.6 33.5 422.2z" fill="var(--pineB)"/><path d="M37.2 412.6 Q40.5 411.6 43.2 399.6 Q45.9 411.6 49.2 412.6 Q43.2 411 37.2 412.6z" fill="var(--pineB)"/><rect x="60.8" y="430.1" width="1.6" height="3.9" fill="#3a2a1c"/><path d="M47.9 430.8 Q55.4 429.8 61.6 417.5 Q67.8 429.8 75.3 430.8 Q61.6 429.1 47.9 430.8z" fill="var(--pineB)"/><path d="M51.7 421 Q57.1 420 61.6 407.7 Q66.1 420 71.5 421 Q61.6 419.3 51.7 421z" fill="var(--pineB)"/><path d="M55.5 411.2 Q58.9 410.2 61.6 398 Q64.3 410.2 67.7 411.2 Q61.6 409.5 55.5 411.2z" fill="var(--pineB)"/><rect x="81.4" y="430.7" width="1.4" height="3.2" fill="#3a2a1c"/><path d="M70.7 431.2 Q76.9 430.4 82 420.3 Q87.2 430.4 93.4 431.2 Q82 429.9 70.7 431.2z" fill="var(--pineB)"/><path d="M73.9 423.1 Q78.4 422.3 82 412.2 Q85.7 422.3 90.2 423.1 Q82 421.8 73.9 423.1z" fill="var(--pineB)"/><path d="M77 415 Q79.8 414.2 82 404.1 Q84.3 414.2 87.1 415 Q82 413.7 77 415z" fill="var(--pineB)"/><rect x="87.1" y="427.3" width="2" height="4.9" fill="#3a2a1c"/><path d="M70.9 428.2 Q80.4 426.9 88.1 411.6 Q95.8 426.9 105.3 428.2 Q88.1 426.1 70.9 428.2z" fill="var(--pineB)"/><path d="M75.7 415.9 Q82.5 414.7 88.1 399.3 Q93.7 414.7 100.5 415.9 Q88.1 413.8 75.7 415.9z" fill="var(--pineB)"/><path d="M80.5 403.6 Q84.7 402.4 88.1 387.1 Q91.5 402.4 95.7 403.6 Q88.1 401.6 80.5 403.6z" fill="var(--pineB)"/><rect x="125.5" y="434.4" width="2" height="4.9" fill="#3a2a1c"/><path d="M109.5 435.2 Q118.8 434 126.5 418.7 Q134.2 434 143.5 435.2 Q126.5 433.2 109.5 435.2z" fill="var(--pineB)"/><path d="M114.2 423 Q121 421.8 126.5 406.6 Q132 421.8 138.8 423 Q126.5 421 114.2 423z" fill="var(--pineB)"/><path d="M118.9 410.8 Q123.1 409.6 126.5 394.4 Q129.9 409.6 134.1 410.8 Q126.5 408.8 118.9 410.8z" fill="var(--pineB)"/><rect x="153" y="435.4" width="2" height="4.9" fill="#3a2a1c"/><path d="M136.8 436.2 Q146.3 435 154 419.6 Q161.8 435 171.3 436.2 Q154 434.2 136.8 436.2z" fill="var(--pineB)"/><path d="M141.6 423.9 Q148.5 422.7 154 407.3 Q159.6 422.7 166.5 423.9 Q154 421.9 141.6 423.9z" fill="var(--pineB)"/><path d="M146.4 411.7 Q150.6 410.4 154 395.1 Q157.5 410.4 161.7 411.7 Q154 409.6 146.4 411.7z" fill="var(--pineB)"/><rect x="177.3" y="437" width="1.9" height="4.5" fill="#3a2a1c"/><path d="M162.6 437.7 Q171.2 436.6 178.3 422.6 Q185.3 436.6 193.9 437.7 Q178.3 435.8 162.6 437.7z" fill="var(--pineA)"/><path d="M166.9 426.5 Q173.2 425.4 178.3 411.4 Q183.3 425.4 189.6 426.5 Q178.3 424.7 166.9 426.5z" fill="var(--pineA)"/><path d="M171.3 415.3 Q175.1 414.2 178.3 400.2 Q181.4 414.2 185.2 415.3 Q178.3 413.5 171.3 415.3z" fill="var(--pineA)"/><rect x="190" y="439.8" width="2" height="4.9" fill="#3a2a1c"/><path d="M173.9 440.6 Q183.3 439.4 191 424.2 Q198.7 439.4 208 440.6 Q191 438.6 173.9 440.6z" fill="var(--pineB)"/><path d="M178.7 428.4 Q185.4 427.2 191 412 Q196.5 427.2 203.3 428.4 Q191 426.4 178.7 428.4z" fill="var(--pineB)"/><path d="M183.4 416.2 Q187.6 415 191 399.8 Q194.4 415 198.6 416.2 Q191 414.2 183.4 416.2z" fill="var(--pineB)"/><rect x="195.2" y="438.1" width="2.3" height="5.5" fill="#3a2a1c"/><path d="M177.1 439.1 Q187.7 437.7 196.3 420.5 Q205 437.7 215.6 439.1 Q196.3 436.8 177.1 439.1z" fill="var(--pineA)"/><path d="M182.4 425.3 Q190.1 423.9 196.3 406.7 Q202.6 423.9 210.3 425.3 Q196.3 423 182.4 425.3z" fill="var(--pineA)"/><path d="M187.8 411.5 Q192.5 410.1 196.3 392.9 Q200.2 410.1 204.9 411.5 Q196.3 409.2 187.8 411.5z" fill="var(--pineA)"/><rect x="219.4" y="441.7" width="2.2" height="5.3" fill="#3a2a1c"/><path d="M202 442.5 Q212.2 441.2 220.5 424.7 Q228.9 441.2 239.1 442.5 Q220.5 440.3 202 442.5z" fill="var(--pineA)"/><path d="M207.1 429.3 Q214.5 428 220.5 411.4 Q226.5 428 233.9 429.3 Q220.5 427.1 207.1 429.3z" fill="var(--pineA)"/><path d="M212.3 416.1 Q216.8 414.7 220.5 398.2 Q224.2 414.7 228.8 416.1 Q220.5 413.8 212.3 416.1z" fill="var(--pineA)"/><rect x="231" y="443.1" width="1.8" height="4.4" fill="#3a2a1c"/><path d="M216.5 443.9 Q225 442.8 231.9 429 Q238.9 442.8 247.4 443.9 Q231.9 442 216.5 443.9z" fill="var(--pineB)"/><path d="M220.8 432.9 Q226.9 431.8 231.9 418 Q236.9 431.8 243.1 432.9 Q231.9 431 220.8 432.9z" fill="var(--pineB)"/><path d="M225.1 421.8 Q228.8 420.7 231.9 407 Q235 420.7 238.8 421.8 Q231.9 420 225.1 421.8z" fill="var(--pineB)"/><rect x="233" y="444" width="1.3" height="3.2" fill="#3a2a1c"/><path d="M222.3 444.6 Q228.5 443.8 233.6 433.6 Q238.7 443.8 245 444.6 Q233.6 443.2 222.3 444.6z" fill="var(--pineB)"/><path d="M225.5 436.5 Q230 435.7 233.6 425.5 Q237.3 435.7 241.8 436.5 Q233.6 435.1 225.5 436.5z" fill="var(--pineB)"/><path d="M228.6 428.4 Q231.4 427.6 233.6 417.4 Q235.9 427.6 238.7 428.4 Q233.6 427 228.6 428.4z" fill="var(--pineB)"/><rect x="238.7" y="437.6" width="2.1" height="5" fill="#3a2a1c"/><path d="M222.3 438.4 Q231.9 437.2 239.7 421.6 Q247.5 437.2 257.1 438.4 Q239.7 436.3 222.3 438.4z" fill="var(--pineB)"/><path d="M227.1 426 Q234.1 424.8 239.7 409.2 Q245.4 424.8 252.3 426 Q239.7 423.9 227.1 426z" fill="var(--pineB)"/><path d="M232 413.6 Q236.2 412.3 239.7 396.8 Q243.2 412.3 247.4 413.6 Q239.7 411.5 232 413.6z" fill="var(--pineB)"/><rect x="250.2" y="440.8" width="1.7" height="4.1" fill="#3a2a1c"/><path d="M236.7 441.5 Q244.6 440.5 251 427.7 Q257.5 440.5 265.3 441.5 Q251 439.8 236.7 441.5z" fill="var(--pineA)"/><path d="M240.7 431.3 Q246.4 430.3 251 417.5 Q255.7 430.3 261.4 431.3 Q251 429.6 240.7 431.3z" fill="var(--pineA)"/><path d="M244.7 421.1 Q248.2 420.1 251 407.3 Q253.9 420.1 257.4 421.1 Q251 419.4 244.7 421.1z" fill="var(--pineA)"/><rect x="297.2" y="432.7" width="1.8" height="4.4" fill="#3a2a1c"/><path d="M282.7 433.4 Q291.2 432.3 298.2 418.5 Q305.1 432.3 313.6 433.4 Q298.2 431.5 282.7 433.4z" fill="var(--pineA)"/><path d="M287 422.3 Q293.1 421.2 298.2 407.4 Q303.2 421.2 309.3 422.3 Q298.2 420.5 287 422.3z" fill="var(--pineA)"/><path d="M291.3 411.3 Q295.1 410.2 298.2 396.3 Q301.3 410.2 305 411.3 Q298.2 409.4 291.3 411.3z" fill="var(--pineA)"/><rect x="314.9" y="426.4" width="2.3" height="5.4" fill="#3a2a1c"/><path d="M297.1 427.3 Q307.5 426 316 409 Q324.6 426 335 427.3 Q316 425.1 297.1 427.3z" fill="var(--pineA)"/><path d="M302.3 413.8 Q309.9 412.4 316 395.5 Q322.2 412.4 329.7 413.8 Q316 411.5 302.3 413.8z" fill="var(--pineA)"/><path d="M307.6 400.2 Q312.2 398.9 316 382 Q319.8 398.9 324.5 400.2 Q316 398 307.6 400.2z" fill="var(--pineA)"/><rect x="328.6" y="429.7" width="1.3" height="3.2" fill="#3a2a1c"/><path d="M318 430.2 Q324.2 429.4 329.3 419.3 Q334.4 429.4 340.6 430.2 Q329.3 428.9 318 430.2z" fill="var(--pineB)"/><path d="M321.1 422.1 Q325.6 421.3 329.3 411.2 Q333 421.3 337.5 422.1 Q329.3 420.8 321.1 422.1z" fill="var(--pineB)"/><path d="M324.3 414 Q327 413.2 329.3 403.1 Q331.6 413.2 334.3 414 Q329.3 412.7 324.3 414z" fill="var(--pineB)"/><rect x="339.9" y="424.6" width="2.1" height="5.1" fill="#3a2a1c"/><path d="M323.1 425.5 Q332.9 424.2 341 408.3 Q349 424.2 358.8 425.5 Q341 423.3 323.1 425.5z" fill="var(--pineA)"/><path d="M328.1 412.7 Q335.2 411.4 341 395.5 Q346.8 411.4 353.9 412.7 Q341 410.6 328.1 412.7z" fill="var(--pineA)"/><path d="M333 400 Q337.4 398.7 341 382.8 Q344.5 398.7 348.9 400 Q341 397.8 333 400z" fill="var(--pineA)"/><rect x="352.4" y="423.4" width="1.8" height="4.4" fill="#3a2a1c"/><path d="M338 424.2 Q346.4 423.1 353.3 409.4 Q360.1 423.1 368.5 424.2 Q353.3 422.3 338 424.2z" fill="var(--pineB)"/><path d="M342.3 413.3 Q348.3 412.2 353.3 398.6 Q358.2 412.2 364.3 413.3 Q353.3 411.4 342.3 413.3z" fill="var(--pineB)"/><path d="M346.5 402.4 Q350.2 401.3 353.3 387.7 Q356.3 401.3 360.1 402.4 Q353.3 400.6 346.5 402.4z" fill="var(--pineB)"/><rect x="404.3" y="418.7" width="1.8" height="4.2" fill="#3a2a1c"/><path d="M390.4 419.4 Q398.6 418.3 405.2 405.1 Q411.9 418.3 420 419.4 Q405.2 417.6 390.4 419.4z" fill="var(--pineA)"/><path d="M394.5 408.8 Q400.4 407.8 405.2 394.6 Q410 407.8 415.9 408.8 Q405.2 407.1 394.5 408.8z" fill="var(--pineA)"/><path d="M398.6 398.3 Q402.2 397.2 405.2 384 Q408.2 397.2 411.8 398.3 Q405.2 396.5 398.6 398.3z" fill="var(--pineA)"/><rect x="419.1" y="421.3" width="1.6" height="3.9" fill="#3a2a1c"/><path d="M406.3 422 Q413.8 421 419.9 408.9 Q426 421 433.5 422 Q419.9 420.3 406.3 422z" fill="var(--pineA)"/><path d="M410.1 412.3 Q415.5 411.3 419.9 399.1 Q424.3 411.3 429.7 412.3 Q419.9 410.6 410.1 412.3z" fill="var(--pineA)"/><path d="M413.9 402.5 Q417.2 401.6 419.9 389.4 Q422.6 401.6 425.9 402.5 Q419.9 400.9 413.9 402.5z" fill="var(--pineA)"/><rect x="446.8" y="430.2" width="1.9" height="4.6" fill="#3a2a1c"/><path d="M431.8 431 Q440.6 429.9 447.7 415.6 Q454.9 429.9 463.7 431 Q447.7 429.1 431.8 431z" fill="var(--pineB)"/><path d="M436.2 419.6 Q442.6 418.5 447.7 404.2 Q452.9 418.5 459.3 419.6 Q447.7 417.7 436.2 419.6z" fill="var(--pineB)"/><path d="M440.7 408.2 Q444.6 407.1 447.7 392.8 Q450.9 407.1 454.8 408.2 Q447.7 406.3 440.7 408.2z" fill="var(--pineB)"/><rect x="447.6" y="424.4" width="2.1" height="5.1" fill="#3a2a1c"/><path d="M430.7 425.2 Q440.6 424 448.6 408 Q456.7 424 466.5 425.2 Q448.6 423.1 430.7 425.2z" fill="var(--pineA)"/><path d="M435.7 412.5 Q442.8 411.2 448.6 395.2 Q454.4 411.2 461.6 412.5 Q448.6 410.3 435.7 412.5z" fill="var(--pineA)"/><path d="M440.7 399.7 Q445 398.4 448.6 382.4 Q452.2 398.4 456.6 399.7 Q448.6 397.5 440.7 399.7z" fill="var(--pineA)"/><rect x="474.2" y="438" width="1.9" height="4.5" fill="#3a2a1c"/><path d="M459.6 438.7 Q468.1 437.6 475.2 423.7 Q482.2 437.6 490.7 438.7 Q475.2 436.9 459.6 438.7z" fill="var(--pineB)"/><path d="M463.9 427.6 Q470.1 426.5 475.2 412.6 Q480.2 426.5 486.4 427.6 Q475.2 425.7 463.9 427.6z" fill="var(--pineB)"/><path d="M468.2 416.5 Q472 415.3 475.2 401.4 Q478.3 415.3 482.1 416.5 Q475.2 414.6 468.2 416.5z" fill="var(--pineB)"/><rect x="477.7" y="434.8" width="2.3" height="5.5" fill="#3a2a1c"/><path d="M459.5 435.7 Q470.1 434.3 478.8 417.1 Q487.5 434.3 498.1 435.7 Q478.8 433.4 459.5 435.7z" fill="var(--pineA)"/><path d="M464.9 421.9 Q472.5 420.5 478.8 403.3 Q485.1 420.5 492.8 421.9 Q478.8 419.6 464.9 421.9z" fill="var(--pineA)"/><path d="M470.2 408.1 Q475 406.7 478.8 389.5 Q482.7 406.7 487.4 408.1 Q478.8 405.8 470.2 408.1z" fill="var(--pineA)"/><rect x="487.1" y="439.1" width="1.7" height="4" fill="#3a2a1c"/><path d="M474.1 439.8 Q481.7 438.8 488 426.4 Q494.2 438.8 501.9 439.8 Q488 438.1 474.1 439.8z" fill="var(--pineA)"/><path d="M477.9 429.8 Q483.5 428.8 488 416.4 Q492.5 428.8 498 429.8 Q488 428.2 477.9 429.8z" fill="var(--pineA)"/><path d="M481.8 419.9 Q485.2 418.9 488 406.5 Q490.8 418.9 494.2 419.9 Q488 418.2 481.8 419.9z" fill="var(--pineA)"/><rect x="492.4" y="441.9" width="1.8" height="4.4" fill="#3a2a1c"/><path d="M478 442.7 Q486.5 441.6 493.3 427.9 Q500.2 441.6 508.7 442.7 Q493.3 440.8 478 442.7z" fill="var(--pineA)"/><path d="M482.3 431.7 Q488.4 430.6 493.3 417 Q498.3 430.6 504.4 431.7 Q493.3 429.9 482.3 431.7z" fill="var(--pineA)"/><path d="M486.5 420.8 Q490.3 419.7 493.3 406 Q496.4 419.7 500.2 420.8 Q493.3 419 486.5 420.8z" fill="var(--pineA)"/><rect x="513.2" y="451.5" width="2.2" height="5.3" fill="#3a2a1c"/><path d="M495.9 452.3 Q506 451 514.3 434.5 Q522.7 451 532.8 452.3 Q514.3 450.1 495.9 452.3z" fill="var(--pineA)"/><path d="M501 439.2 Q508.3 437.8 514.3 421.3 Q520.4 437.8 527.7 439.2 Q514.3 437 501 439.2z" fill="var(--pineA)"/><path d="M506.1 426 Q510.7 424.6 514.3 408.2 Q518 424.6 522.6 426 Q514.3 423.8 506.1 426z" fill="var(--pineA)"/><rect x="517.1" y="451" width="1.7" height="4.2" fill="#3a2a1c"/><path d="M503.3 451.7 Q511.3 450.6 517.9 437.5 Q524.5 450.6 532.6 451.7 Q517.9 449.9 503.3 451.7z" fill="var(--pineA)"/><path d="M507.3 441.2 Q513.2 440.1 517.9 427.1 Q522.7 440.1 528.5 441.2 Q517.9 439.4 507.3 441.2z" fill="var(--pineA)"/><path d="M511.4 430.7 Q515 429.7 517.9 416.6 Q520.9 429.7 524.4 430.7 Q517.9 429 511.4 430.7z" fill="var(--pineA)"/><rect x="517.3" y="451.5" width="1.8" height="4.3" fill="#3a2a1c"/><path d="M503.3 452.2 Q511.5 451.2 518.2 437.8 Q524.9 451.2 533.1 452.2 Q518.2 450.5 503.3 452.2z" fill="var(--pineA)"/><path d="M507.4 441.6 Q513.4 440.5 518.2 427.2 Q523 440.5 529 441.6 Q518.2 439.8 507.4 441.6z" fill="var(--pineA)"/><path d="M511.6 430.9 Q515.2 429.9 518.2 416.5 Q521.2 429.9 524.8 430.9 Q518.2 429.2 511.6 430.9z" fill="var(--pineA)"/><rect x="518" y="451" width="1.5" height="3.6" fill="#3a2a1c"/><path d="M506.2 451.5 Q513.1 450.7 518.7 439.5 Q524.3 450.7 531.2 451.5 Q518.7 450.1 506.2 451.5z" fill="var(--pineA)"/><path d="M509.7 442.6 Q514.6 441.8 518.7 430.6 Q522.7 441.8 527.7 442.6 Q518.7 441.2 509.7 442.6z" fill="var(--pineA)"/><path d="M513.2 433.7 Q516.2 432.8 518.7 421.7 Q521.2 432.8 524.2 433.7 Q518.7 432.3 513.2 433.7z" fill="var(--pineA)"/><rect x="539.2" y="461.5" width="1.8" height="4.2" fill="#3a2a1c"/><path d="M525.3 462.2 Q533.4 461.1 540.1 447.9 Q546.8 461.1 555 462.2 Q540.1 460.4 525.3 462.2z" fill="var(--pineB)"/><path d="M529.4 451.6 Q535.3 450.5 540.1 437.3 Q544.9 450.5 550.8 451.6 Q540.1 449.8 529.4 451.6z" fill="var(--pineB)"/><path d="M533.5 441 Q537.1 439.9 540.1 426.7 Q543.1 439.9 546.7 441 Q540.1 439.2 533.5 441z" fill="var(--pineB)"/><rect x="558.2" y="464.7" width="1.6" height="3.8" fill="#3a2a1c"/><path d="M545.8 465.3 Q553 464.4 559 452.7 Q564.9 464.4 572.1 465.3 Q559 463.8 545.8 465.3z" fill="var(--pineA)"/><path d="M549.4 455.9 Q554.7 455 559 443.3 Q563.2 455 568.5 455.9 Q559 454.4 549.4 455.9z" fill="var(--pineA)"/><path d="M553.1 446.5 Q556.3 445.6 559 433.8 Q561.6 445.6 564.8 446.5 Q559 445 553.1 446.5z" fill="var(--pineA)"/><rect x="562.7" y="464.6" width="1.8" height="4.3" fill="#3a2a1c"/><path d="M548.7 465.3 Q556.9 464.2 563.6 450.9 Q570.3 464.2 578.5 465.3 Q563.6 463.5 548.7 465.3z" fill="var(--pineB)"/><path d="M552.8 454.7 Q558.8 453.6 563.6 440.3 Q568.4 453.6 574.3 454.7 Q563.6 452.9 552.8 454.7z" fill="var(--pineB)"/><path d="M557 444 Q560.6 443 563.6 429.7 Q566.6 443 570.2 444 Q563.6 442.3 557 444z" fill="var(--pineB)"/><rect x="586.8" y="473.4" width="2.3" height="5.5" fill="#3a2a1c"/><path d="M568.7 474.3 Q579.3 472.9 588 455.7 Q596.7 472.9 607.2 474.3 Q588 472 568.7 474.3z" fill="var(--pineA)"/><path d="M574.1 460.6 Q581.7 459.2 588 442 Q594.2 459.2 601.9 460.6 Q588 458.3 574.1 460.6z" fill="var(--pineA)"/><path d="M579.4 446.8 Q584.1 445.4 588 428.2 Q591.8 445.4 596.5 446.8 Q588 444.5 579.4 446.8z" fill="var(--pineA)"/><rect x="599.8" y="477.4" width="2.1" height="5.1" fill="#3a2a1c"/><path d="M583 478.2 Q592.8 477 600.9 461.1 Q608.9 477 618.7 478.2 Q600.9 476.1 583 478.2z" fill="var(--pineA)"/><path d="M588 465.5 Q595.1 464.2 600.9 448.3 Q606.6 464.2 613.7 465.5 Q600.9 463.4 588 465.5z" fill="var(--pineA)"/><path d="M592.9 452.8 Q597.3 451.5 600.9 435.6 Q604.4 451.5 608.8 452.8 Q600.9 450.7 592.9 452.8z" fill="var(--pineA)"/><rect x="603.3" y="476" width="2.1" height="5.1" fill="#3a2a1c"/><path d="M586.6 476.9 Q596.4 475.6 604.4 459.7 Q612.4 475.6 622.2 476.9 Q604.4 474.8 586.6 476.9z" fill="var(--pineA)"/><path d="M591.5 464.2 Q598.6 462.9 604.4 447 Q610.2 462.9 617.2 464.2 Q604.4 462 591.5 464.2z" fill="var(--pineA)"/><path d="M596.5 451.4 Q600.8 450.2 604.4 434.2 Q607.9 450.2 612.3 451.4 Q604.4 449.3 596.5 451.4z" fill="var(--pineA)"/><rect x="610.2" y="481.4" width="1.3" height="3.2" fill="#3a2a1c"/><path d="M599.7 481.9 Q605.8 481.1 610.9 471.1 Q615.9 481.1 622 481.9 Q610.9 480.6 599.7 481.9z" fill="var(--pineB)"/><path d="M602.8 473.9 Q607.2 473.1 610.9 463.1 Q614.5 473.1 618.9 473.9 Q610.9 472.6 602.8 473.9z" fill="var(--pineB)"/><path d="M605.9 465.9 Q608.6 465.1 610.9 455.2 Q613.1 465.1 615.8 465.9 Q610.9 464.6 605.9 465.9z" fill="var(--pineB)"/><rect x="612.8" y="480.3" width="1.7" height="4.1" fill="#3a2a1c"/><path d="M599.2 481 Q607.1 480 613.7 467 Q620.2 480 628.2 481 Q613.7 479.3 599.2 481z" fill="var(--pineA)"/><path d="M603.2 470.6 Q609 469.6 613.7 456.6 Q618.4 469.6 624.2 470.6 Q613.7 468.9 603.2 470.6z" fill="var(--pineA)"/><path d="M607.2 460.3 Q610.8 459.2 613.7 446.3 Q616.6 459.2 620.1 460.3 Q613.7 458.5 607.2 460.3z" fill="var(--pineA)"/><rect x="613.6" y="480.9" width="1.4" height="3.3" fill="#3a2a1c"/><path d="M602.9 481.5 Q609.2 480.7 614.3 470.5 Q619.5 480.7 625.7 481.5 Q614.3 480.1 602.9 481.5z" fill="var(--pineB)"/><path d="M606.1 473.3 Q610.6 472.5 614.3 462.3 Q618 472.5 622.6 473.3 Q614.3 472 606.1 473.3z" fill="var(--pineB)"/><path d="M609.2 465.2 Q612 464.4 614.3 454.2 Q616.6 464.4 619.4 465.2 Q614.3 463.8 609.2 465.2z" fill="var(--pineB)"/><rect x="636.8" y="479.1" width="1.6" height="4" fill="#3a2a1c"/><path d="M623.8 479.8 Q631.4 478.8 637.6 466.4 Q643.8 478.8 651.4 479.8 Q637.6 478.1 623.8 479.8z" fill="var(--pineB)"/><path d="M627.6 469.9 Q633.1 468.9 637.6 456.5 Q642.1 468.9 647.6 469.9 Q637.6 468.2 627.6 469.9z" fill="var(--pineB)"/><path d="M631.5 460 Q634.8 459 637.6 446.6 Q640.4 459 643.8 460 Q637.6 458.3 631.5 460z" fill="var(--pineB)"/><rect x="638.3" y="480.8" width="1.3" height="3.1" fill="#3a2a1c"/><path d="M628 481.3 Q634 480.5 639 470.7 Q643.9 480.5 650 481.3 Q639 480 628 481.3z" fill="var(--pineB)"/><path d="M631.1 473.4 Q635.4 472.7 639 462.9 Q642.6 472.7 646.9 473.4 Q639 472.1 631.1 473.4z" fill="var(--pineB)"/><path d="M634.1 465.6 Q636.8 464.8 639 455 Q641.2 464.8 643.9 465.6 Q639 464.3 634.1 465.6z" fill="var(--pineB)"/>
 <rect x="1199.1" y="418.7" width="1.7" height="4.1" fill="#3a2a1c"/><path d="M1185.7 419.4 Q1193.5 418.3 1199.9 405.6 Q1206.3 418.3 1214.1 419.4 Q1199.9 417.7 1185.7 419.4z" fill="var(--pineB)"/><path d="M1189.6 409.2 Q1195.3 408.2 1199.9 395.5 Q1204.5 408.2 1210.2 409.2 Q1199.9 407.5 1189.6 409.2z" fill="var(--pineB)"/><path d="M1193.6 399 Q1197.1 398 1199.9 385.3 Q1202.7 398 1206.2 399 Q1199.9 397.3 1193.6 399z" fill="var(--pineB)"/><rect x="1200.9" y="422.4" width="1.8" height="4.4" fill="#3a2a1c"/><path d="M1186.4 423.1 Q1194.9 422 1201.8 408.2 Q1208.8 422 1217.3 423.1 Q1201.8 421.3 1186.4 423.1z" fill="var(--pineA)"/><path d="M1190.7 412.1 Q1196.8 411 1201.8 397.1 Q1206.9 411 1213 412.1 Q1201.8 410.2 1190.7 412.1z" fill="var(--pineA)"/><path d="M1195 401 Q1198.7 399.9 1201.8 386.1 Q1204.9 399.9 1208.7 401 Q1201.8 399.2 1195 401z" fill="var(--pineA)"/><rect x="1211" y="422.5" width="1.4" height="3.4" fill="#3a2a1c"/><path d="M1199.7 423 Q1206.3 422.2 1211.7 411.5 Q1217.1 422.2 1223.7 423 Q1211.7 421.6 1199.7 423z" fill="var(--pineB)"/><path d="M1203 414.5 Q1207.8 413.6 1211.7 402.9 Q1215.6 413.6 1220.4 414.5 Q1211.7 413 1203 414.5z" fill="var(--pineB)"/><path d="M1206.4 405.9 Q1209.3 405 1211.7 394.3 Q1214.1 405 1217 405.9 Q1211.7 404.5 1206.4 405.9z" fill="var(--pineB)"/><rect x="1213.3" y="419.9" width="2.1" height="5" fill="#3a2a1c"/><path d="M1196.8 420.7 Q1206.5 419.5 1214.4 403.8 Q1222.2 419.5 1231.9 420.7 Q1214.4 418.6 1196.8 420.7z" fill="var(--pineB)"/><path d="M1201.7 408.2 Q1208.7 406.9 1214.4 391.3 Q1220.1 406.9 1227 408.2 Q1214.4 406.1 1201.7 408.2z" fill="var(--pineB)"/><path d="M1206.6 395.7 Q1210.9 394.4 1214.4 378.8 Q1217.9 394.4 1222.1 395.7 Q1214.4 393.6 1206.6 395.7z" fill="var(--pineB)"/><rect x="1213.8" y="423.7" width="1.7" height="4" fill="#3a2a1c"/><path d="M1200.6 424.3 Q1208.3 423.3 1214.6 410.8 Q1220.9 423.3 1228.6 424.3 Q1214.6 422.7 1200.6 424.3z" fill="var(--pineA)"/><path d="M1204.5 414.3 Q1210.1 413.3 1214.6 400.8 Q1219.2 413.3 1224.7 414.3 Q1214.6 412.7 1204.5 414.3z" fill="var(--pineA)"/><path d="M1208.4 404.3 Q1211.8 403.3 1214.6 390.8 Q1217.4 403.3 1220.8 404.3 Q1214.6 402.7 1208.4 404.3z" fill="var(--pineA)"/><rect x="1247.9" y="420.7" width="1.9" height="4.7" fill="#3a2a1c"/><path d="M1232.5 421.5 Q1241.5 420.3 1248.8 405.8 Q1256.2 420.3 1265.1 421.5 Q1248.8 419.5 1232.5 421.5z" fill="var(--pineA)"/><path d="M1237.1 409.8 Q1243.5 408.7 1248.8 394.1 Q1254.1 408.7 1260.6 409.8 Q1248.8 407.9 1237.1 409.8z" fill="var(--pineA)"/><path d="M1241.6 398.2 Q1245.6 397 1248.8 382.5 Q1252.1 397 1256.1 398.2 Q1248.8 396.2 1241.6 398.2z" fill="var(--pineA)"/><rect x="1267.1" y="425.9" width="1.6" height="3.8" fill="#3a2a1c"/><path d="M1254.5 426.5 Q1261.8 425.6 1267.9 413.6 Q1273.9 425.6 1281.2 426.5 Q1267.9 424.9 1254.5 426.5z" fill="var(--pineB)"/><path d="M1258.2 417 Q1263.5 416 1267.9 404.1 Q1272.2 416 1277.5 417 Q1267.9 415.4 1258.2 417z" fill="var(--pineB)"/><path d="M1261.9 407.4 Q1265.2 406.5 1267.9 394.6 Q1270.5 406.5 1273.8 407.4 Q1267.9 405.9 1261.9 407.4z" fill="var(--pineB)"/><rect x="1292.5" y="431.4" width="2" height="4.8" fill="#3a2a1c"/><path d="M1276.6 432.2 Q1285.9 431 1293.5 415.9 Q1301.2 431 1310.5 432.2 Q1293.5 430.2 1276.6 432.2z" fill="var(--pineB)"/><path d="M1281.3 420.1 Q1288 418.9 1293.5 403.7 Q1299 418.9 1305.8 420.1 Q1293.5 418.1 1281.3 420.1z" fill="var(--pineB)"/><path d="M1286 408 Q1290.1 406.8 1293.5 391.6 Q1296.9 406.8 1301.1 408 Q1293.5 406 1286 408z" fill="var(--pineB)"/><rect x="1298.6" y="434.3" width="1.7" height="4.2" fill="#3a2a1c"/><path d="M1284.8 435 Q1292.9 434 1299.5 420.9 Q1306.1 434 1314.2 435 Q1299.5 433.3 1284.8 435z" fill="var(--pineA)"/><path d="M1288.9 424.5 Q1294.7 423.5 1299.5 410.4 Q1304.3 423.5 1310.1 424.5 Q1299.5 422.8 1288.9 424.5z" fill="var(--pineA)"/><path d="M1293 414.1 Q1296.6 413 1299.5 399.9 Q1302.4 413 1306 414.1 Q1299.5 412.3 1293 414.1z" fill="var(--pineA)"/><rect x="1309.4" y="432.6" width="1.9" height="4.5" fill="#3a2a1c"/><path d="M1294.6 433.4 Q1303.3 432.2 1310.4 418.2 Q1317.4 432.2 1326.1 433.4 Q1310.4 431.5 1294.6 433.4z" fill="var(--pineB)"/><path d="M1299 422.1 Q1305.3 421 1310.4 407 Q1315.5 421 1321.7 422.1 Q1310.4 420.3 1299 422.1z" fill="var(--pineB)"/><path d="M1303.4 410.9 Q1307.2 409.8 1310.4 395.7 Q1313.5 409.8 1317.4 410.9 Q1310.4 409 1303.4 410.9z" fill="var(--pineB)"/><rect x="1315.5" y="434.8" width="1.7" height="4" fill="#3a2a1c"/><path d="M1302.1 435.5 Q1309.9 434.5 1316.3 421.8 Q1322.7 434.5 1330.5 435.5 Q1316.3 433.8 1302.1 435.5z" fill="var(--pineB)"/><path d="M1306.1 425.4 Q1311.7 424.4 1316.3 411.7 Q1320.9 424.4 1326.5 425.4 Q1316.3 423.7 1306.1 425.4z" fill="var(--pineB)"/><path d="M1310 415.3 Q1313.5 414.2 1316.3 401.6 Q1319.1 414.2 1322.6 415.3 Q1316.3 413.6 1310 415.3z" fill="var(--pineB)"/><rect x="1333.8" y="437" width="1.4" height="3.3" fill="#3a2a1c"/><path d="M1323 437.6 Q1329.3 436.8 1334.4 426.5 Q1339.6 436.8 1345.9 437.6 Q1334.4 436.2 1323 437.6z" fill="var(--pineB)"/><path d="M1326.2 429.4 Q1330.7 428.6 1334.4 418.3 Q1338.2 428.6 1342.7 429.4 Q1334.4 428 1326.2 429.4z" fill="var(--pineB)"/><path d="M1329.4 421.2 Q1332.2 420.4 1334.4 410.2 Q1336.7 420.4 1339.5 421.2 Q1334.4 419.8 1329.4 421.2z" fill="var(--pineB)"/><rect x="1348.3" y="437.3" width="1.6" height="3.9" fill="#3a2a1c"/><path d="M1335.6 437.9 Q1343.1 437 1349.1 424.9 Q1355.2 437 1362.6 437.9 Q1349.1 436.3 1335.6 437.9z" fill="var(--pineB)"/><path d="M1339.4 428.3 Q1344.8 427.4 1349.1 415.3 Q1353.5 427.4 1358.9 428.3 Q1349.1 426.7 1339.4 428.3z" fill="var(--pineB)"/><path d="M1343.1 418.7 Q1346.4 417.7 1349.1 405.7 Q1351.8 417.7 1355.1 418.7 Q1349.1 417.1 1343.1 418.7z" fill="var(--pineB)"/><rect x="1363.8" y="438.9" width="2.2" height="5.2" fill="#3a2a1c"/><path d="M1346.7 439.7 Q1356.7 438.4 1364.9 422.2 Q1373.1 438.4 1383.1 439.7 Q1364.9 437.6 1346.7 439.7z" fill="var(--pineB)"/><path d="M1351.8 426.7 Q1359 425.4 1364.9 409.2 Q1370.8 425.4 1378.1 426.7 Q1364.9 424.6 1351.8 426.7z" fill="var(--pineB)"/><path d="M1356.8 413.7 Q1361.3 412.4 1364.9 396.2 Q1368.6 412.4 1373 413.7 Q1364.9 411.6 1356.8 413.7z" fill="var(--pineB)"/><rect x="1381.3" y="439.8" width="2.1" height="5" fill="#3a2a1c"/><path d="M1364.9 440.6 Q1374.5 439.4 1382.4 423.8 Q1390.2 439.4 1399.8 440.6 Q1382.4 438.5 1364.9 440.6z" fill="var(--pineA)"/><path d="M1369.8 428.2 Q1376.7 426.9 1382.4 411.3 Q1388 426.9 1395 428.2 Q1382.4 426.1 1369.8 428.2z" fill="var(--pineA)"/><path d="M1374.6 415.7 Q1378.9 414.4 1382.4 398.9 Q1385.9 414.4 1390.1 415.7 Q1382.4 413.6 1374.6 415.7z" fill="var(--pineA)"/><rect x="1390.8" y="440.4" width="2.2" height="5.2" fill="#3a2a1c"/><path d="M1373.8 441.3 Q1383.7 440 1391.9 423.8 Q1400 440 1410 441.3 Q1391.9 439.1 1373.8 441.3z" fill="var(--pineB)"/><path d="M1378.8 428.4 Q1386 427.1 1391.9 410.9 Q1397.7 427.1 1404.9 428.4 Q1391.9 426.2 1378.8 428.4z" fill="var(--pineB)"/><path d="M1383.8 415.4 Q1388.2 414.1 1391.9 398 Q1395.5 414.1 1399.9 415.4 Q1391.9 413.3 1383.8 415.4z" fill="var(--pineB)"/><rect x="1393.6" y="440.8" width="1.5" height="3.6" fill="#3a2a1c"/><path d="M1381.9 441.4 Q1388.7 440.5 1394.4 429.3 Q1400 440.5 1406.9 441.4 Q1394.4 439.9 1381.9 441.4z" fill="var(--pineB)"/><path d="M1385.3 432.4 Q1390.3 431.5 1394.4 420.4 Q1398.5 431.5 1403.4 432.4 Q1394.4 430.9 1385.3 432.4z" fill="var(--pineB)"/><path d="M1388.8 423.5 Q1391.9 422.6 1394.4 411.4 Q1396.9 422.6 1400 423.5 Q1394.4 422 1388.8 423.5z" fill="var(--pineB)"/><rect x="1401" y="443.7" width="1.7" height="4.1" fill="#3a2a1c"/><path d="M1387.7 444.4 Q1395.5 443.4 1401.9 430.7 Q1408.3 443.4 1416.1 444.4 Q1401.9 442.7 1387.7 444.4z" fill="var(--pineB)"/><path d="M1391.6 434.3 Q1397.3 433.2 1401.9 420.5 Q1406.5 433.2 1412.2 434.3 Q1401.9 432.6 1391.6 434.3z" fill="var(--pineB)"/><path d="M1395.6 424.1 Q1399.1 423.1 1401.9 410.4 Q1404.7 423.1 1408.2 424.1 Q1401.9 422.4 1395.6 424.1z" fill="var(--pineB)"/><rect x="1405.2" y="444.5" width="1.6" height="3.8" fill="#3a2a1c"/><path d="M1392.8 445.1 Q1400 444.2 1406 432.3 Q1412 444.2 1419.3 445.1 Q1406 443.5 1392.8 445.1z" fill="var(--pineA)"/><path d="M1396.4 435.6 Q1401.7 434.7 1406 422.9 Q1410.3 434.7 1415.6 435.6 Q1406 434.1 1396.4 435.6z" fill="var(--pineA)"/><path d="M1400.1 426.2 Q1403.4 425.2 1406 413.4 Q1408.7 425.2 1411.9 426.2 Q1406 424.6 1400.1 426.2z" fill="var(--pineA)"/><rect x="1412.9" y="444.3" width="1.3" height="3.1" fill="#3a2a1c"/><path d="M1402.6 444.8 Q1408.6 444.1 1413.6 434.2 Q1418.5 444.1 1424.6 444.8 Q1413.6 443.5 1402.6 444.8z" fill="var(--pineA)"/><path d="M1405.6 437 Q1410 436.2 1413.6 426.4 Q1417.2 436.2 1421.5 437 Q1413.6 435.7 1405.6 437z" fill="var(--pineA)"/><path d="M1408.7 429.1 Q1411.4 428.3 1413.6 418.5 Q1415.8 428.3 1418.5 429.1 Q1413.6 427.8 1408.7 429.1z" fill="var(--pineA)"/><rect x="1428.5" y="438.5" width="1.9" height="4.5" fill="#3a2a1c"/><path d="M1413.6 439.3 Q1422.3 438.1 1429.4 424 Q1436.5 438.1 1445.2 439.3 Q1429.4 437.4 1413.6 439.3z" fill="var(--pineB)"/><path d="M1418 427.9 Q1424.3 426.8 1429.4 412.7 Q1434.5 426.8 1440.8 427.9 Q1429.4 426.1 1418 427.9z" fill="var(--pineB)"/><path d="M1422.4 416.6 Q1426.2 415.5 1429.4 401.4 Q1432.6 415.5 1436.4 416.6 Q1429.4 414.7 1422.4 416.6z" fill="var(--pineB)"/><rect x="1442.5" y="438.3" width="1.5" height="3.7" fill="#3a2a1c"/><path d="M1430.4 438.9 Q1437.4 438 1443.2 426.5 Q1449 438 1456.1 438.9 Q1443.2 437.4 1430.4 438.9z" fill="var(--pineB)"/><path d="M1433.9 429.7 Q1439 428.8 1443.2 417.3 Q1447.4 428.8 1452.5 429.7 Q1443.2 428.2 1433.9 429.7z" fill="var(--pineB)"/><path d="M1437.5 420.5 Q1440.7 419.6 1443.2 408.1 Q1445.8 419.6 1449 420.5 Q1443.2 419 1437.5 420.5z" fill="var(--pineB)"/>
 
-<!-- lake with the mountain's reflection -->
-<path d="M70 482 C160 466 330 462 470 470 C540 474 590 482 600 490 C520 500 300 506 120 500 C80 498 60 490 70 482Z" fill="url(#lake)"/>
-<g clip-path="url(#lakeclip)" opacity=".35"><path d="M300 470 L420 470 L470 488 L250 488Z" fill="var(--mtn)"/></g>
-<g fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round"><path d="M150 480 q10.0 -3 20.0 0 t20.0 0"/><path d="M210 488 q8.0 -3 16.0 0 t16.0 0"/><path d="M290 478 q11.0 -3 22.0 0 t22.0 0"/><path d="M350 492 q9.0 -3 18.0 0 t18.0 0"/><path d="M420 484 q10.0 -3 20.0 0 t20.0 0"/><path d="M480 494 q7.0 -3 14.0 0 t14.0 0"/><path d="M250 496 q7.5 -3 15.0 0 t15.0 0"/><path d="M540 489 q6.5 -3 13.0 0 t13.0 0"/><path d="M120 492 q6.5 -3 13.0 0 t13.0 0"/></g>
+<!-- lake: still water, far-shore and range reflections, soft shoreline, glints -->
+<path d="M62 483 C156 463 330 458 474 466 C548 471 598 480 610 491 C526 504 300 511 116 505 C72 502 52 492 62 483Z" fill="#5e7f4e" opacity=".55"/>
+<path d="M70 482 C160 466 330 462 470 470 C540 474 590 482 600 490 C520 500 300 506 120 500 C80 498 60 490 70 482Z" fill="url(#lakeA)"/>
+<g clip-path="url(#lakeclip)">
+ <g mask="url(#reflMask)">
+  <path d="M0 470 C80 482 150 490 240 486 C330 482 380 494 460 492 C560 488 600 482 660 478 L660 470Z" fill="var(--far)" opacity=".45"/>
+  <path d="M74.0 468 l4.4 6.7 l4.4 -6.7Z M87.5 468 l4.3 6.8 l4.3 -6.8Z M98.6 468 l4.3 5.1 l4.3 -5.1Z M110.0 468 l3.2 8.8 l3.2 -8.8Z M119.1 468 l5.0 4.5 l5.0 -4.5Z M131.0 468 l5.5 4.3 l5.5 -4.3Z M144.7 468 l4.5 7.9 l4.5 -7.9Z M152.8 468 l4.3 4.1 l4.3 -4.1Z M160.2 468 l3.6 5.1 l3.6 -5.1Z M167.5 468 l4.1 6.8 l4.1 -6.8Z M180.3 468 l4.6 7.1 l4.6 -7.1Z M190.8 468 l4.1 8.0 l4.1 -8.0Z M199.8 468 l5.5 10.0 l5.5 -10.0Z M212.7 468 l3.8 8.2 l3.8 -8.2Z M221.3 468 l3.2 5.7 l3.2 -5.7Z M233.6 468 l5.1 6.4 l5.1 -6.4Z M243.4 468 l5.1 9.7 l5.1 -9.7Z M250.4 468 l5.3 5.3 l5.3 -5.3Z M260.6 468 l4.0 9.9 l4.0 -9.9Z M268.2 468 l4.9 7.8 l4.9 -7.8Z M277.0 468 l3.8 4.5 l3.8 -4.5Z M290.8 468 l3.3 8.5 l3.3 -8.5Z M299.5 468 l3.1 4.6 l3.1 -4.6Z M312.1 468 l4.4 5.1 l4.4 -5.1Z M322.2 468 l4.8 5.1 l4.8 -5.1Z M330.1 468 l3.3 7.9 l3.3 -7.9Z M340.1 468 l3.7 5.3 l3.7 -5.3Z M353.9 468 l3.8 8.8 l3.8 -8.8Z M367.1 468 l4.0 5.3 l4.0 -5.3Z M380.1 468 l3.3 7.9 l3.3 -7.9Z M394.0 468 l3.6 5.3 l3.6 -5.3Z M406.4 468 l3.7 6.0 l3.7 -6.0Z M413.9 468 l4.5 4.5 l4.5 -4.5Z M422.6 468 l3.9 7.6 l3.9 -7.6Z M432.8 468 l4.2 9.8 l4.2 -9.8Z M443.8 468 l3.5 9.2 l3.5 -9.2Z M451.9 468 l5.0 9.5 l5.0 -9.5Z M460.6 468 l4.8 5.1 l4.8 -5.1Z M474.2 468 l5.4 5.2 l5.4 -5.2Z M487.4 468 l4.1 7.6 l4.1 -7.6Z M495.1 468 l5.4 4.2 l5.4 -4.2Z M503.8 468 l3.6 8.2 l3.6 -8.2Z M516.6 468 l3.7 7.6 l3.7 -7.6Z M524.8 468 l3.2 8.3 l3.2 -8.3Z M533.4 468 l5.1 7.4 l5.1 -7.4Z M544.7 468 l5.3 5.7 l5.3 -5.7Z M553.1 468 l3.7 4.1 l3.7 -4.1Z M563.2 468 l3.4 4.4 l3.4 -4.4Z M572.8 468 l3.3 7.4 l3.3 -7.4Z M582.3 468 l5.5 9.3 l5.5 -9.3Z M593.9 468 l4.5 8.1 l4.5 -8.1Z" fill="#2d5a44" opacity=".35" filter="url(#softR)"/>
+ </g>
+ <ellipse cx="420" cy="486" rx="70" ry="10" fill="url(#glint)"/>
+ <g fill="none" stroke="#ffffff" stroke-linecap="round"><path d="M126 474.5 h28" stroke-width="1.2" stroke-opacity="0.49"/><path d="M125 489.6 h10" stroke-width="0.8" stroke-opacity="0.68"/><path d="M257 500.0 h10" stroke-width="1.2" stroke-opacity="0.52"/><path d="M130 498.3 h24" stroke-width="0.8" stroke-opacity="0.71"/><path d="M531 483.1 h23" stroke-width="0.8" stroke-opacity="0.74"/><path d="M302 494.6 h27" stroke-width="1.2" stroke-opacity="0.36"/><path d="M415 483.9 h8" stroke-width="0.8" stroke-opacity="0.39"/><path d="M404 499.8 h27" stroke-width="1.2" stroke-opacity="0.50"/><path d="M540 492.0 h18" stroke-width="1" stroke-opacity="0.73"/><path d="M149 493.5 h9" stroke-width="1.2" stroke-opacity="0.39"/><path d="M120 498.9 h10" stroke-width="1.2" stroke-opacity="0.65"/><path d="M334 497.3 h16" stroke-width="0.8" stroke-opacity="0.66"/><path d="M203 478.4 h28" stroke-width="1.2" stroke-opacity="0.77"/><path d="M339 480.3 h17" stroke-width="1" stroke-opacity="0.44"/><path d="M308 495.0 h28" stroke-width="0.8" stroke-opacity="0.52"/><path d="M378 482.2 h11" stroke-width="1" stroke-opacity="0.51"/><path d="M522 475.1 h9" stroke-width="1" stroke-opacity="0.72"/><path d="M162 486.3 h28" stroke-width="1" stroke-opacity="0.52"/><path d="M349 491.5 h24" stroke-width="1.2" stroke-opacity="0.55"/><path d="M144 474.8 h27" stroke-width="0.8" stroke-opacity="0.66"/><path d="M239 483.2 h22" stroke-width="1.2" stroke-opacity="0.36"/><path d="M173 485.8 h9" stroke-width="1" stroke-opacity="0.46"/><path d="M175 475.2 h22" stroke-width="1" stroke-opacity="0.40"/><path d="M356 490.6 h16" stroke-width="0.8" stroke-opacity="0.66"/><path d="M202 486.4 h12" stroke-width="0.8" stroke-opacity="0.69"/><path d="M356 474.9 h13" stroke-width="1" stroke-opacity="0.59"/></g>
+ <path d="M80 484 C180 470 330 467 470 474 C540 478 586 485 598 490" fill="none" stroke="#f6fbfd" stroke-opacity=".7" stroke-width="1.4"/>
+</g>
+<path d="M120 500 C300 506 520 500 600 490" fill="none" stroke="#2c4a35" stroke-opacity=".35" stroke-width="2"/>
+<g fill="#7d8a86"><ellipse cx="96" cy="499" rx="9" ry="4"/><ellipse cx="108" cy="502" rx="5" ry="2.6" fill="#97a29e"/><ellipse cx="566" cy="494" rx="8" ry="3.6"/></g>
+<g stroke="#3f6b3a" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M136 503 q-2 -12 -6 -18"/><path d="M140 503 q0 -14 2 -20"/><path d="M144 503 q2 -10 8 -15"/><path d="M548 497 q-1 -10 -5 -15"/><path d="M552 497 q1 -12 4 -17"/></g>
 
 <!-- near meadow -->
 <path d="M0 475.6 L0 475.6 L20 473.8 L40 473 L60 473.6 L80 475.8 L100 479.7 L120 485 L140 491.2 L160 497.5 L180 503.4 L200 508.2 L220 511.5 L240 513 L260 512.8 L280 511.3 L300 508.8 L320 506 L340 503.4 L360 501.4 L380 500.4 L400 500.3 L420 500.9 L440 501.9 L460 502.7 L480 502.7 L500 501.6 L520 499.1 L540 495.2 L560 490.1 L580 484.4 L600 478.6 L620 473.4 L640 469.4 L660 467.2 L680 466.7 L700 468.2 L720 471.2 L740 475.2 L760 479.6 L780 483.8 L800 487.4 L820 489.9 L840 491.2 L860 491.6 L880 491.4 L900 491 L920 491 L940 491.8 L960 493.8 L980 496.9 L1000 501 L1020 505.6 L1040 510.1 L1060 514 L1080 516.7 L1100 517.6 L1120 516.7 L1140 513.9 L1160 509.6 L1180 504.3 L1200 498.5 L1220 493.1 L1240 488.6 L1260 485.2 L1280 483.3 L1300 482.6 L1320 482.9 L1340 483.7 L1360 484.4 L1380 484.6 L1400 483.9 L1420 482.3 L1440 479.8 L1440 640 L0 640Z" fill="url(#meadow)"/>
 <rect x="591" y="480.1" width="3" height="7.2" fill="#3a2a1c"/><path d="M567.2 481.3 Q581.1 479.5 592.5 463 Q603.8 479.5 617.8 481.3 Q592.5 478.3 567.2 481.3z" fill="var(--pineA)"/><path d="M567.2 481.3 Q581.1 479.5 592.5 463 L588.7 478.9z" fill="var(--pineLit)" opacity=".55"/><path d="M572.7 467.8 Q583.6 465.9 592.5 449.5 Q601.4 465.9 612.3 467.8 Q592.5 464.7 572.7 467.8z" fill="var(--pineA)"/><path d="M572.7 467.8 Q583.6 465.9 592.5 449.5 L589.5 465.3z" fill="var(--pineLit)" opacity=".55"/><path d="M578.2 454.2 Q586 452.4 592.5 435.9 Q598.9 452.4 606.8 454.2 Q592.5 451.2 578.2 454.2z" fill="var(--pineA)"/><path d="M578.2 454.2 Q586 452.4 592.5 435.9 L590.3 451.8z" fill="var(--pineLit)" opacity=".55"/><path d="M583.7 440.7 Q588.5 438.9 592.5 422.4 Q596.4 438.9 601.3 440.7 Q592.5 437.6 583.7 440.7z" fill="var(--pineA)"/><path d="M583.7 440.7 Q588.5 438.9 592.5 422.4 L591.2 438.2z" fill="var(--pineLit)" opacity=".55"/><rect x="596.8" y="478.6" width="2.2" height="5.4" fill="#3a2a1c"/><path d="M579.1 479.4 Q589.4 478.1 597.9 465.9 Q606.3 478.1 616.7 479.4 Q597.9 477.2 579.1 479.4z" fill="var(--pineA)"/><path d="M579.1 479.4 Q589.4 478.1 597.9 465.9 L595.1 477.7z" fill="var(--pineLit)" opacity=".55"/><path d="M583.2 469.4 Q591.3 468 597.9 455.8 Q604.5 468 612.6 469.4 Q597.9 467.1 583.2 469.4z" fill="var(--pineA)"/><path d="M583.2 469.4 Q591.3 468 597.9 455.8 L595.7 467.6z" fill="var(--pineLit)" opacity=".55"/><path d="M587.2 459.3 Q593.1 458 597.9 445.7 Q602.6 458 608.5 459.3 Q597.9 457.1 587.2 459.3z" fill="var(--pineA)"/><path d="M587.2 459.3 Q593.1 458 597.9 445.7 L596.3 457.5z" fill="var(--pineLit)" opacity=".55"/><path d="M591.3 449.2 Q594.9 447.9 597.9 435.7 Q600.8 447.9 604.4 449.2 Q597.9 447 591.3 449.2z" fill="var(--pineA)"/><path d="M591.3 449.2 Q594.9 447.9 597.9 435.7 L596.9 447.5z" fill="var(--pineLit)" opacity=".55"/><rect x="597.9" y="480.3" width="2.6" height="6.2" fill="#3a2a1c"/><path d="M577.5 481.3 Q589.4 479.7 599.2 465.6 Q608.9 479.7 620.9 481.3 Q599.2 478.7 577.5 481.3z" fill="var(--pineA)"/><path d="M577.5 481.3 Q589.4 479.7 599.2 465.6 L595.9 479.2z" fill="var(--pineLit)" opacity=".55"/><path d="M582.2 469.7 Q591.5 468.1 599.2 454 Q606.8 468.1 616.2 469.7 Q599.2 467.1 582.2 469.7z" fill="var(--pineA)"/><path d="M582.2 469.7 Q591.5 468.1 599.2 454 L596.6 467.6z" fill="var(--pineLit)" opacity=".55"/><path d="M586.9 458.1 Q593.7 456.5 599.2 442.4 Q604.7 456.5 611.4 458.1 Q599.2 455.5 586.9 458.1z" fill="var(--pineA)"/><path d="M586.9 458.1 Q593.7 456.5 599.2 442.4 L597.3 456z" fill="var(--pineLit)" opacity=".55"/><path d="M591.6 446.4 Q595.8 444.9 599.2 430.8 Q602.6 444.9 606.7 446.4 Q599.2 443.9 591.6 446.4z" fill="var(--pineA)"/><path d="M591.6 446.4 Q595.8 444.9 599.2 430.8 L598.1 444.4z" fill="var(--pineLit)" opacity=".55"/><rect x="641.9" y="470.8" width="2.1" height="5.1" fill="#3a2a1c"/><path d="M625.3 471.7 Q635 470.4 643 458.9 Q650.9 470.4 660.7 471.7 Q643 469.6 625.3 471.7z" fill="var(--pineA)"/><path d="M625.3 471.7 Q635 470.4 643 458.9 L640.3 470z" fill="var(--pineLit)" opacity=".55"/><path d="M629.1 462.2 Q636.8 460.9 643 449.4 Q649.2 460.9 656.8 462.2 Q643 460.1 629.1 462.2z" fill="var(--pineA)"/><path d="M629.1 462.2 Q636.8 460.9 643 449.4 L640.9 460.5z" fill="var(--pineLit)" opacity=".55"/><path d="M633 452.7 Q638.5 451.4 643 439.9 Q647.5 451.4 653 452.7 Q643 450.6 633 452.7z" fill="var(--pineA)"/><path d="M633 452.7 Q638.5 451.4 643 439.9 L641.5 451z" fill="var(--pineLit)" opacity=".55"/><path d="M636.8 443.2 Q640.2 442 643 430.4 Q645.7 442 649.1 443.2 Q643 441.1 636.8 443.2z" fill="var(--pineA)"/><path d="M636.8 443.2 Q640.2 442 643 430.4 L642.1 441.6z" fill="var(--pineLit)" opacity=".55"/><rect x="648.4" y="468.3" width="2.9" height="7" fill="#3a2a1c"/><path d="M625.3 469.5 Q638.8 467.8 649.9 451.8 Q660.9 467.8 674.4 469.5 Q649.9 466.6 625.3 469.5z" fill="var(--pineA)"/><path d="M625.3 469.5 Q638.8 467.8 649.9 451.8 L646.2 467.2z" fill="var(--pineLit)" opacity=".55"/><path d="M630.7 456.4 Q641.2 454.6 649.9 438.6 Q658.5 454.6 669.1 456.4 Q649.9 453.4 630.7 456.4z" fill="var(--pineA)"/><path d="M630.7 456.4 Q641.2 454.6 649.9 438.6 L647 454z" fill="var(--pineLit)" opacity=".55"/><path d="M636 443.2 Q643.6 441.5 649.9 425.5 Q656.1 441.5 663.7 443.2 Q649.9 440.3 636 443.2z" fill="var(--pineA)"/><path d="M636 443.2 Q643.6 441.5 649.9 425.5 L647.8 440.9z" fill="var(--pineLit)" opacity=".55"/><path d="M641.3 430.1 Q646 428.3 649.9 412.3 Q653.7 428.3 658.4 430.1 Q649.9 427.1 641.3 430.1z" fill="var(--pineA)"/><path d="M641.3 430.1 Q646 428.3 649.9 412.3 L648.6 427.7z" fill="var(--pineLit)" opacity=".55"/><rect x="700.2" y="468.6" width="2.5" height="5.9" fill="#3a2a1c"/><path d="M680.8 469.6 Q692.2 468.1 701.4 454.6 Q710.7 468.1 722.1 469.6 Q701.4 467.1 680.8 469.6z" fill="var(--pineA)"/><path d="M680.8 469.6 Q692.2 468.1 701.4 454.6 L698.3 467.6z" fill="var(--pineLit)" opacity=".55"/><path d="M685.3 458.5 Q694.2 457 701.4 443.6 Q708.7 457 717.6 458.5 Q701.4 456.1 685.3 458.5z" fill="var(--pineA)"/><path d="M685.3 458.5 Q694.2 457 701.4 443.6 L699 456.6z" fill="var(--pineLit)" opacity=".55"/><path d="M689.8 447.5 Q696.2 446 701.4 432.6 Q706.7 446 713.1 447.5 Q701.4 445 689.8 447.5z" fill="var(--pineA)"/><path d="M689.8 447.5 Q696.2 446 701.4 432.6 L699.7 445.5z" fill="var(--pineLit)" opacity=".55"/><path d="M694.3 436.4 Q698.2 435 701.4 421.5 Q704.7 435 708.6 436.4 Q701.4 434 694.3 436.4z" fill="var(--pineA)"/><path d="M694.3 436.4 Q698.2 435 701.4 421.5 L700.4 434.5z" fill="var(--pineLit)" opacity=".55"/><rect x="706" y="469.5" width="2.8" height="6.8" fill="#3a2a1c"/><path d="M683.6 470.6 Q696.7 468.9 707.4 453.4 Q718.1 468.9 731.2 470.6 Q707.4 467.8 683.6 470.6z" fill="var(--pineA)"/><path d="M683.6 470.6 Q696.7 468.9 707.4 453.4 L703.9 468.3z" fill="var(--pineLit)" opacity=".55"/><path d="M688.8 457.8 Q699.1 456.1 707.4 440.6 Q715.8 456.1 726 457.8 Q707.4 455 688.8 457.8z" fill="var(--pineA)"/><path d="M688.8 457.8 Q699.1 456.1 707.4 440.6 L704.6 455.6z" fill="var(--pineLit)" opacity=".55"/><path d="M694 445.1 Q701.4 443.4 707.4 427.9 Q713.5 443.4 720.9 445.1 Q707.4 442.3 694 445.1z" fill="var(--pineA)"/><path d="M694 445.1 Q701.4 443.4 707.4 427.9 L705.4 442.8z" fill="var(--pineLit)" opacity=".55"/><path d="M699.2 432.4 Q703.7 430.7 707.4 415.2 Q711.2 430.7 715.7 432.4 Q707.4 429.5 699.2 432.4z" fill="var(--pineA)"/><path d="M699.2 432.4 Q703.7 430.7 707.4 415.2 L706.2 430.1z" fill="var(--pineLit)" opacity=".55"/><rect x="713.2" y="468.3" width="2.5" height="5.9" fill="#3a2a1c"/><path d="M693.7 469.2 Q705.1 467.8 714.4 454.3 Q723.7 467.8 735.1 469.2 Q714.4 466.8 693.7 469.2z" fill="var(--pineA)"/><path d="M693.7 469.2 Q705.1 467.8 714.4 454.3 L711.3 467.3z" fill="var(--pineLit)" opacity=".55"/><path d="M698.2 458.2 Q707.1 456.7 714.4 443.2 Q721.7 456.7 730.6 458.2 Q714.4 455.7 698.2 458.2z" fill="var(--pineA)"/><path d="M698.2 458.2 Q707.1 456.7 714.4 443.2 L712 456.2z" fill="var(--pineLit)" opacity=".55"/><path d="M702.7 447.1 Q709.2 445.6 714.4 432.1 Q719.7 445.6 726.1 447.1 Q714.4 444.6 702.7 447.1z" fill="var(--pineA)"/><path d="M702.7 447.1 Q709.2 445.6 714.4 432.1 L712.7 445.1z" fill="var(--pineLit)" opacity=".55"/><path d="M707.2 436 Q711.2 434.5 714.4 421 Q717.7 434.5 721.6 436 Q714.4 433.5 707.2 436z" fill="var(--pineA)"/><path d="M707.2 436 Q711.2 434.5 714.4 421 L713.4 434z" fill="var(--pineLit)" opacity=".55"/><rect x="729.5" y="474.2" width="2.6" height="6.2" fill="#3a2a1c"/><path d="M709 475.2 Q721 473.6 730.8 459.4 Q740.6 473.6 752.5 475.2 Q730.8 472.6 709 475.2z" fill="var(--pineA)"/><path d="M709 475.2 Q721 473.6 730.8 459.4 L727.5 473.1z" fill="var(--pineLit)" opacity=".55"/><path d="M713.7 463.5 Q723.1 462 730.8 447.8 Q738.4 462 747.8 463.5 Q730.8 460.9 713.7 463.5z" fill="var(--pineA)"/><path d="M713.7 463.5 Q723.1 462 730.8 447.8 L728.2 461.5z" fill="var(--pineLit)" opacity=".55"/><path d="M718.5 451.9 Q725.2 450.3 730.8 436.1 Q736.3 450.3 743.1 451.9 Q730.8 449.3 718.5 451.9z" fill="var(--pineA)"/><path d="M718.5 451.9 Q725.2 450.3 730.8 436.1 L728.9 449.8z" fill="var(--pineLit)" opacity=".55"/><path d="M723.2 440.2 Q727.4 438.7 730.8 424.5 Q734.2 438.7 738.3 440.2 Q730.8 437.6 723.2 440.2z" fill="var(--pineA)"/><path d="M723.2 440.2 Q727.4 438.7 730.8 424.5 L729.6 438.1z" fill="var(--pineLit)" opacity=".55"/>
 <rect x="1017.7" y="504.8" width="2.3" height="5.4" fill="#3a2a1c"/><path d="M999.8 505.7 Q1010.3 504.4 1018.8 492 Q1027.4 504.4 1037.9 505.7 Q1018.8 503.5 999.8 505.7z" fill="var(--pineA)"/><path d="M999.8 505.7 Q1010.3 504.4 1018.8 492 L1016 503.9z" fill="var(--pineLit)" opacity=".55"/><path d="M1003.9 495.5 Q1012.1 494.2 1018.8 481.8 Q1025.5 494.2 1033.7 495.5 Q1018.8 493.3 1003.9 495.5z" fill="var(--pineA)"/><path d="M1003.9 495.5 Q1012.1 494.2 1018.8 481.8 L1016.6 493.7z" fill="var(--pineLit)" opacity=".55"/><path d="M1008.1 485.4 Q1014 484 1018.8 471.6 Q1023.7 484 1029.6 485.4 Q1018.8 483.1 1008.1 485.4z" fill="var(--pineA)"/><path d="M1008.1 485.4 Q1014 484 1018.8 471.6 L1017.2 483.5z" fill="var(--pineLit)" opacity=".55"/><path d="M1012.2 475.2 Q1015.9 473.8 1018.8 461.4 Q1021.8 473.8 1025.4 475.2 Q1018.8 472.9 1012.2 475.2z" fill="var(--pineA)"/><path d="M1012.2 475.2 Q1015.9 473.8 1018.8 461.4 L1017.8 473.3z" fill="var(--pineLit)" opacity=".55"/><rect x="1017.8" y="503.1" width="2.3" height="5.4" fill="#3a2a1c"/><path d="M1000 504 Q1010.4 502.6 1019 490.3 Q1027.5 502.6 1037.9 504 Q1019 501.7 1000 504z" fill="var(--pineA)"/><path d="M1000 504 Q1010.4 502.6 1019 490.3 L1016.1 502.2z" fill="var(--pineLit)" opacity=".55"/><path d="M1004.1 493.8 Q1012.3 492.5 1019 480.1 Q1025.6 492.5 1033.8 493.8 Q1019 491.6 1004.1 493.8z" fill="var(--pineA)"/><path d="M1004.1 493.8 Q1012.3 492.5 1019 480.1 L1016.7 492z" fill="var(--pineLit)" opacity=".55"/><path d="M1008.2 483.7 Q1014.1 482.3 1019 470 Q1023.8 482.3 1029.7 483.7 Q1019 481.4 1008.2 483.7z" fill="var(--pineA)"/><path d="M1008.2 483.7 Q1014.1 482.3 1019 470 L1017.3 481.9z" fill="var(--pineLit)" opacity=".55"/><path d="M1012.4 473.5 Q1016 472.2 1019 459.8 Q1021.9 472.2 1025.5 473.5 Q1019 471.3 1012.4 473.5z" fill="var(--pineA)"/><path d="M1012.4 473.5 Q1016 472.2 1019 459.8 L1018 471.7z" fill="var(--pineLit)" opacity=".55"/><rect x="1067.4" y="517" width="2.3" height="5.5" fill="#3a2a1c"/><path d="M1049.3 517.9 Q1059.9 516.5 1068.5 504 Q1077.2 516.5 1087.8 517.9 Q1068.5 515.6 1049.3 517.9z" fill="var(--pineA)"/><path d="M1049.3 517.9 Q1059.9 516.5 1068.5 504 L1065.7 516.1z" fill="var(--pineLit)" opacity=".55"/><path d="M1053.5 507.6 Q1061.8 506.2 1068.5 493.7 Q1075.3 506.2 1083.6 507.6 Q1068.5 505.3 1053.5 507.6z" fill="var(--pineA)"/><path d="M1053.5 507.6 Q1061.8 506.2 1068.5 493.7 L1066.3 505.8z" fill="var(--pineLit)" opacity=".55"/><path d="M1057.7 497.3 Q1063.6 495.9 1068.5 483.4 Q1073.4 495.9 1079.4 497.3 Q1068.5 495 1057.7 497.3z" fill="var(--pineA)"/><path d="M1057.7 497.3 Q1063.6 495.9 1068.5 483.4 L1066.9 495.4z" fill="var(--pineLit)" opacity=".55"/><path d="M1061.8 487 Q1065.5 485.6 1068.5 473.1 Q1071.6 485.6 1075.2 487 Q1068.5 484.7 1061.8 487z" fill="var(--pineA)"/><path d="M1061.8 487 Q1065.5 485.6 1068.5 473.1 L1067.5 485.1z" fill="var(--pineLit)" opacity=".55"/><rect x="1087.4" y="514.3" width="2.3" height="5.5" fill="#3a2a1c"/><path d="M1069.3 515.2 Q1079.9 513.9 1088.6 501.3 Q1097.3 513.9 1107.9 515.2 Q1088.6 513 1069.3 515.2z" fill="var(--pineA)"/><path d="M1069.3 515.2 Q1079.9 513.9 1088.6 501.3 L1085.7 513.4z" fill="var(--pineLit)" opacity=".55"/><path d="M1073.5 504.9 Q1081.8 503.5 1088.6 491 Q1095.4 503.5 1103.7 504.9 Q1088.6 502.6 1073.5 504.9z" fill="var(--pineA)"/><path d="M1073.5 504.9 Q1081.8 503.5 1088.6 491 L1086.3 503.1z" fill="var(--pineLit)" opacity=".55"/><path d="M1077.7 494.6 Q1083.7 493.2 1088.6 480.6 Q1093.5 493.2 1099.5 494.6 Q1088.6 492.3 1077.7 494.6z" fill="var(--pineA)"/><path d="M1077.7 494.6 Q1083.7 493.2 1088.6 480.6 L1086.9 492.7z" fill="var(--pineLit)" opacity=".55"/><path d="M1081.9 484.2 Q1085.6 482.9 1088.6 470.3 Q1091.6 482.9 1095.3 484.2 Q1088.6 481.9 1081.9 484.2z" fill="var(--pineA)"/><path d="M1081.9 484.2 Q1085.6 482.9 1088.6 470.3 L1087.6 482.4z" fill="var(--pineLit)" opacity=".55"/><rect x="1098" y="516.5" width="2.6" height="6.4" fill="#3a2a1c"/><path d="M1077.1 517.5 Q1089.4 515.9 1099.4 501.4 Q1109.4 515.9 1121.6 517.5 Q1099.4 514.9 1077.1 517.5z" fill="var(--pineA)"/><path d="M1077.1 517.5 Q1089.4 515.9 1099.4 501.4 L1096 515.4z" fill="var(--pineLit)" opacity=".55"/><path d="M1082 505.6 Q1091.5 504 1099.4 489.5 Q1107.2 504 1116.8 505.6 Q1099.4 503 1082 505.6z" fill="var(--pineA)"/><path d="M1082 505.6 Q1091.5 504 1099.4 489.5 L1096.8 503.5z" fill="var(--pineLit)" opacity=".55"/><path d="M1086.8 493.7 Q1093.7 492.1 1099.4 477.6 Q1105 492.1 1111.9 493.7 Q1099.4 491.1 1086.8 493.7z" fill="var(--pineA)"/><path d="M1086.8 493.7 Q1093.7 492.1 1099.4 477.6 L1097.5 491.6z" fill="var(--pineLit)" opacity=".55"/><path d="M1091.6 481.8 Q1095.9 480.2 1099.4 465.7 Q1102.8 480.2 1107.1 481.8 Q1099.4 479.1 1091.6 481.8z" fill="var(--pineA)"/><path d="M1091.6 481.8 Q1095.9 480.2 1099.4 465.7 L1098.2 479.7z" fill="var(--pineLit)" opacity=".55"/>
 <path d="M0 560 C220 538 460 548 700 552 C900 556 1100 540 1440 548 L1440 640 L0 640Z" fill="var(--ground)"/>
+<!-- the river crosses the meadow into the lake -->
+<path d="M840 386 C841.8 389.0 851.3 398.3 851 404 C850.7 409.7 844.5 415.7 838 420 C831.5 424.3 820.7 426.7 812 430 C803.3 433.3 794.3 438.7 786 440 C777.7 441.3 770.0 437.0 762 438 C754.0 439.0 746.0 443.7 738 446 C730.0 448.3 722.0 450.0 714 452 C706.0 454.0 698.3 455.7 690 458 C681.7 460.3 672.7 463.3 664 466 C655.3 468.7 646.7 471.3 638 474 C629.3 476.7 620.0 479.8 612 482 C604.0 484.2 593.7 486.2 590 487" fill="none" stroke="#2c6f8f" stroke-opacity=".35" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M840 386 C841.8 389.0 851.3 398.3 851 404 C850.7 409.7 844.5 415.7 838 420 C831.5 424.3 820.7 426.7 812 430 C803.3 433.3 794.3 438.7 786 440 C777.7 441.3 770.0 437.0 762 438 C754.0 439.0 746.0 443.7 738 446 C730.0 448.3 722.0 450.0 714 452 C706.0 454.0 698.3 455.7 690 458 C681.7 460.3 672.7 463.3 664 466 C655.3 468.7 646.7 471.3 638 474 C629.3 476.7 620.0 479.8 612 482 C604.0 484.2 593.7 486.2 590 487" fill="none" stroke="url(#riverW)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M840 386 C841.8 389.0 851.3 398.3 851 404 C850.7 409.7 844.5 415.7 838 420 C831.5 424.3 820.7 426.7 812 430 C803.3 433.3 794.3 438.7 786 440 C777.7 441.3 770.0 437.0 762 438 C754.0 439.0 746.0 443.7 738 446 C730.0 448.3 722.0 450.0 714 452 C706.0 454.0 698.3 455.7 690 458 C681.7 460.3 672.7 463.3 664 466 C655.3 468.7 646.7 471.3 638 474 C629.3 476.7 620.0 479.8 612 482 C604.0 484.2 593.7 486.2 590 487" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.2" stroke-dasharray="4 13" stroke-linecap="round"/><path d="M516 482 C548 473 602 475 622 481 C630 484 628 492 614 495 C590 500 548 499 522 494 C508 490 508 485 516 482Z" fill="url(#lakeA)"/><path d="M530 478 C560 473 606 476 622 481" fill="none" stroke="#f6fbfd" stroke-opacity=".7" stroke-width="1.3"/><path d="M576 488 h14 M598 485 h10" stroke="#fff" stroke-opacity=".7" stroke-width="1" stroke-linecap="round"/>
+
 <!-- trail start, worn into the meadow -->
 <path d="M860 640 C866 610 870 585 872 560 L896 560 C904 590 930 615 960 640Z" fill="var(--trail)" opacity=".55"/>
 
@@ -443,153 +499,176 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
  <circle cx="268" cy="590" r="2.6" fill="#f6d36b"/><circle cx="336" cy="604" r="2.6" fill="#fff4e6"/><circle cx="528" cy="592" r="2.6" fill="#f28c28"/><circle cx="748" cy="588" r="2.6" fill="#fff4e6"/><circle cx="1016" cy="600" r="2.6" fill="#f6d36b"/><circle cx="1088" cy="590" r="2.6" fill="#fff4e6"/><circle cx="1156" cy="610" r="2.6" fill="#f28c28"/>
 </g>
 
-<!-- trailhead kiosk -->
-<g transform="translate(700 470)">
- <ellipse cx="60" cy="98" rx="78" ry="8" fill="#08140f" opacity=".3"/>
- <rect x="6" y="18" width="10" height="80" fill="url(#wood)"/><rect x="104" y="18" width="10" height="80" fill="url(#wood)"/>
- <path d="M-8 22 L60 -12 L128 22 L120 26 L60 -4 L0 26Z" fill="#4a3220"/><path d="M-8 22 L60 -12 L60 -4 L0 26Z" fill="#6b4a2b"/>
- <rect x="16" y="22" width="88" height="56" rx="2" fill="#5e4024"/>
- <rect x="21" y="27" width="78" height="46" fill="#f3ead8"/>
- <path d="M26 66 C38 46 50 60 60 40 C68 28 80 44 94 34" stroke="#2fc484" stroke-width="2" fill="none"/>
- <path d="M60 40 L60 30 L68 33 L60 36" fill="#f28c28"/>
- <path d="M28 66 L94 66" stroke="#b7a88a" stroke-width="1"/>
- <text x="60" y="88" font-family="Inter,sans-serif" font-size="8.5" font-weight="800" fill="#f3ead8" text-anchor="middle" letter-spacing="1">TRAIL MAP</text>
+<!-- trailhead kiosk: set left of the signpost on the same ground line, same carved wood, map legend matches the sign blazes -->
+<g transform="translate(648 482) scale(1.08)">
+ <ellipse cx="60" cy="98" rx="80" ry="8" fill="#08140f" opacity=".3"/>
+ <rect x="6" y="18" width="10" height="80" fill="url(#board)" stroke="#2c1a0c" stroke-width=".8"/><rect x="6" y="18" width="10" height="80" fill="url(#grainW)"/>
+ <rect x="104" y="18" width="10" height="80" fill="url(#board)" stroke="#2c1a0c" stroke-width=".8"/><rect x="104" y="18" width="10" height="80" fill="url(#grainW)"/>
+ <path d="M-10 23 L60 -14 L130 23 L122 28 L60 -5 L-2 28Z" fill="#3b281a" stroke="#2c1a0c" stroke-width=".8"/>
+ <path d="M-10 23 L60 -14 L60 -5 L-2 28Z" fill="#5a3d25"/>
+ <g stroke="#2c1a0c" stroke-opacity=".45" stroke-width="1"><path d="M8 13 L60 -14 M24 5 L60 -14 M40 -3 L60 -14"/><path d="M112 13 L60 -14 M96 5 L60 -14 M80 -3 L60 -14"/></g>
+ <rect x="14" y="20" width="92" height="15" rx="2" fill="url(#board)" stroke="#2c1a0c" stroke-width="1"/><rect x="14" y="20" width="92" height="15" rx="2" fill="url(#grainW)"/><rect x="14" y="20" width="92" height="15" rx="2" fill="url(#boardHi)"/>
+ <text x="60" y="31.5" font-family="Fraunces,Georgia,'Times New Roman',serif" font-size="9.5" font-weight="600" fill="#f6ead2" text-anchor="middle" letter-spacing="2">TRAIL MAP</text>
+ <rect x="15" y="37" width="90" height="50" rx="2" fill="url(#board)" stroke="#2c1a0c" stroke-width="1"/>
+ <rect x="19" y="41" width="82" height="42" rx="1" fill="#f4ecda"/>
+ <g fill="none" stroke="#c9b78f" stroke-width=".7"><path d="M24 79 C34 66 42 60 50 48 C58 60 66 66 76 79"/><path d="M31 79 C39 70 44 64 50 56 C56 64 61 70 69 79"/></g>
+ <path d="M48 80 C42 72 50 64 46 56 C45 52 48 49 50 46" fill="none" stroke="#2fc484" stroke-width="1.6" stroke-dasharray="2.6 1.8"/>
+ <path d="M51 80 C54 72 50 64 53 56 C54 52 51 49 50 46" fill="none" stroke="#4fb0e6" stroke-width="1.6" stroke-dasharray="2.6 1.8"/>
+ <path d="M54 80 C64 74 60 64 58 56 C57 51 53 48 50 46" fill="none" stroke="#f7a24f" stroke-width="1.6" stroke-dasharray="2.6 1.8"/>
+ <path d="M50 46 V40 L55 42 L50 44" fill="#f28c28"/><circle cx="51" cy="80" r="1.8" fill="#0f2a20"/>
+ <g font-family="Fraunces,Georgia,'Times New Roman',serif" font-size="5.6" font-weight="600" fill="#3b281a">
+  <rect x="78" y="51" width="4" height="6" rx="1" fill="#2fc484"/><text x="84" y="56">Echo</text>
+  <rect x="78" y="60" width="4" height="6" rx="1" fill="#4fb0e6"/><text x="84" y="65">Ryver</text>
+  <rect x="78" y="69" width="4" height="6" rx="1" fill="#f7a24f"/><text x="84" y="74">Cairn</text>
+ </g>
 </g>
 
-<!-- signpost -->
-<g transform="translate(846 430)">
+<!-- signpost: carved wooden boards with each trail's painted blaze -->
+<g transform="translate(866 430)">
  <ellipse cx="22" cy="138" rx="56" ry="7" fill="#08140f" opacity=".3"/>
- <rect x="16" y="2" width="12" height="138" rx="2" fill="url(#wood)"/>
- <path d="M16 2 L22 -6 L28 2Z" fill="#4a3220"/>
- <path class="kx-t" data-tip="voice" d="M-56 16 H70 L88 32 L70 48 H-56Z" fill="#2fc484" stroke="#0f2a20" stroke-width="2"/>
- <path d="M-56 44 H70 L70 48 H-56Z" fill="#0f2a20" opacity=".18"/>
- <path class="kx-t" data-tip="ryver" d="M-52 56 H76 L94 72 L76 88 H-52Z" fill="#2f8fcb" stroke="#0f2a20" stroke-width="2"/>
- <path d="M-52 84 H76 L76 88 H-52Z" fill="#0f2a20" opacity=".18"/>
- <path class="kx-t" data-tip="cairn" d="M78 96 H-46 L-64 112 L-46 128 H78Z" fill="#fff4e6" stroke="#0f2a20" stroke-width="2"/>
- <g font-family="Inter,sans-serif" font-weight="800" font-size="13.5" fill="#0f2a20">
-  <text x="-12" y="37">ECHO</text><text x="-14" y="77" fill="#fff">RYVER</text><text x="-34" y="117">CAIRN</text>
- </g>
- <use href="#cairn-s" x="14" y="109" width="12" height="15"/>
+ <rect x="16" y="2" width="12" height="138" rx="2" fill="url(#board)"/><rect x="16" y="2" width="12" height="138" fill="url(#grainW)"/>
+ <path d="M15 3 L22 -6 L29 3Z" fill="#3b281a"/>
+ <g class="kx-t" data-tip="voice"><path d="M-56 16 H70 L88 32 L70 48 H-56Z" fill="url(#board)" stroke="#2c1a0c" stroke-width="1.6"/><path d="M-56 16 H70 L88 32 L70 48 H-56Z" fill="url(#grainW)"/><path d="M-56 16 H70 L88 32 L70 48 H-56Z" fill="url(#boardHi)"/><path d="M-50 22 h10 v20 h-10Z" fill="#2fc484"/><text x="-32" y="37" font-family="Fraunces,Georgia,'Times New Roman',serif" font-weight="600" font-size="15" letter-spacing="1.5" fill="#f6ead2">ECHO</text></g>
+ <g class="kx-t" data-tip="ryver"><path d="M-52 56 H76 L94 72 L76 88 H-52Z" fill="url(#board)" stroke="#2c1a0c" stroke-width="1.6"/><path d="M-52 56 H76 L94 72 L76 88 H-52Z" fill="url(#grainW)"/><path d="M-52 56 H76 L94 72 L76 88 H-52Z" fill="url(#boardHi)"/><path d="M-46 62 h10 v20 h-10Z" fill="#4fb0e6"/><text x="-28" y="77" font-family="Fraunces,Georgia,'Times New Roman',serif" font-weight="600" font-size="15" letter-spacing="1.5" fill="#f6ead2">RYVER</text></g>
+ <g class="kx-t" data-tip="cairn"><path d="M78 96 H-46 L-64 112 L-46 128 H78Z" fill="url(#board)" stroke="#2c1a0c" stroke-width="1.6"/><path d="M78 96 H-46 L-64 112 L-46 128 H78Z" fill="url(#grainW)"/><path d="M78 96 H-46 L-64 112 L-46 128 H78Z" fill="url(#boardHi)"/><path d="M62 102 h10 v20 h-10Z" fill="#f7a24f"/><text x="-38" y="117" font-family="Fraunces,Georgia,'Times New Roman',serif" font-weight="600" font-size="15" letter-spacing="1.5" fill="#f6ead2">CAIRN</text></g>
+ <use href="#cairn-s" x="38" y="104" width="13" height="16"/>
 </g>
 
 <!-- cairn at the start of the Cairn trail -->
-<use href="#cairn" x="1168" y="528" width="52" height="64"/>
+<use href="#cairn" x="1222" y="540" width="44" height="54"/>
 
 <!-- Dental Sherpa leads uphill, holding the dentist's hand -->
-<g class="kx-t" data-tip="sherpa" transform="translate(988 584) scale(1.34)"><g id="sherpa">
+<g class="kx-t" data-tip="sherpa" transform="translate(1040 590) scale(1.26)"><g id="sherpa">
  <ellipse cx="0" cy="1" rx="40" ry="6.5" fill="#08140f" opacity=".35"/>
  <!-- wooden staff -->
  <path d="M-34 -176 L-27 0" stroke="#6b4626" stroke-width="3.4" stroke-linecap="round"/>
  <path d="M-36 -182 q2 -6 6 -3" stroke="#6b4626" stroke-width="3.4" fill="none" stroke-linecap="round"/>
  <!-- prayer-flag tie on the staff -->
- <path d="M-33 -160 l9 3 l-1 6 l-9 -3z" fill="#3a7bd5"/><path d="M-32 -152 l9 3 l-1 6 l-9 -3z" fill="#f4f1e8"/><path d="M-31 -144 l9 3 l-1 6 l-9 -3z" fill="#d23b3b"/>
+ <path d="M-33 -160 l9 3 l-1 6 l-9 -3z" fill="#3a7bd5" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/><path d="M-32 -152 l9 3 l-1 6 l-9 -3z" fill="#f4f1e8" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/><path d="M-31 -144 l9 3 l-1 6 l-9 -3z" fill="#d23b3b" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <!-- boots -->
- <path d="M-20 -14 L-4 -14 L-3 -3 Q-3 0 -8 0 L-26 0 Q-27 -8 -20 -14Z" fill="#3a2414"/>
- <path d="M4 -14 L20 -14 L22 -3 Q22 0 17 0 L2 0 Q1 -8 4 -14Z" fill="#2c1b0f"/>
+ <path d="M-20 -14 L-4 -14 L-3 -3 Q-3 0 -8 0 L-26 0 Q-27 -8 -20 -14Z" fill="#3a2414" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M4 -14 L20 -14 L22 -3 Q22 0 17 0 L2 0 Q1 -8 4 -14Z" fill="#2c1b0f" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <path d="M-22 -10 h17 M3 -10 h17" stroke="#d23b3b" stroke-width="2"/>
  <!-- chuba robe -->
- <path d="M-22 -128 Q0 -138 22 -128 L30 -16 Q0 -10 -30 -16Z" fill="#7a2430"/>
- <path d="M4 -134 Q18 -132 22 -128 L30 -16 Q18 -13 8 -13Z" fill="#5c1a24"/>
- <path d="M-30 -16 Q0 -10 30 -16 L30 -21 Q0 -15 -30 -21Z" fill="#e8c46a"/>
+ <path d="M-22 -128 Q0 -138 22 -128 L30 -16 Q0 -10 -30 -16Z" fill="#7a2430" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M4 -134 Q18 -132 22 -128 L30 -16 Q18 -13 8 -13Z" fill="#5c1a24" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M-30 -16 Q0 -10 30 -16 L30 -21 Q0 -15 -30 -21Z" fill="#e8c46a" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <!-- fur collar crossing over -->
- <path d="M-14 -132 Q-2 -116 10 -100 L14 -104 Q2 -120 -6 -134Z" fill="#efe6d2"/>
+ <path d="M-14 -132 Q-2 -116 10 -100 L14 -104 Q2 -120 -6 -134Z" fill="#efe6d2" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <!-- striped pangden apron -->
- <rect x="-17" y="-86" width="26" height="62" rx="3" fill="#2f6fb5"/>
+ <rect x="-17" y="-86" width="26" height="62" rx="3" fill="#2f6fb5" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <g>
-  <rect x="-17" y="-80" width="26" height="5" fill="#d23b3b"/><rect x="-17" y="-70" width="26" height="5" fill="#f2b632"/>
-  <rect x="-17" y="-60" width="26" height="5" fill="#2fc484"/><rect x="-17" y="-50" width="26" height="5" fill="#f28c28"/>
-  <rect x="-17" y="-40" width="26" height="5" fill="#f4f1e8"/><rect x="-17" y="-30" width="26" height="5" fill="#d23b3b"/>
+  <rect x="-17" y="-80" width="26" height="5" fill="#d23b3b" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/><rect x="-17" y="-70" width="26" height="5" fill="#f2b632" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+  <rect x="-17" y="-60" width="26" height="5" fill="#2fc484" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/><rect x="-17" y="-50" width="26" height="5" fill="#f28c28" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+  <rect x="-17" y="-40" width="26" height="5" fill="#f4f1e8" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/><rect x="-17" y="-30" width="26" height="5" fill="#d23b3b" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  </g>
  <!-- sash -->
- <path d="M-24 -92 Q0 -86 25 -92 L25 -84 Q0 -78 -24 -84Z" fill="#f2b632"/>
+ <path d="M-24 -92 Q0 -86 25 -92 L25 -84 Q0 -78 -24 -84Z" fill="#f2b632" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <!-- arm holding the staff -->
- <path d="M-14 -122 Q-26 -108 -31 -96" stroke="#93353f" stroke-width="11" stroke-linecap="round" fill="none"/>
+ <path d="M-14 -122 Q-26 -108 -31 -96" stroke="#241510" stroke-width="12.8" stroke-linecap="round" fill="none"/><path d="M-14 -122 Q-26 -108 -31 -96" stroke="#93353f" stroke-width="11" stroke-linecap="round" fill="none"/>
  <path d="M-31 -96 q-1 -4 2 -6" stroke="#efe6d2" stroke-width="5" stroke-linecap="round"/>
- <circle cx="-31.5" cy="-93" r="4.8" fill="#c98a5e"/>
+ <circle cx="-31.5" cy="-93" r="4.8" fill="#c98a5e" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <!-- free arm reaching back to hold the dentist's hand -->
- <path d="M14 -122 Q26 -110 31 -96" stroke="#93353f" stroke-width="10" stroke-linecap="round" fill="none"/>
+ <path d="M14 -122 Q26 -110 31 -96" stroke="#241510" stroke-width="11.8" stroke-linecap="round" fill="none"/><path d="M14 -122 Q26 -110 31 -96" stroke="#93353f" stroke-width="10" stroke-linecap="round" fill="none"/>
  <path d="M30 -99 q4 1 5 4" stroke="#efe6d2" stroke-width="5" stroke-linecap="round"/>
- <circle cx="33" cy="-93" r="4.8" fill="#c98a5e"/>
+ <circle cx="33" cy="-93" r="4.8" fill="#c98a5e" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <!-- head -->
- <path d="M-5 -142 L5 -142 L5 -132 L-5 -132Z" fill="#a86c45"/>
- <ellipse cx="0" cy="-153" rx="11" ry="12" fill="#c98a5e"/>
- <ellipse cx="-6" cy="-152" rx="1.5" ry="1.9" fill="#1d1410"/><ellipse cx="4" cy="-152" rx="1.5" ry="1.9" fill="#1d1410"/>
+ <path d="M-5 -142 L5 -142 L5 -132 L-5 -132Z" fill="#a86c45" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <ellipse cx="0" cy="-153" rx="11" ry="12" fill="#c98a5e" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <ellipse cx="-6" cy="-152" rx="1.5" ry="1.9" fill="#1d1410" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/><ellipse cx="4" cy="-152" rx="1.5" ry="1.9" fill="#1d1410" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <path d="M-5 -145 q4 3 8 0" stroke="#6e3f27" stroke-width="1.3" fill="none" stroke-linecap="round"/>
  <path d="M-9 -149 q2 1 3 0 M3 -149 q2 1 3 0" stroke="#e0805e" stroke-width="1.4" opacity=".6"/>
  <!-- fur-lined hat with ear flaps -->
- <path d="M-13 -158 Q-14 -178 0 -180 Q14 -178 13 -158Z" fill="#f2b632"/>
- <path d="M-13 -160 Q0 -166 13 -160 L13 -156 Q0 -162 -13 -156Z" fill="#efe6d2"/>
- <path d="M-14 -160 Q-19 -150 -15 -140 L-11 -142 Q-13 -150 -10 -158Z" fill="#efe6d2"/>
- <path d="M14 -160 Q19 -150 15 -140 L11 -142 Q13 -150 10 -158Z" fill="#e3d8c0"/>
- <circle cx="0" cy="-182" r="3.2" fill="#d23b3b"/>
+ <path d="M-13 -158 Q-14 -178 0 -180 Q14 -178 13 -158Z" fill="#f2b632" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M-13 -160 Q0 -166 13 -160 L13 -156 Q0 -162 -13 -156Z" fill="#efe6d2" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M-14 -160 Q-19 -150 -15 -140 L-11 -142 Q-13 -150 -10 -158Z" fill="#efe6d2" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M14 -160 Q19 -150 15 -140 L11 -142 Q13 -150 10 -158Z" fill="#e3d8c0" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <circle cx="0" cy="-182" r="3.2" fill="#d23b3b" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <path d="M-6 -176 Q0 -172 6 -176" stroke="#d23b3b" stroke-width="1.6" fill="none"/>
+
+ <!-- art pass: folds and shading -->
+ <g fill="none" stroke="#4a1018" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"><path d="M-20 -60 Q-24 -38 -25 -20"/><path d="M-13 -100 Q-16 -92 -18 -88"/><path d="M20 -70 Q24 -44 25 -20"/><path d="M14 -112 Q18 -104 20 -96"/></g>
+ <path d="M4 -180 Q14 -176 13 -158 L6 -159 Q8 -172 4 -180Z" fill="#c98b14" opacity=".45"/>
+ <path d="M-9 -158 q3 -2 6 -1 M2 -159 q3 -1 6 1" stroke="#3b2414" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+ <path d="M-1 -152 q-1.5 3 .5 4.5" stroke="#8a5233" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+ <path d="M11 -163 Q12 -150 8 -142 L6 -144 Q9 -152 8 -161Z" fill="#8a5233" opacity=".35"/>
 </g></g>
 <!-- the dentist follows -->
-<g class="kx-t" data-tip="sherpa" transform="translate(1075 630) scale(1.55)"><g id="hiker">
+<g class="kx-t" data-tip="sherpa" transform="translate(1140 632) scale(1.46)"><g id="hiker">
  <ellipse cx="2" cy="1" rx="46" ry="7" fill="#08140f" opacity=".35"/>
  <!-- trekking pole (far hand) -->
  <path d="M31 -92 L40 0" stroke="#5b6670" stroke-width="2.6" stroke-linecap="round"/>
- <rect x="27.5" y="-104" width="6" height="14" rx="2.5" fill="#22303a" transform="rotate(-6 30 -97)"/>
- <ellipse cx="40" cy="0" rx="5" ry="1.6" fill="#22303a"/>
+ <rect x="27.5" y="-104" width="6" height="14" rx="2.5" fill="#22303a" transform="rotate(-6 30 -97)" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <ellipse cx="40" cy="0" rx="5" ry="1.6" fill="#22303a" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <!-- back leg -->
- <path d="M4 -60 L19 -60 L21 -16 L8 -16 Z" fill="#222e3a"/>
- <path d="M6 -17 L21 -17 L25 -4 Q26 0 21 0 L3 0 Q1 -9 6 -17Z" fill="#5a3a20"/>
- <rect x="2" y="-3" width="24" height="3.6" rx="1.6" fill="#22150b"/>
+ <path d="M4 -60 L19 -60 L21 -16 L8 -16 Z" fill="#222e3a" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M6 -17 L21 -17 L25 -4 Q26 0 21 0 L3 0 Q1 -9 6 -17Z" fill="#5a3a20" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <rect x="2" y="-3" width="24" height="3.6" rx="1.6" fill="#22150b" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <path d="M9 -13 L19 -12 M9 -9 L20 -8" stroke="#c9a46a" stroke-width="1.2"/>
  <!-- front leg, striding toward the trail -->
- <path d="M-17 -60 L-2 -60 L-10 -15 L-25 -16 Z" fill="#2f3e4e"/>
+ <path d="M-17 -60 L-2 -60 L-10 -15 L-25 -16 Z" fill="#2f3e4e" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <path d="M-12 -40 L-6 -39" stroke="#222e3a" stroke-width="1.5"/>
- <path d="M-27 -17 L-10 -16 L-8 -5 Q-8 0 -13 0 L-36 0 Q-38 -7 -27 -17Z" fill="#6b4626"/>
- <rect x="-38" y="-3" width="31" height="3.6" rx="1.6" fill="#22150b"/>
+ <path d="M-27 -17 L-10 -16 L-8 -5 Q-8 0 -13 0 L-36 0 Q-38 -7 -27 -17Z" fill="#6b4626" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <rect x="-38" y="-3" width="31" height="3.6" rx="1.6" fill="#22150b" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <path d="M-24 -13 L-13 -12 M-25 -9 L-12 -8" stroke="#d7b277" stroke-width="1.2"/>
  <!-- white coat -->
- <path d="M-21 -131 Q-4 -139 15 -131 L22 -113 L30 -54 Q4 -47 -29 -54 L-25 -112Z" fill="#fdfefd"/>
- <path d="M3 -135 Q14 -133 17 -124 L30 -54 Q17 -50 5 -50Z" fill="#d6e0dc"/>
- <path d="M-29 -54 Q4 -47 30 -54 L30 -51 Q4 -44 -29 -51Z" fill="#c3cfca"/>
+ <path d="M-21 -131 Q-4 -139 15 -131 L22 -113 L30 -54 Q4 -47 -29 -54 L-25 -112Z" fill="#fdfefd" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M3 -135 Q14 -133 17 -124 L30 -54 Q17 -50 5 -50Z" fill="#d6e0dc" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M-29 -54 Q4 -47 30 -54 L30 -51 Q4 -44 -29 -51Z" fill="#c3cfca" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <path d="M-12 -104 Q-15 -80 -18 -56 M-3 -98 L-5 -52 M11 -96 Q14 -74 15 -51" stroke="#c3cfca" stroke-width="1.3" fill="none"/>
  <path d="M-7 -136 L-1 -118 L5 -136" fill="none" stroke="#c3cfca" stroke-width="1.6"/>
  <path d="M-22 -84 L-9 -84 L-9 -76 L-22 -76Z" fill="none" stroke="#c3cfca" stroke-width="1.3"/>
  <!-- backpack -->
- <path d="M9 -134 Q32 -137 37 -119 L39 -84 Q38 -73 24 -73 L11 -76 Q7 -100 9 -134Z" fill="#1f5c43"/>
- <path d="M24 -133 Q35 -129 37 -119 L39 -84 Q38 -75 30 -73Z" fill="#164531"/>
- <path d="M12 -118 Q24 -122 36 -116 L36 -108 Q24 -112 12 -108Z" fill="#2a7a59"/>
+ <path d="M9 -134 Q32 -137 37 -119 L39 -84 Q38 -73 24 -73 L11 -76 Q7 -100 9 -134Z" fill="#1f5c43" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M24 -133 Q35 -129 37 -119 L39 -84 Q38 -75 30 -73Z" fill="#164531" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M12 -118 Q24 -122 36 -116 L36 -108 Q24 -112 12 -108Z" fill="#2a7a59" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <rect x="15" y="-98" width="17" height="15" rx="4" fill="#164531" stroke="#2a7a59" stroke-width="1.4"/>
- <rect x="8" y="-144" width="31" height="12" rx="6" fill="#f28c28"/>
- <rect x="8" y="-144" width="31" height="4" rx="2" fill="#ffb066"/>
- <ellipse cx="39" cy="-138" rx="3" ry="6" fill="#c96a14"/>
+ <rect x="8" y="-144" width="31" height="12" rx="6" fill="#f28c28" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <rect x="8" y="-144" width="31" height="4" rx="2" fill="#ffb066" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <ellipse cx="39" cy="-138" rx="3" ry="6" fill="#c96a14" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <path d="M15 -144 L15 -130 M31 -144 L31 -130" stroke="#3a2a1c" stroke-width="1.6"/>
- <path d="M-1 -131 Q8 -112 6 -90" stroke="#123526" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+ <path d="M-1 -131 Q8 -112 6 -90" stroke="#241510" stroke-width="6.3" fill="none" stroke-linecap="round"/><path d="M-1 -131 Q8 -112 6 -90" stroke="#123526" stroke-width="4.5" fill="none" stroke-linecap="round"/>
  <!-- far arm on the pole -->
- <path d="M14 -122 Q22 -106 28 -95" stroke="#d6e0dc" stroke-width="10" stroke-linecap="round" fill="none"/>
- <circle cx="29.5" cy="-93" r="5" fill="#c98f6a"/>
+ <path d="M14 -122 Q22 -106 28 -95" stroke="#241510" stroke-width="11.8" stroke-linecap="round" fill="none"/><path d="M14 -122 Q22 -106 28 -95" stroke="#d6e0dc" stroke-width="10" stroke-linecap="round" fill="none"/>
+ <circle cx="29.5" cy="-93" r="5" fill="#c98f6a" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <!-- neck and head, looking up at the summit -->
  <g transform="translate(0 7)">
- <path d="M-8 -146 L1 -146 L2 -132 L-7 -132Z" fill="#c98f6a"/>
- <ellipse cx="-4" cy="-156" rx="11.5" ry="12.5" fill="#e7b48e" transform="rotate(-12 -4 -156)"/>
- <path d="M-15 -160 Q-19 -157 -16 -153 Z" fill="#e7b48e"/>
+ <path d="M-8 -146 L1 -146 L2 -132 L-7 -132Z" fill="#c98f6a" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <ellipse cx="-4" cy="-156" rx="11.5" ry="12.5" fill="#e7b48e" transform="rotate(-12 -4 -156)" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M-15 -160 Q-19 -157 -16 -153 Z" fill="#e7b48e" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <path d="M-15.5 -158 q-4 1 -2 5" stroke="#c98f6a" stroke-width="1.2" fill="none"/>
- <ellipse cx="3" cy="-153" rx="3" ry="4" fill="#c98f6a"/>
- <path d="M-14 -164 Q-11 -172 -1 -171 Q10 -169 9 -156 Q8 -149 4 -146 Q5 -154 1 -158 Q-6 -162 -14 -164Z" fill="#3b2a1e"/>
+ <ellipse cx="3" cy="-153" rx="3" ry="4" fill="#c98f6a" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M-14 -164 Q-11 -172 -1 -171 Q10 -169 9 -156 Q8 -149 4 -146 Q5 -154 1 -158 Q-6 -162 -14 -164Z" fill="#3b2a1e" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <path d="M-12 -167 Q-4 -171 6 -166" stroke="#56402e" stroke-width="1.4" fill="none"/>
  <!-- dental loupes on a headband -->
  <path d="M-15 -165 Q-3 -170 9 -162" stroke="#1d2730" stroke-width="2.4" fill="none"/>
- <rect x="-22" y="-163" width="8" height="5" rx="2" fill="#1d2730" transform="rotate(-24 -18 -160)"/>
- <circle cx="-21.5" cy="-163" r="1.6" fill="#7fd1ff"/>
- <ellipse cx="-11" cy="-156" rx="1.5" ry="2" fill="#1d2730"/>
+ <rect x="-22" y="-163" width="8" height="5" rx="2" fill="#1d2730" transform="rotate(-24 -18 -160)" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <circle cx="-21.5" cy="-163" r="1.6" fill="#7fd1ff" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+ <ellipse cx="-11" cy="-156" rx="1.5" ry="2" fill="#1d2730" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
  <path d="M-14 -161 q3 -2 6 -1" stroke="#3b2a1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
  <path d="M-13 -148 q2 1 4 0" stroke="#a8694a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
  <path d="M0 -158 q2 5 1 9" stroke="#3b2a1e" stroke-width="2" fill="none"/>
  </g>
  <!-- near arm pointing up the trail -->
- <path d="M-15 -125 Q-24 -114 -27 -106" stroke="#fdfefd" stroke-width="11" stroke-linecap="round" fill="none"/>
+ <path d="M-15 -125 Q-24 -114 -27 -106" stroke="#241510" stroke-width="12.8" stroke-linecap="round" fill="none"/><path d="M-15 -125 Q-24 -114 -27 -106" stroke="#fdfefd" stroke-width="11" stroke-linecap="round" fill="none"/>
  <path d="M-14 -120 Q-22 -111 -25 -104" stroke="#c3cfca" stroke-width="2" stroke-linecap="round" fill="none"/>
- <circle cx="-29" cy="-102" r="5" fill="#e7b48e"/>
+ <circle cx="-29" cy="-102" r="5" fill="#e7b48e" stroke="#241510" stroke-width=".9" stroke-linejoin="round"/>
+
+ <!-- art pass: folds and shading -->
+ <g fill="none" stroke="#9fb0aa" stroke-width="1.1" stroke-linecap="round"><path d="M-22 -100 Q-24 -82 -26 -60"/><path d="M18 -112 Q22 -90 26 -60"/><path d="M-4 -60 q4 3 9 0"/></g>
+ <path d="M-29 -54 Q-27 -80 -25 -112 L-21 -112 Q-23 -82 -24 -55Z" fill="#e7eeeb"/>
+ <path d="M15 -133 Q26 -128 30 -118 L36 -84 Q33 -80 30 -82Z" fill="#fff" opacity=".18"/>
+ <g transform="translate(0 7)"><path d="M-14 -153 q-3 2 -1 4" stroke="#b97a55" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+ <path d="M-10 -168 Q-4 -171 2 -168 M-6 -170 Q0 -173 6 -169" stroke="#2a1d14" stroke-width="1" fill="none" stroke-linecap="round"/></g>
 </g></g>
 <!-- hover box under the Dental Sherpa -->
-<g class="kx-t" data-tip="sherpa" tabindex="0" font-family="Inter,sans-serif" font-weight="700" font-size="15">
- <rect x="924" y="598" width="128" height="26" rx="13" fill="#fff4e6" stroke="#7a2430" stroke-width="1.5"/>
- <text x="988" y="616" fill="#7a2430" text-anchor="middle">Dental Sherpa</text>
+<g class="kx-t" data-tip="sherpa" tabindex="0">
+ <rect x="970" y="597" width="140" height="28" rx="4" fill="url(#board)" stroke="#2c1a0c" stroke-width="1.2"/>
+ <rect x="970" y="597" width="140" height="28" rx="4" fill="url(#grainW)"/><rect x="970" y="597" width="140" height="28" rx="4" fill="url(#boardHi)"/>
+ <rect x="977" y="604" width="6" height="14" rx="1.5" fill="#9b6ce0"/>
+ <text x="1046" y="616" font-family="Fraunces,Georgia,'Times New Roman',serif" font-weight="600" font-size="15" letter-spacing=".5" fill="#f6ead2" text-anchor="middle">Dental Sherpa</text>
 </g>
+<rect width="1440" height="640" filter="url(#paper)" opacity=".16" pointer-events="none"/>
 </svg>
 <!--/HERO-->
  </div>
@@ -604,7 +683,7 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
     <figure><img src="assets/staircase.jpg" alt="Cartoon teeth climbing a staircase from paper charts to typing at night, templates, do-it-yourself AI, and Katahdin at the top"><figcaption><b>From paper chart to the summit</b>Paper, late-night typing, templates, DIY AI, then Katahdin: talk, done.</figcaption></figure>
     <figure><img src="assets/feature-level.jpg" alt="Hike Preparation setup screen where the doctor customizes the hiking experience with Simple Mode, Cue Card Mode and Lawyer Mode"><figcaption><b>Hike Preparation</b>Gathering the equipment for a successful hike: customize your hiking experience with Simple, Cue Card or Lawyer Mode.</figcaption></figure>
     <figure><img src="assets/sherpa-case.jpg" alt="Ryver case page with diagnostic and doctor directives"><figcaption><b>Ryver case page</b>Diagnosis first: diagnostic directives in, treatment strategies out.</figcaption></figure>
-    <figure><img src="assets/sherpa-deck.jpg" alt="Grid of consult presentation slides made by Ryver"><figcaption><b>Consult presentation</b>A patient-ready slide deck built from the same case, plus a patient-friendly summary emailed to the patient.</figcaption></figure>
+    <figure><img src="assets/ryver-deck.jpg" alt="Two consult presentation slides made by Ryver: the patient's problem list, diagnosis first, and three treatment paths from simplest to most complete with fees"><figcaption><b>Consult presentation</b>Abbreviated sample: a patient-ready slide deck built from the same case, plus a patient-friendly summary emailed to the patient.</figcaption></figure>
    </div>
    <p class="note" style="color:#88a898">Screens show sample patients only.</p>
   </div>
@@ -616,7 +695,7 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
    <p class="lead" style="margin-top:12px">Katahdin is the mountain, and Echo, Ryver and Cairn are its trails. Each trail stands on its own. Together they take the paperwork, the treatment planning and the loose ends off a dentist's evening, and close the documentation gaps that create risk. Dental Sherpa powers every trail and walks beside you the whole way.</p>
    <div class="paths">
     <a class="path ec" href="#voice-charting" data-tip="voice"><svg class="mk big" width="48" height="48" aria-hidden="true"><use href="#m-echo"/></svg><p class="tag">Trail one</p><p class="pw"><svg class="mk" width="16" height="16" aria-hidden="true"><use href="#m-sherpa"/></svg>Powered by Dental Sherpa</p><h3>Echo Voice Charting</h3><p>Most dental voice tools just transcribe. Echo guides you through the appointment, cue by cue, for maximum medical-legal compliance, then drafts a chart note customized to you.</p><span class="more">Explore Echo &#8594;</span></a>
-    <a class="path ryv" href="#ryver" data-tip="ryver"><svg class="mk big" width="48" height="48" aria-hidden="true"><use href="#m-ryver"/></svg><p class="tag">Trail two</p><p class="pw"><svg class="mk" width="16" height="16" aria-hidden="true"><use href="#m-sherpa"/></svg>Powered by Dental Sherpa</p><h3>Ryver Dental Treatment Planning</h3><p>Katahdin's Ryver Diagnostic Treatment Process treatment plans diagnosis first: the diagnosis is the groundwork, then every strategy is laid out with its risks, benefits and alternatives, so the informed-consent conversation is documented, not just spoken.</p><span class="more">Explore Ryver &#8594;</span></a>
+    <a class="path ryv" href="#ryver" data-tip="ryver"><svg class="mk big" width="48" height="48" aria-hidden="true"><use href="#m-ryver"/></svg><p class="tag">Trail two</p><p class="pw"><svg class="mk" width="16" height="16" aria-hidden="true"><use href="#m-sherpa"/></svg>Powered by Dental Sherpa</p><h3>Ryver Dental Treatment Planning (diagnosis first)</h3><p>Katahdin's Ryver Diagnostic Treatment Process treatment plans diagnosis first: the diagnosis is the groundwork, then every strategy is laid out with its risks, benefits and alternatives, so the informed-consent conversation is documented, not just spoken.</p><span class="more">Explore Ryver &#8594;</span></a>
     <a class="path cn" href="#cairn" data-tip="cairn"><svg class="ci" viewBox="0 0 100 122" aria-hidden="true"><use href="#cairn"/></svg><p class="tag">Trail three</p><p class="pw"><svg class="mk" width="16" height="16" aria-hidden="true"><use href="#m-sherpa"/></svg>Powered by Dental Sherpa</p><h3>Cairn</h3><p>Katahdin's voice-activated agent that lives with every employee to help them improve efficiency and compliance: action items, sticky notes, patient handouts, code checks and answers from your own practice library, so nothing gets lost.</p><span class="more">Explore Cairn &#8594;</span></a>
    </div>
   </div>
@@ -627,8 +706,8 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
    <div>
     <p class="tag sh"><svg class="mk" width="28" height="28" aria-hidden="true"><use href="#m-sherpa"/></svg>The intelligence behind every trail</p>
     <h2>Dental Sherpa, the intelligence behind Katahdin</h2>
-    <p class="lead" style="margin-top:14px">Dental Sherpa is the smart clinical AI that powers Katahdin. It is trained on the clinical expertise of Dr. Nicholas Roy, a Master of the Academy of General Dentistry (MAGD), and updated over time, and it shapes how every Katahdin output is produced: Echo's chart notes, Ryver's treatment plans and Cairn's answers. Dr. Roy's approach is the starting point, not the limit. These are the default settings, and each doctor can customize them and teach Dental Sherpa to reflect their own clinical preferences. It is not a trail. It is the guide who walks every trail with you, helping with each part of high-quality treatment planning, documentation and clinical execution, so every dentist can climb to a higher level of clinical ability.</p>
-    <p class="lead" style="margin-top:12px">Look for the Dental Sherpa guidance buttons across the suite. Tap one for help at that step.</p>
+    <p class="lead" style="margin-top:14px">Dental Sherpa is the smart clinical AI that powers Katahdin. It was created by a Master of the Academy of General Dentistry (MAGD) with 20 years of experience in guiding dentists to a higher level of clinical care, it is updated over time, and it shapes how every Katahdin output is produced: Echo's chart notes, Ryver's treatment plans and Cairn's answers. That expertise is the starting point, not the limit. These are the default settings, and each doctor can customize them and teach Dental Sherpa to reflect their own clinical preferences. It is not a trail. It is the guide who walks every trail with you, helping with each part of high-quality treatment planning, documentation and clinical execution, so every dentist can climb to a higher level of clinical ability.</p>
+    <p class="lead" style="margin-top:12px">Look for the Dental Sherpa guidance buttons across the suite. Tap one for help at that step.</p><div class="kchat" aria-label="Sample conversation with Cairn"><p class="kc-me"><span>Team member</span>"Cairn, please print the surgical post-op form."</p><p class="kc-ai"><span>Cairn</span>"Would you like the extraction post-op form, the ridge preservation post-op form, or something else?"</p><p class="kc-me"><span>Team member</span>"Ridge preservation."</p><p class="kc-ai"><span>Cairn</span>"Printing the ridge preservation post-op form now."</p><small>Dental Sherpa knows which post-op forms your practice uses, so Cairn can offer the right choices.</small></div>
     <button type="button" class="sg" data-sg="sherpa"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-13 4 8 3-5 5 10z" fill="#f28c28"/></svg>Dental Sherpa guidance</button>
    </div>
    <svg viewBox="-60 -200 120 210" role="img" aria-label="Dental Sherpa, a mountain guide in Himalayan dress with a fur-lined hat, a striped apron and a wooden staff"><g id="sherpa">
@@ -873,12 +952,13 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
   <div class="wrap">
    <h2>Just ask Cairn</h2>
    <p class="lead" style="margin-top:12px">Every team member wears a lapel mic. Cairn listens for its name and answers from your own practice, not the internet, so managers spend less time answering the same questions.</p>
+   <div class="kchat" aria-label="Sample conversation with Cairn"><p class="kc-me"><span>Team member</span>"Cairn, please print the surgical post-op form."</p><p class="kc-ai"><span>Cairn</span>"Would you like the extraction post-op form, the ridge preservation post-op form, or something else?"</p><p class="kc-me"><span>Team member</span>"Ridge preservation."</p><p class="kc-ai"><span>Cairn</span>"Printing the ridge preservation post-op form now."</p><small>Cairn asks a quick question when a request could mean more than one thing, so the right form gets printed the first time.</small></div>
    <div class="agent">
     <div class="ag hb"><b>Employee handbook</b><q>"Cairn, how many days off do I have left?"</q><p>Cairn houses the practice's employee handbook, so the team can ask about days off left, holidays, dress code and other policies and get the approved answer, without pulling the office manager away.</p><small class="soon">Planned</small></div>
     <div class="ag"><b>Ask Cairn</b><q>"Cairn, who do I call when the compressor stops?"</q><p>Answers from your own management-approved practice library, the same for everyone.</p><small class="soon">Planned</small></div>
     <div class="ag"><b>Dewey Dental System</b><q>"Cairn, where are the AA batteries?"</q><p>Every drawer has an ID and every item is catalogued, so Cairn points you to the right drawer.</p><small class="soon">Planned</small></div>
     <div class="ag"><b>Front desk answers</b><q>"Cairn, do we take Delta Dental?"</q><p>Quick, approved answers for the front desk, with the practice's best practices loaded in.</p><small class="soon">Planned</small></div>
-    <div class="ag"><b>Switchback callbacks</b><q>"Cairn, tell Dr. Roy Mrs. Lee called about her crown."</q><p>Phone messages land on the right doctor's callback board until the loop is closed.</p><small class="soon">Planned</small></div>
+    <div class="ag"><b>Switchback callbacks</b><q>"Cairn, tell the doctor Mrs. Lee called about her crown."</q><p>Phone messages land on the right doctor's callback board until the loop is closed.</p><small class="soon">Planned</small></div>
     <div class="ag"><b>Voice CDT check</b><q>"Cairn, what's the code for a crown buildup?"</q><p>A second look at the code before the claim goes out.</p><small class="soon">In progress</small></div>
     <div class="ag"><b>Action items</b><q>"Cairn, remind me to order more gloves."</q><p>Lands on one shared list for the team, with the owner and the due date.</p><small>In use</small></div>
    </div>
@@ -941,7 +1021,7 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
   <div class="wrap split">
    <div class="why">
     <h3>Who we are</h3>
-    <p style="margin-top:10px">Created by Nicholas K. Roy, DMD, MAGD, a general dentist, in partnership with the New England Center for Advanced Dental Education (NECADE).</p>
+    <p style="margin-top:10px">Created by a Master of the Academy of General Dentistry (MAGD) with 20 years of experience in guiding dentists to a higher level of clinical care, in partnership with the New England Center for Advanced Dental Education (NECADE).</p>
     <p>Katahdin Dental, Maine.</p>
     <p>Contact: <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nick@katahdindental.com" target="_blank" rel="noopener">nick@katahdindental.com</a> (opens Gmail)<br><span class="em-alt">Other ways: <a href="https://outlook.office.com/mail/deeplink/compose?to=nick@katahdindental.com" target="_blank" rel="noopener">Outlook</a> &middot; <button type="button" class="em-copy" data-email="nick@katahdindental.com">Copy address</button> &middot; <a href="mailto:nick@katahdindental.com">My email app</a></span></p>
    </div>
@@ -971,7 +1051,7 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
   </div>
   <div class="legal">
    <span>&copy; 2026 Katahdin Dental. All rights reserved.</span>
-   <span>Website version 1.4</span>
+   <span>Website version 1.5</span>
   </div>
   <p class="fine">Katahdin drafts clinical documentation for review by a licensed dentist and does not replace professional judgment. CDT is a registered trademark of the American Dental Association. Katahdin Dental is not affiliated with Baxter State Park.</p>
  </div>
@@ -1014,7 +1094,7 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
  d.addEventListener('click',e=>{if(e.target===d)d.close()});
 }
 </script>
-<script>(function(){var T={"voice": {"h": "Echo voice charting", "c": "#2fc484", "what": "Records the visit, guides it with live cue cards, and drafts a legally compliant chart note before you leave the operatory.", "links": ["Exam findings and diagnoses flow into Ryver.", "Spoken action words hand follow-ups to Cairn.", "Dental Sherpa coaches each cue as you go."]}, "ryver": {"h": "Ryver Diagnostic Treatment Process", "c": "#2f8fcb", "what": "Diagnosis-first treatment planning: the problem list comes first, then strategies with risks and alternatives, a consult presentation and a patient-friendly summary.", "links": ["Starts from the Echo exam note.", "Cairn tracks the accepted plan's follow-ups.", "Dental Sherpa guides every diagnosis and choice."]}, "cairn": {"h": "Cairn", "c": "#f28c28", "what": "A voice-activated agent that lives with every employee to help them improve efficiency and compliance.", "links": ["Picks up action items from Echo and Ryver.", "Answers from your practice's own approved library.", "Keeps every loose end marked until it's closed."]}, "sherpa": {"h": "Dental Sherpa", "c": "#7a2430", "what": "The clinical intelligence that powers Katahdin, trained on Dr. Roy's expertise (MAGD) as the default, and taught by each doctor to reflect their own preferences. It shapes every chart note, treatment plan and answer, and guides you step by step.", "links": ["Powers Echo, Ryver and Cairn behind the scenes.", "Cue coaching in Echo, diagnosis guidance in Ryver.", "Best practices for the whole team through Cairn."]}};var d=document.createElement('div');d.className='kx-tip';d.setAttribute('role','tooltip');document.body.appendChild(d);
+<script>(function(){var T={"voice": {"h": "Echo voice charting", "c": "#2fc484", "what": "Records the visit, guides it with live cue cards, and drafts a legally compliant chart note before you leave the operatory.", "links": ["Exam findings and diagnoses flow into Ryver.", "Spoken action words hand follow-ups to Cairn.", "Dental Sherpa coaches each cue as you go."]}, "ryver": {"h": "Ryver Diagnostic Treatment Process", "c": "#2f8fcb", "what": "Diagnosis-first treatment planning: the problem list comes first, then strategies with risks and alternatives, a consult presentation and a patient-friendly summary.", "links": ["Starts from the Echo exam note.", "Cairn tracks the accepted plan's follow-ups.", "Dental Sherpa guides every diagnosis and choice."]}, "cairn": {"h": "Cairn", "c": "#f28c28", "what": "A voice-activated agent that lives with every employee to help them improve efficiency and compliance.", "links": ["Picks up action items from Echo and Ryver.", "Answers from your practice's own approved library.", "Keeps every loose end marked until it's closed."]}, "sherpa": {"h": "Dental Sherpa", "c": "#7a2430", "what": "The clinical intelligence that powers Katahdin, created by a Master of the Academy of General Dentistry with 20 years of experience guiding dentists to a higher level of clinical care, used as the default, and taught by each doctor to reflect their own preferences. It shapes every chart note, treatment plan and answer, and guides you step by step.", "links": ["Powers Echo, Ryver and Cairn behind the scenes.", "Cue coaching in Echo, diagnosis guidance in Ryver.", "Best practices for the whole team through Cairn."]}};var d=document.createElement('div');d.className='kx-tip';d.setAttribute('role','tooltip');document.body.appendChild(d);
 function fill(k){var o=T[k];d.style.setProperty('--tc',o.c);d.textContent='';var b=document.createElement('b');b.textContent=o.h;d.appendChild(b);
 var w=document.createElement('div');w.textContent=o.what;d.appendChild(w);var l=document.createElement('div');l.className='lk';var i=document.createElement('i');i.textContent='How it connects';l.appendChild(i);
 o.links.forEach(function(x){var s=document.createElement('span');s.textContent=x;l.appendChild(s);});d.appendChild(l);}
@@ -1165,6 +1245,51 @@ header nav a{display:inline-flex;align-items:center}
 .fb-box .btn{display:inline-flex}.fb-alt{margin:12px 0 0!important;font-size:13px}.fb-alt a{color:inherit;font-weight:600}
 .fb-x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#4b6470}
 @media print{.fb-tab,.fb-box{display:none}}
+
+/* Doctor Login box, tidy (Nick Dec 20 13:34) */
+.lp-hero .dl-card{text-align:left}
+.dl-who{display:grid!important;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;justify-content:stretch}
+.dl-who[hidden]{display:none!important}
+.dl-av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#2fc484,#f28c28);display:grid;place-items:center;box-shadow:0 0 0 4px rgba(47,196,132,.18);flex:none}
+.dl-id{min-width:0}
+.dl-id small{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#0e8f63;font-weight:800}
+.dl-id b{display:block;font-size:1.4rem;color:#0f2a20;line-height:1.2;font-weight:800}
+.dl-who #dlSwitch{padding:9px 16px;font-size:.92rem;white-space:nowrap;margin:0}
+.dl-card .dl-n{color:#3d4a44}
+.dl-card:not(.in) .dl-menu{display:none}
+.dl-card.in .dl-n{border-top:1px solid #e3ece7;padding-top:10px;margin-top:14px}
+
+/* Doctor Login: deep mountain panel (Nick Dec 20 13:43) */
+.dl-card{background:linear-gradient(160deg,#16402f,#0f2a20 70%) padding-box,linear-gradient(90deg,#2fc484,#f28c28) border-box!important;color:#eef7f2;box-shadow:0 14px 34px -14px rgba(8,20,15,.55)!important}
+.dl-pick label b,.dl-id b{color:#fff!important}
+.dl-pick label small{color:#cfe3d8!important}
+.dl-id small{color:#7fe0b3!important}
+.dl-card .dl-n{color:#cfe3d8!important}
+.dl-card.in .dl-n{border-top-color:rgba(255,255,255,.14)!important}
+.dl-who #dlSwitch{background:transparent!important;color:#fff!important;border:2px solid rgba(255,255,255,.75)!important}
+.dl-who #dlSwitch:hover{background:rgba(255,255,255,.12)!important}
+.dl-av{box-shadow:0 0 0 4px rgba(47,196,132,.28)!important}
+
+/* modules sit under Katahdin as sub-products (Nick Dec 20 13:52) */
+.lp-hero .lp-bubbles{position:relative;margin-left:30px!important;padding-left:20px;margin-top:-4px!important}
+.lp-hero .lp-bubbles::before{content:"";position:absolute;left:0;top:-10px;bottom:14px;width:3px;border-radius:3px;background:linear-gradient(180deg,#2fc484,#f28c28)}
+.lp-hero .lp-bubbles::after{content:"";position:absolute;left:0;bottom:14px;width:14px;height:3px;border-radius:3px;background:#f28c28}
+@media (max-width:640px){.lp-hero .lp-bubbles{margin-left:14px!important;padding-left:14px}}
+
+/* sample Cairn conversation (Nick Dec 20 13:56) */
+.kchat{max-width:620px;margin:18px 0 22px;padding:16px 18px;border-radius:18px;background:light-dark(#fff8f0,#2a1d10);border:1px solid light-dark(#f8c999,#6b4a26);display:flex;flex-direction:column;gap:8px}
+.kchat p{margin:0;max-width:85%;padding:9px 14px;border-radius:16px;font-size:15px;line-height:1.4}
+.kchat p span{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:2px}
+.kchat .kc-me{align-self:flex-end;background:#0f2a20;color:#fff;border-bottom-right-radius:4px}
+.kchat .kc-ai{align-self:flex-start;background:linear-gradient(135deg,#f7a24f,#e07614);background-origin:border-box;color:#fff;border-bottom-left-radius:4px}
+.kchat small{color:light-dark(#5a4a3a,#e9d6c0);font-size:13px;margin-top:4px}
+
+/* Log out under the doctor's name (Nick Dec 20 14:12) */
+.dl-who{grid-template-columns:auto 1fr!important}
+.dl-id .dl-out{display:inline-block;margin:3px 0 0;padding:0;border:0;background:none;color:#cfe3d8;font:500 .9rem/1.2 Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.dl-who .dl-id #dlSwitch{border:0!important;padding:0!important;margin:3px 0 0!important;background:none!important;color:#cfe3d8!important;font-size:.9rem!important;font-weight:500!important;border-radius:0!important;box-shadow:none!important}
+.dl-who .dl-id #dlSwitch:hover{color:#fff!important}
+.dl-id .dl-out:hover,.dl-id .dl-out:focus-visible{color:#fff}
 </style>
 <script>
 (function(){
@@ -1176,11 +1301,11 @@ header nav a{display:inline-flex;align-items:center}
     card.classList.toggle("in", ok); band.classList.toggle("in", ok);
     document.getElementById("dlPick").hidden = ok; document.getElementById("dlWho").hidden = !ok;
     document.getElementById("dlName").textContent = ok ? NAMES[id] : "";
-    var h = document.getElementById("dlHead"); if (h) h.textContent = ok ? NAMES[id] + " \u00b7 Switch" : "Doctor Login";
+    var h = document.getElementById("dlHead"); if (h) h.textContent = ok ? NAMES[id] : "Doctor Login";
     if (ok) sel.value = id;
   }
-  sel.addEventListener("change", function(){ try { localStorage.setItem(K, sel.value); } catch (e) {} paint(); });
-  document.getElementById("dlSwitch").addEventListener("click", function(){ card.classList.remove("in"); band.classList.remove("in"); document.getElementById("dlPick").hidden = false; document.getElementById("dlWho").hidden = true; sel.focus(); });
+  sel.addEventListener("change", function(){ try { localStorage.setItem(K, sel.value); } catch (e) {} paint(); var n = document.querySelector("#dlCard .dl-n"); if (n) n.textContent = "Opening your settings to review and save\u2026"; if (/github\.io$/.test(location.hostname)) setTimeout(function(){ location.href = "katahdin-dental/#doctor-setup"; }, 500); });
+  document.getElementById("dlSwitch").addEventListener("click", function(){ try { localStorage.removeItem(K); } catch (e) {} var hh = document.getElementById("dlHead"); if (hh) hh.textContent = "Doctor Login"; card.classList.remove("in"); band.classList.remove("in"); document.getElementById("dlPick").hidden = false; document.getElementById("dlWho").hidden = true; sel.focus(); });
   function needLogin(){ location.hash = "#top"; setTimeout(function(){ band.scrollIntoView({ behavior: "smooth", block: "center" }); card.classList.remove("pulse"); void card.offsetWidth; card.classList.add("pulse"); sel.focus(); }, 60); }
   // Products need a doctor first.
   document.addEventListener("click", function(e){
@@ -1197,7 +1322,7 @@ header nav a{display:inline-flex;align-items:center}
 <button type="button" class="fb-tab" id="fbTab" aria-haspopup="dialog" aria-controls="fbBox">Submit Feedback</button>
 <div class="fb-box" id="fbBox" role="dialog" aria-label="Submit feedback" hidden>
  <button type="button" class="fb-x" id="fbX" aria-label="Close">&times;</button>
- <b>Submit feedback to Nick</b>
+ <b>Submit feedback</b>
  <p>Tell us what works, what doesn't, or what you'd like to see. It goes straight to nick@katahdindental.com.</p>
  <a class="btn go" id="fbGmail" target="_blank" rel="noopener" href="#">Open in Gmail</a>
  <p class="fb-alt">Other ways: <a id="fbOutlook" target="_blank" rel="noopener" href="#">Outlook</a> &middot; <button type="button" class="em-copy" data-email="nick@katahdindental.com">Copy address</button> &middot; <a id="fbMail" href="#">My email app</a></p>
@@ -1211,5 +1336,112 @@ document.getElementById('fbMail').href='mailto:'+to+'?subject='+su;}
 tab.addEventListener('click',function(){set();box.hidden=!box.hidden;tab.setAttribute('aria-expanded',String(!box.hidden));});
 document.getElementById('fbX').addEventListener('click',function(){box.hidden=true;tab.setAttribute('aria-expanded','false');});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden){box.hidden=true;}});})();</script>
+<div id="lbx" role="dialog" aria-label="Picture, full size"><button type="button" aria-label="Close">&times;</button><img alt=""></div>
+<script>(function(){var L=document.getElementById('lbx'),I=L.querySelector('img');
+document.querySelectorAll('.reel img').forEach(function(m){m.addEventListener('click',function(){I.src=m.src;I.alt=m.alt;L.classList.add('on');});});
+L.addEventListener('click',function(){L.classList.remove('on');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')L.classList.remove('on');});})();</script>
+<style>
+/* Beta username + password (Dec 20) */
+.dl-auth{display:flex;flex-direction:column;align-items:center;gap:8px}
+.dl-auth[hidden]{display:none}
+.dl-auth .dl-t{display:block;margin:0 0 4px}
+.dl-auth .dl-t b{display:block;font-size:1.3rem;color:#fff}
+.dl-auth .dl-t small{display:block;color:#cfe3d8;font-size:.92rem;margin-top:3px}
+.dl-auth input{font:inherit;font-size:16px;width:min(100%,320px);box-sizing:border-box;padding:10px 14px;border-radius:12px;border:2px solid #cfe3d8}
+.dl-auth input:focus{outline:none;border-color:#f28c28;box-shadow:0 0 0 3px rgba(242,140,40,.2)}
+.dl-auth .btn{width:min(100%,320px);background-origin:border-box}
+.dl-err{margin:0;color:#ffb27a;font-size:.88rem;min-height:1.2em}
+
+#dlPw{margin-left:14px!important}
+</style>
+<script>// Katahdin beta login client (Dec 20 2026). Shared by the suite front page and the admin page.
+// __API__ and __TOKEN__ are filled in by the website build (same values as the recorder's shim.js).
+(function(){
+  var API = "https://script.google.com/macros/s/AKfycbzTBjYvJ9Nu6vHzhOjq6pP6naWnf649UWnvR4kGEnm2g-CIzV5pQNm5Dc6GQOfh9M7E/exec", TOKEN = "nbMeq3mhSieXcLKpYIWZLijd";
+  var ready = API.indexOf("__") !== 0 && TOKEN.indexOf("__") !== 0;
+  async function call(action, payload){
+    if (!ready) throw { code: "unavailable", message: "Sign-in works on the live website." };
+    var r; try { r = await fetch(API, { method: "POST", body: JSON.stringify(Object.assign({ token: TOKEN, action: action }, payload || {})) }); }
+    catch (e) { throw { code: "unavailable", message: "Can't reach Katahdin right now. Try again in a moment." }; }
+    var j = null; try { j = await r.json(); } catch (e) { throw { code: "tool_error", message: "Bad reply from Katahdin." }; }
+    if (!j || !j.ok) throw { code: (j && j.code) || "tool_error", message: (j && j.error) || "Something went wrong." };
+    return j;
+  }
+  var stP = null;
+  function status(){
+    if (!ready) return Promise.resolve({ auth: false, reachable: false });
+    return stP || (stP = fetch(API + "?action=status&token=" + encodeURIComponent(TOKEN)).then(function(r){ return r.json(); })
+      .then(function(j){ return { auth: !!(j && j.auth), reachable: true }; }).catch(function(){ stP = null; return { auth: false, reachable: false }; }));
+  }
+  var SK = "katahdin.session";
+  function session(){ try { var s = JSON.parse(localStorage.getItem(SK) || "null"); if (s && s.token && s.exp > Date.now()) return s; } catch (e) {} return null; }
+  function keep(j){
+    var s = { token: j.token, exp: j.exp, id: j.id, doctor: j.doctor, username: j.username, must: !!j.must };
+    try { localStorage.setItem(SK, JSON.stringify(s)); localStorage.setItem("katahdin.doctor", j.id); localStorage.setItem("katahdin.authOn", "1"); } catch (e) {}
+    return s;
+  }
+  function signOut(){ try { localStorage.removeItem(SK); localStorage.removeItem("katahdin.doctor"); } catch (e) {} }
+  window.KAT_AUTH = {
+    ready: ready, status: status, session: session, signOut: signOut,
+    login: async function(u, p){ return keep(await call("auth_login", { username: u, password: p })); },
+    change: async function(oldP, newP){ var s = session(); if (!s) throw { code: "signed_out", message: "Please sign in again." }; return keep(await call("auth_change", { session: s.token, oldPassword: oldP, newPassword: newP })); },
+    check: async function(){ var s = session(); if (!s) return null; try { await call("auth_check", { session: s.token }); return s; } catch (e) { if (e.code === "signed_out") { signOut(); return null; } return s; } },
+    admin: function(action, payload){ return call(action, payload); }
+  };
+})();
+</script>
+<script>
+(function(){
+  var A = window.KAT_AUTH, $ = function(id){ return document.getElementById(id); };
+  if (!A) return;
+  var on = false, card = $("dlCard"), band = $("doctor-login");
+  function show(view){  // "pick" (name list, while login is off), "auth", "chg", "who"
+    $("dlPick").hidden = view !== "pick"; $("dlAuth").hidden = view !== "auth"; $("dlChg").hidden = view !== "chg"; $("dlWho").hidden = view !== "who";
+    var inn = view === "who"; card.classList.toggle("in", inn); band.classList.toggle("in", inn);
+  }
+  function paint(){
+    if (!on) return;  // the name picker script handles everything while login is off
+    var n = document.querySelector("#doctor-login .dl-n"); if (n) n.textContent = "Signed in on a shared computer? Log out when you leave. You are signed out automatically after 12 hours.";
+    var s = A.session();
+    if (!s) { try { localStorage.removeItem("katahdin.doctor"); } catch (e) {} $("dlHead").textContent = "Doctor Login"; show("auth"); return; }
+    $("dlName").textContent = s.doctor; $("dlHead").textContent = s.doctor; $("dlSwitch").textContent = "Log out"; $("dlPw").hidden = false;
+    show(s.must ? "chg" : "who");
+  }
+  function go(){ location.href = "katahdin-dental/#doctor-setup"; }
+  A.status().then(function(st){
+    on = !!st.auth; if (!on) { if (st.reachable) try { localStorage.removeItem("katahdin.authOn"); } catch (e) {} return; }
+    try { localStorage.setItem("katahdin.authOn", "1"); } catch (e) {}
+    paint();
+    A.check().then(paint);
+  });
+  $("dlAuth").addEventListener("submit", async function(e){
+    e.preventDefault(); $("dlErr").textContent = ""; $("dlIn").disabled = true; $("dlIn").textContent = "Signing in…";
+    try { var s = await A.login($("dlUser").value, $("dlPass").value); $("dlPass").value = ""; if (s.must) { $("dlChgT").textContent = "Welcome, " + s.doctor + ". Choose your own password"; $("dlOld").value = ""; paint(); } else go(); }
+    catch (x) { $("dlErr").textContent = x.message || "Couldn't sign in."; }
+    finally { $("dlIn").disabled = false; $("dlIn").textContent = "Sign In"; }
+  });
+  $("dlChg").addEventListener("submit", async function(e){
+    e.preventDefault(); $("dlChgErr").textContent = "";
+    if ($("dlNew").value !== $("dlNew2").value) { $("dlChgErr").textContent = "The two new passwords don't match."; return; }
+    $("dlChgGo").disabled = true;
+    try { var was = (A.session() || {}).must; await A.change($("dlOld").value, $("dlNew").value); ["dlOld","dlNew","dlNew2"].forEach(function(id){ $(id).value = ""; }); if (was) go(); else paint(); }
+    catch (x) { $("dlChgErr").textContent = x.message || "Couldn't save the password."; }
+    finally { $("dlChgGo").disabled = false; }
+  });
+  $("dlChgX").addEventListener("click", function(){ var s = A.session(); if (s && s.must) { A.signOut(); } paint(); });
+  $("dlPw").addEventListener("click", function(){ $("dlChgT").textContent = "Change your password"; show("chg"); $("dlOld").focus(); });
+  // With login on, Switch Doctor / the header button sign out (capture phase, ahead of the name-picker handlers).
+  function signOut(e){ if (!on) return; e.preventDefault(); e.stopImmediatePropagation(); A.signOut(); paint(); setTimeout(function(){ band.scrollIntoView({ behavior: "smooth", block: "center" }); $("dlUser").focus(); }, 60); }
+  $("dlSwitch").addEventListener("click", signOut, true);
+  $("dlHead").addEventListener("click", function(e){ if (!on) return; if (A.session()) signOut(e); else { e.preventDefault(); e.stopImmediatePropagation(); location.hash = "#top"; setTimeout(function(){ band.scrollIntoView({ behavior: "smooth", block: "center" }); $("dlUser").focus(); }, 60); } }, true);
+  // Products need a signed-in doctor.
+  document.addEventListener("click", function(e){
+    if (!on) return; var a = e.target.closest && e.target.closest('a[href*="katahdin-dental/"]'); if (!a || A.session()) return;
+    e.preventDefault(); e.stopImmediatePropagation(); location.hash = "#top"; setTimeout(function(){ band.scrollIntoView({ behavior: "smooth", block: "center" }); $("dlUser").focus(); }, 60);
+  }, true);
+  setInterval(function(){ if (on && !A.session() && !$("dlWho").hidden) paint(); }, 60000);  // 12-hour pass ran out
+})();
+</script>
 </body>
 </html>
