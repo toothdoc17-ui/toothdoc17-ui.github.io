@@ -935,7 +935,7 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
   <div class="wrap split">
    <div>
     <h2>One visit, start to finish</h2>
-    <ol class="steps"><li><i>1</i><div><b>Hike Preparation</b><span>Gathering the equipment for a successful hike: set up once, then customize your hiking experience.</span></div></li><li><i>2</i><div><b>Pick the visit and press record</b><span>Choose the appointment type. Hands-free voice commands run the recorder.</span></div></li><li><i>3</i><div><b>The cue card guides compliance</b><span>A live checklist for each visit type covers the clinical and medical-legal record, diagnosis first, then risks and benefits, and materials used.</span><button type="button" class="sg" data-sg="voice"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-13 4 8 3-5 5 10z" fill="#f28c28"/></svg>Dental Sherpa guidance</button></div></li><li><i>4</i><div><b>The note writes itself</b><span>ATEN notes for treatment, SOAP notes for exams, with suggested CDT codes. Audio, transcript and note file themselves in the doctor's own folders.</span></div></li><li><i>5</i><div><b>Review, then paste</b><span>Read and edit the note, then paste it into your practice management software before the next patient sits down.</span></div></li></ol>
+    <ol class="steps"><li><i>1</i><div><b>Hike Preparation</b><span>Before our first hike up Katahdin together, we prepare a few things. The first time you log in, Echo walks you through your settings. You don't have to change any of them: this is your chance to explore the defaults, and everything can be edited later.</span></div></li><li><i>2</i><div><b>Pick the visit and press record</b><span>Choose the appointment type. Hands-free voice commands run the recorder.</span></div></li><li><i>3</i><div><b>The cue card guides compliance</b><span>A live checklist for each visit type covers the clinical and medical-legal record, diagnosis first, then risks and benefits, and materials used.</span><button type="button" class="sg" data-sg="voice"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-13 4 8 3-5 5 10z" fill="#f28c28"/></svg>Dental Sherpa guidance</button></div></li><li><i>4</i><div><b>The note writes itself</b><span>ATEN notes for treatment, SOAP notes for exams, with suggested CDT codes. Audio, transcript and note file themselves in the doctor's own folders.</span></div></li><li><i>5</i><div><b>Review, then paste</b><span>Read and edit the note, then paste it into your practice management software before the next patient sits down.</span></div></li></ol>
    </div>
    <div><img class="shot" src="assets/hike-prep.jpg" alt="Hike Preparation: customize your hiking experience screen"><p class="note">Sample doctor shown.</p></div>
   </div>
@@ -1210,7 +1210,7 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
   </div>
   <div class="legal">
    <span>&copy; 2026 Katahdin Dental. All rights reserved.</span>
-   <span>Website version 1.9</span>
+   <span>Website version 1.10</span>
   </div>
   <p class="fine">Katahdin drafts clinical documentation for review by a licensed dentist and does not replace professional judgment. CDT is a registered trademark of the American Dental Association. Katahdin Dental is not affiliated with Baxter State Park.</p>
  </div>
@@ -1463,7 +1463,7 @@ header nav a{display:inline-flex;align-items:center}
     var h = document.getElementById("dlHead"); if (h) h.textContent = ok ? NAMES[id] : "Doctor Login";
     if (ok) sel.value = id;
   }
-  sel.addEventListener("change", function(){ try { localStorage.setItem(K, sel.value); } catch (e) {} paint(); var n = document.querySelector("#dlCard .dl-n"); if (n) n.textContent = "Opening your settings to review and save\u2026"; if (/github\.io$/.test(location.hostname)) setTimeout(function(){ location.href = "katahdin-dental/#doctor-setup"; }, 500); });
+  sel.addEventListener("change", function(){ try { localStorage.setItem(K, sel.value); } catch (e) {} paint(); var n = document.querySelector("#dlCard .dl-n"); if (n) n.textContent = "Before our first hike together, let\u2019s prepare a few things. Opening your settings\u2026"; if (/github\.io$/.test(location.hostname)) setTimeout(function(){ location.href = "katahdin-dental/#doctor-setup"; }, 500); });
   document.getElementById("dlSwitch").addEventListener("click", function(){ try { localStorage.removeItem(K); } catch (e) {} var hh = document.getElementById("dlHead"); if (hh) hh.textContent = "Doctor Login"; card.classList.remove("in"); band.classList.remove("in"); document.getElementById("dlPick").hidden = false; document.getElementById("dlWho").hidden = true; sel.focus(); });
   function needLogin(){ location.hash = "#top"; setTimeout(function(){ band.scrollIntoView({ behavior: "smooth", block: "center" }); card.classList.remove("pulse"); void card.offsetWidth; card.classList.add("pulse"); sel.focus(); }, 60); }
   // Products need a doctor first.
