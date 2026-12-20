@@ -7,7 +7,7 @@ ORANGE = "#f28c28"; SOFT = "#f3f8f8"; LINE = "#dfe7ea"; MUTED = "#5a6b72"
 INK = "#14232b"; MINT = "#e9f7f0"; WARM = "#fff4e8"; LILAC = "#f1eafa"; PURPLE = "#4b2f7a"
 FONT = "Inter"
 IMG = "https://raw.githubusercontent.com/toothdoc17-ui/katahdin-dental/main/guide/"
-NEW = "https://raw.githubusercontent.com/toothdoc17-ui/toothdoc17-ui.github.io/9c2d1954aef90d193ca213701b277a0ce81883ae/user-guide-build/img/"
+NEW = "https://raw.githubusercontent.com/toothdoc17-ui/toothdoc17-ui.github.io/c064158724f9006e2421e486ce480b87b30961ff/user-guide-build/img/"
 ICON = "https://toothdoc17-ui.github.io/assets/katahdin-icon.jpg"
 
 out = []
@@ -139,11 +139,11 @@ w('<table style="border-collapse:collapse;width:100%"><tr>'
   f'<td style="background:{NAVY};border:1pt solid {NAVY};padding:16pt 18pt 16pt 10pt;vertical-align:middle">'
   f'<p style="font-family:{FONT};font-size:8.5pt;font-weight:bold;letter-spacing:2.5pt;color:#7fe0c8;margin:0">KATAHDIN  ·  USER GUIDE</p>'
   f'<p style="font-family:Unbounded;font-size:26pt;font-weight:bold;color:#ffffff;margin:4pt 0 2pt 0">Katahdin Echo</p>'
-  f'<p style="font-family:{FONT};font-size:11pt;color:#ffffff;margin:0 0 8pt 0">Voice-to-Chart Notes  ·  Operatory Recorder and Chart Note Creator</p>'
+  f'<p style="font-family:{FONT};font-size:11pt;color:#ffffff;margin:0 0 8pt 0">Voice Charting and Chart Note Creator</p>'
   f'<p style="font-family:{FONT};font-size:10.5pt;font-weight:bold;font-style:italic;color:{ORANGE};margin:0">Chart Less. Document Better. Practice at a Higher Level... Live More.</p>'
   '</td></tr>'
   f'<tr><td colspan="2" style="background:{TEAL};border:1pt solid {TEAL};padding:6pt 18pt">'
-  f'<p style="font-family:{FONT};font-size:9.5pt;font-weight:bold;color:#ffffff;margin:0">Version 3.56  ·  December 20, 2026  ·  For doctors and assistants</p></td></tr>'
+  f'<p style="font-family:{FONT};font-size:9.5pt;font-weight:bold;color:#ffffff;margin:0">Version 3.57  ·  December 20, 2026  ·  For doctors and assistants</p></td></tr>'
   '</table>')
 w('<table style="border-collapse:collapse;width:100%;border:none"><tr>'
   f'<td style="background:{GREEN};border:none;padding:0"><p style="font-size:3pt;line-height:1;margin:0">&nbsp;</p></td>'
@@ -154,20 +154,28 @@ spacer(8)
 # Family table
 table(["Part of Katahdin", "What it does"], [
     ["Echo", "Voice charting. Record the visit; get a legal-friendly chart note in minutes. This guide covers Echo."],
-    ["Ryver", "Treatment planning: the Ryver Diagnostic Treatment Process. In Echo it opens from Chart Tools as Dental Sherpa (Diagnostic and Treatment Strategy Report)."],
+    ["Ryver", "Treatment planning: the Ryver Diagnostic Treatment Process. In Echo it opens from Chart Tools as Ryver Dental Treatment Planning (Diagnostic and Treatment Strategy Report), powered by Dental Sherpa."],
     ["Cairn", "The AI-powered assistant for the whole office. Ask Cairn is in the side menu."],
     ["Dental Sherpa", "The clinical intelligence that powers the whole suite and guides you along the way, created by a Master of the Academy of General Dentistry (MAGD) with 20 years of experience in guiding dentists to a higher level of clinical care, and updated over time."],
 ], widths=["26%", "74%"], headbg=TEAL)
 
 # What's new
-section("★", "What's New", "Version 3.56 and earlier releases", color=ORANGE, newpage=False)
-callout("New in 3.56", [[
+section("★", "What's New", "Version 3.57 and earlier releases", color=ORANGE, newpage=False)
+callout("New in 3.57", [[
+    "**Ryver.** Treatment planning is now called Ryver: Ryver · Dental Treatment Planning · powered by Dental Sherpa. That covers the button, the Chart Tools card and link, and the report footers. In Your Records by Date, Sherpa Plans is now Ryver Treatment Plans. Dental Sherpa stays as the clinical intelligence and mentor behind everything.",
+    "**New subtitle.** Echo is now the Voice Charting and Chart Note Creator.",
+    "**One email address.** Every email address in the app, including Submit Feedback, is now hello@katahdindental.com.",
+    "**A friendlier first login.** Your doctor settings page opens with \"Welcome, Dr. X. Before our first hike up Katahdin together, let's prepare a few things.\" You don't have to change anything; it's your one guided chance to explore the defaults, and everything can be edited later from the menu.",
+]], kind="good")
+table(["Version", "What changed"], [
+    ["3.56", [
+
     "**Straight to work.** Echo now opens right on the Set Up, Record and Results steps. The staircase picture and the Chart Less pitch moved to the Echo page of the Katahdin website.",
     "**A softer look.** The background is a soft mint-to-sand gradient with a faint mountain ridge instead of white.",
     "**Phones.** The Submit Feedback tab hides while a pop-up is open.",
     "**Doctor bar.** It no longer says a login screen is coming.",
-]], kind="good")
-table(["Version", "What changed"], [
+
+    ]],
     ["3.55", [
 
     "**Log out.** Log out replaces Switch Doctor. On the website it goes back to Doctor Login on the Katahdin front page.",
@@ -228,7 +236,7 @@ flow([
     ("Review and paste", "Check the note, fix anything by typing or voice, paste it into your PMS."),
 ])
 p("The page has three numbered parts, top to bottom: **1 Set Up**, **2 Record**, **3 Results**. Everything else lives in the side menu on the left (on phones and small screens, tap Menu at the top left): Recorder Settings, Doctor Preferences, Other Ways to Upload, Chart Tools, References and Ask Cairn. Each one opens in a pop-up over the recorder, and a recording keeps going while it is open. The Katahdin word at the top of the side menu opens the suite website.")
-shot(NEW + "356-home.png", 400, 250, "The Echo page opens straight on Set Up, Record and Results, with the side menu on the left.")
+shot(NEW + "357-home.png", 400, 250, "The Echo page opens straight on Set Up, Record and Results, with the side menu on the left.")
 callout("Good to know before you start", [[
     "**Use Google Chrome only**, on computers, iPhones and iPads. Other browsers, including Safari, are not supported yet.",
     "**Bookmark the page** on every operatory computer (the Bookmark button at the top right; in Chrome press Ctrl+D, or Cmd+D on a Mac).",
@@ -252,7 +260,7 @@ table(["Row", "When it shows"], [
     ["Cue Card Detail", "Advanced, Moderate or Simple, for Acadia TMD and airway visits."],
     ["Sleep Apnea Diagnosed?", "For Acadia TMD and airway visits. \"No\" adds the assistant screen with STOP-BANG."],
 ], widths=["32%", "68%"])
-shot(NEW + "355-doctor-settings.png", 300, 331, "Your doctor settings page: every preference in one place, then Save All Settings.")
+shot(NEW + "357-doctor-settings.png", 300, 338, "Your doctor settings page: every preference in one place, then Save All Settings.")
 h2("Main page")
 table(["Setting", "What it does"], [
     ["Date of Service", "Today, unless you are writing up an earlier visit."],
@@ -359,8 +367,8 @@ callout("Where everything is saved", ["Each recording, transcript and chart note
 
 # Chart Tools
 section("+", "Chart Tools", "Every tool, one tap away (side menu)", color=TEAL)
-shot(NEW + "354-chart-tools.png", 300, 323, "Chart Tools.")
-p("Tap Chart Tools in the side menu to see every tool as a card: Dental Sherpa, Digital Sticky Note Vault, Echo Document List, PIE Sheets for Patients, Perio Chart by Voice, Add to an Earlier Note, Dental Auxiliaries and the Dental Analogies Guide. Each opens in its own pop-up over the recorder.")
+shot(NEW + "357-chart-tools.png", 300, 323, "Chart Tools.")
+p("Tap Chart Tools in the side menu to see every tool as a card: Ryver, Digital Sticky Note Vault, Echo Document List, PIE Sheets for Patients, Perio Chart by Voice, Add to an Earlier Note, Dental Auxiliaries and the Dental Analogies Guide. Each opens in its own pop-up over the recorder.")
 
 def perio():
     shot(NEW + "354-perio.png", 400, 250, "Perio Chart by Voice.")
@@ -373,8 +381,8 @@ def perio():
 card("Perio Chart by Voice", "Chart Tool", perio, edge=DGREEN)
 
 def sherpa():
-    shot(NEW + "354-sherpa.png", 400, 250, "Dental Sherpa home.")
-    p("Dental Sherpa turns an exam into a patient-ready Diagnostic and Treatment Strategy Report with a phased treatment plan. It opens with The Treatment Planning Climb: six base camps from the patient's first visit to the start of treatment. Every strategy lists its risks, benefits and alternatives, so the informed-consent conversation is documented, not just spoken.")
+    shot(NEW + "357-ryver.png", 400, 200, "Ryver home: The Treatment Planning Climb.")
+    p("Ryver turns an exam into a patient-ready Diagnostic and Treatment Strategy Report with a phased treatment plan. It opens with The Treatment Planning Climb: six base camps from the patient's first visit to the start of treatment. Every strategy lists its risks, benefits and alternatives, so the informed-consent conversation is documented, not just spoken.")
     steps([
         "**New Patient Case:** build the Problem List by typing or pasting, tapping teeth on the odontogram (or reading a photo or screenshot of it), speaking, uploading a file, or ticking Problem List Cues. **Organize the Problem List** sorts it and fills Case Details. **Load example** fills a fictitious sample case.",
         "**Case Details:** chief complaint, medical information, patient desires and goals, and doctor's considerations (never shown to the patient).",
@@ -383,10 +391,10 @@ def sherpa():
         "**Patient Letter Directives:** patient dental IQ, Diagnostic Summary color bars, and tone.",
         "Tap **Build Diagnostic and Treatment Strategy Report**. Click any text to edit it.",
         "**Deliver:** export a PDF, Word file or Google Doc, **Print packet**, **Email to patient**, **Phone-friendly PDF** or **Consult presentation (PowerPoint)**. Check **PIE Sheets** to bundle them after the report.",
-        "When the patient chooses a strategy, switch the mode to **Doctor-facing detailed summary** and tap Build Detailed Summary. After you've discussed it, tick Strategy discussed with the patient and tap Build Final Treatment Plan: every visit with its CDT codes, fees and timing, the consents to sign before treatment, and signature lines. Material selection in Sherpa saves the doctor's own material defaults.",
+        "When the patient chooses a strategy, switch the mode to **Doctor-facing detailed summary** and tap Build Detailed Summary. After you've discussed it, tick Strategy discussed with the patient and tap Build Final Treatment Plan: every visit with its CDT codes, fees and timing, the consents to sign before treatment, and signature lines. Material selection in Ryver saves the doctor's own material defaults.",
     ])
-    p("Also on the Sherpa bar: **Resume case**, **Branding** (each dentist's name, logo and colors on letters and presentations), **Treatment Planning Auxiliaries** and **Upload Fee Schedule** (your own fees as a CSV: CDT code, description, fee; no patient information). **Return to Main Screen** goes back.")
-card("Dental Sherpa (Diagnostic and Treatment Strategy Report)", "Ryver treatment planning, powered by Dental Sherpa", sherpa, edge="#7b4fc0")
+    p("Also on the Ryver bar: **Resume case**, **Branding** (each dentist's name, logo and colors on letters and presentations), **Treatment Planning Auxiliaries** and **Upload Fee Schedule** (your own fees as a CSV: CDT code, description, fee; no patient information). **Return to Main Screen** goes back.")
+card("Ryver Dental Treatment Planning (Diagnostic and Treatment Strategy Report)", "Dental treatment planning, powered by Dental Sherpa", sherpa, edge="#7b4fc0")
 
 table(["Tool", "What it does"], [
     ["Add to an Earlier Note", "Find a past chart note (**Find Notes**, **Search Google Drive** or **Go to Google Drive**), tap **Dictate** to add an addendum without retyping, then **Save Addendum** or **Copy Addendum**. Uses the doctor picked at the top of the page."],
@@ -396,8 +404,8 @@ table(["Tool", "What it does"], [
 
 # References
 section("R", "References", "Your Records by Date (side menu)", color=TEAL)
-shot("353-records-by-date.png", 360, 240, "References: Your Records by Date.")
-p("Open References in the side menu for Your Records by Date, this User Guide and the Dental Analogies Guide. Pick your doctor first. Pick a tab (Recordings, Transcripts, Chart Notes, Perio Charts, Sticky Notes, Sherpa Plans), a date or All Dates, and optionally a patient name. Each date opens to that day's appointments by time (\"Unnamed Patient\" if no name was said). Transcripts and chart notes open right on the page. Nothing to do here; everything files itself.")
+shot(NEW + "357-records.png", 360, 203, "References: Your Records by Date.")
+p("Open References in the side menu for Your Records by Date, this User Guide and the Dental Analogies Guide. Pick your doctor first. Pick a tab (Recordings, Transcripts, Chart Notes, Perio Charts, Sticky Notes, Ryver Treatment Plans), a date or All Dates, and optionally a patient name. Each date opens to that day's appointments by time (\"Unnamed Patient\" if no name was said). Transcripts and chart notes open right on the page. Nothing to do here; everything files itself.")
 table(["Behind the scenes", "What it means for you"], [
     ["Dental vocabulary", "Transcription listens for a list of dental and prosthodontic terms, and the note writer and voice editor use the same list to correct misheard words (for example \"sep to cane\" becomes Septocaine)."],
     ["Speakers and languages", "The transcript labels who is speaking (doctor, assistant, patient), so the note can tell what the patient reported from what the doctor found, and small talk is left out. Visits in Spanish, or mixing Spanish and English, are transcribed; the chart note is always written in English."],
@@ -409,7 +417,7 @@ callout("Every visit", [[
     "Every patient signs the Katahdin HIPAA consent before recording.",
     "First initial and last name only for the patient.",
     "Review every note before it goes into your PMS. The AI can mishear or leave items as \"Not stated.\"",
-    "Check every AI draft (Patient Summary, Insurance Narrative, Letter of Medical Necessity, CDT codes, Sherpa report) before it reaches a patient, a claim or a signature.",
+    "Check every AI draft (Patient Summary, Insurance Narrative, Letter of Medical Necessity, CDT codes, Ryver report) before it reaches a patient, a claim or a signature.",
     "Email patients only with their verbal and written consent.",
     "Tap Clear or Reset Patient before the next patient.",
 ]], kind="good")
