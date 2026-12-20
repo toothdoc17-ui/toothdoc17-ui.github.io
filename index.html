@@ -271,10 +271,10 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
  <div class="wrap">
   <a class="brand" href="#top" aria-label="Katahdin Dental home"><img src="assets/katahdin-icon.jpg" alt=""><span class="wm"><b>Katahdin</b><span>DENTAL</span></span></a>
   <nav aria-label="Main">
-   <a href="#voice-charting"><svg class="mk" width="18" height="18" aria-hidden="true"><use href="#m-echo"/></svg>Echo</a>
-   <a href="#ryver"><svg class="mk" width="18" height="18" aria-hidden="true"><use href="#m-ryver"/></svg>Ryver</a>
-   <a href="#cairn"><svg class="mk" width="18" height="18" viewBox="0 0 100 122" aria-hidden="true"><use href="#cairn-s"/></svg>Cairn</a>
-   <a href="#sherpa-guide"><svg class="mk" width="18" height="18" aria-hidden="true"><use href="#m-sherpa"/></svg>Dental Sherpa</a>
+   <a href="#voice-charting"><svg class="mk" width="18" height="18" aria-hidden="true"><use href="#m-echo"/></svg><span class="nl"><b>Echo</b><small>Voice Charting</small></span></a>
+   <a href="#ryver"><svg class="mk" width="18" height="18" aria-hidden="true"><use href="#m-ryver"/></svg><span class="nl"><b>Ryver</b><small>Dental Treatment Planning</small></span></a>
+   <a href="#cairn"><svg class="mk" width="18" height="18" viewBox="0 0 100 122" aria-hidden="true"><use href="#cairn-s"/></svg><span class="nl"><b>Cairn</b><small>AI-Powered Assistant</small></span></a>
+   <a href="#sherpa-guide"><svg class="mk" width="18" height="18" aria-hidden="true"><use href="#m-sherpa"/></svg><span class="nl"><b>Dental Sherpa</b><small>Dental Mentor</small></span></a>
    <a href="#about">About</a>
   </nav>
   <a class="btn go dl-hbtn" id="dlHead" href="#doctor-login">Doctor Login</a>
@@ -284,23 +284,9 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
 <main>
 <!-- ============ HOME ============ -->
 <section data-view="top">
- <div class="dl-band" id="doctor-login">
-  <div class="dl-card" id="dlCard">
-   <div class="dl-arrow" id="dlArrow" aria-hidden="true"><span>Doctor Login, required</span><svg width="34" height="40" viewBox="0 0 34 40"><path d="M17 2v30M5 22l12 14 12-14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-   <div class="dl-pick" id="dlPick">
-    <label for="dlSel"><b>Doctor Login</b><small>Pick your name once. Every Katahdin product then works for you: Echo, Ryver, Cairn and Dental Sherpa.</small></label>
-    <select id="dlSel"><option value="" disabled selected>Select your name&hellip;</option><option value="nick">Dr. Roy</option><option value="stalker">Dr. Stalker</option><option value="greenbaum">Dr. Greenbaum</option><option value="birde">Dr. Birde</option><option value="leverett">Dr. Leverett</option><option value="mender">Dr. Mender</option><option value="neil">Dr. Neil</option><option value="birchfield">Dr. Birchfield</option><option value="chang">Dr. Chang</option><option value="craig">Dr. Craig</option><option value="ding">Dr. Ding</option><option value="hicks">Dr. Hicks</option><option value="glinko">Dr. Glinko</option><option value="regan">Dr. Reagan</option><option value="phillips">Dr. Phillips</option><option value="labonte">Dr. Labonte</option></select>
-   </div>
-   <div class="dl-who" id="dlWho" hidden>
-    <span class="dl-dot" aria-hidden="true"></span><span>Logged in as <b id="dlName"></b></span>
-    <a class="btn go" id="dlGo" href="katahdin-dental/">Open Echo</a>
-    <button type="button" class="btn line" id="dlSwitch">Switch Doctor</button>
-   </div>
-   <p class="dl-n">Your saved settings follow your name to any computer or browser. A secure sign-in screen will replace this list soon.</p>
-  </div>
- </div>
  <div class="lp-hero">
-  <div class="lp-wrap">
+  <div class="lp-wrap lp-grid">
+  <div class="lp-main">
    <span class="lp-kicker"><span class="dot"></span>Katahdin Dental Efficiency Suite</span>
    <div class="lp-bubbles" aria-label="What is in the Katahdin suite">
     <a class="mb ec" href="#voice-charting" data-tip="voice"><svg class="mk" width="20" height="20" aria-hidden="true"><use href="#m-echo"/></svg><span><b>Echo</b> voice charting and legally compliant chart notes</span></a>
@@ -316,6 +302,22 @@ svg .kx-t:hover,svg .kx-t:focus{filter:drop-shadow(0 0 6px rgba(255,255,255,.85)
     <a class="btn line" href="#trails">See how it works</a>
    </div>
    <p class="lp-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20l6-13 4 8 3-5 5 10z" fill="var(--green)"/></svg>Built in practice, across six dental offices in Maine.</p>
+    </div>
+  <div class="dl-band" id="doctor-login">
+  <div class="dl-card" id="dlCard">
+   <div class="dl-arrow" id="dlArrow" aria-hidden="true"><span>Doctor Login, required</span><svg width="34" height="40" viewBox="0 0 34 40"><path d="M17 2v30M5 22l12 14 12-14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <div class="dl-pick" id="dlPick">
+    <label for="dlSel"><b>Doctor Login</b><small>Pick your name once. Every Katahdin product then works for you: Echo, Ryver, Cairn and Dental Sherpa.</small></label>
+    <select id="dlSel"><option value="" disabled selected>Select your name&hellip;</option><option value="nick">Dr. Roy</option><option value="stalker">Dr. Stalker</option><option value="greenbaum">Dr. Greenbaum</option><option value="birde">Dr. Birde</option><option value="leverett">Dr. Leverett</option><option value="mender">Dr. Mender</option><option value="neil">Dr. Neil</option><option value="birchfield">Dr. Birchfield</option><option value="chang">Dr. Chang</option><option value="craig">Dr. Craig</option><option value="ding">Dr. Ding</option><option value="hicks">Dr. Hicks</option><option value="glinko">Dr. Glinko</option><option value="regan">Dr. Reagan</option><option value="phillips">Dr. Phillips</option><option value="labonte">Dr. Labonte</option></select>
+   </div>
+   <div class="dl-who" id="dlWho" hidden>
+    <span class="dl-dot" aria-hidden="true"></span><span>Logged in as <b id="dlName"></b></span>
+    <a class="btn go" id="dlGo" href="katahdin-dental/">Open Echo</a>
+    <button type="button" class="btn line" id="dlSwitch">Switch Doctor</button>
+   </div>
+   <p class="dl-n">Your saved settings follow your name to any computer or browser. A secure sign-in screen will replace this list soon.</p>
+  </div>
+ </div>
   </div>
   <svg class="lp-ridge" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
    <defs><linearGradient id="lpg" x1="0" y1="0" x2="1" y2="0.5"><stop offset="0" stop-color="#2fc484"/><stop offset="0.5" stop-color="#7cae4f"/><stop offset="1" stop-color="#f28c28"/></linearGradient></defs>
@@ -1121,6 +1123,37 @@ nav a .mk{margin-right:5px;vertical-align:-3px}
 .em-alt{font-size:14px;opacity:.9}.em-alt a{color:inherit;font-weight:600}
 .em-copy{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .em-p{margin-top:6px}
+
+/* menu: name plus a small descriptor line */
+header nav a{display:inline-flex;align-items:center}
+.nl{display:inline-flex;flex-direction:column;line-height:1.1}
+.nl b{font-weight:700}.nl small{font-size:10.5px;font-weight:500;opacity:.75;letter-spacing:.01em;white-space:nowrap}
+/* first screen: hero text + doctor login side by side, mountains visible at the bottom */
+.lp-hero .lp-grid{padding-top:28px!important;padding-bottom:clamp(120px,14vw,170px)!important;max-width:1240px}
+.lp-hero .dl-band{padding:0!important;display:block}
+.lp-hero .dl-card{width:100%}
+.lp-hero .lp-kicker{margin-bottom:14px!important}
+.lp-hero .lp-bubbles{margin-bottom:12px!important}
+.lp-hero h1{font-size:clamp(40px,5vw,64px)!important;max-width:16ch}
+.lp-hero .lp-lede{margin-top:14px!important;font-size:clamp(16px,1.35vw,18.5px)!important;max-width:58ch!important}
+.lp-hero .lp-actions{margin-top:18px!important}
+.lp-hero .lp-note{margin-top:14px!important}
+.lp-hint{margin-top:2px}
+@media (min-width:1000px){
+ .lp-hero .lp-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:36px;align-items:start}
+ .lp-hero .dl-band{margin-top:64px}
+}
+@media (max-width:999px){.lp-hero .dl-band{margin-top:24px}}
+
+@media (min-width:1000px) and (max-height:860px){
+ .lp-hero .lp-grid{padding-top:16px!important;padding-bottom:120px!important}
+ .lp-hero h1{font-size:clamp(40px,4.2vw,52px)!important}
+ .lp-hero .lp-lede{font-size:16px!important;line-height:1.45!important}
+ .lp-hero .lp-note,.lp-hint{display:none!important}
+ .lp-hero .lp-bubbles .mb{padding-top:4px;padding-bottom:4px}
+ .lp-ridge{height:140px!important}
+ .lp-hero .dl-band{margin-top:40px}
+}
 </style>
 <script>
 (function(){
