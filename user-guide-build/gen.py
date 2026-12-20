@@ -169,6 +169,7 @@ callout("New in 3.54", [[
     "**Echo Document List.** The Patient Document List is now the Echo Document List, and it loads faster.",
     "**Dental Sherpa** no longer shows \"still under construction\" notices.",
     "**Katahdin link.** The Katahdin word at the top of the side menu opens the suite website.",
+    "**Submit Feedback.** A navy tab on the right edge of every screen opens a short note to Nick in Gmail, with Outlook on the Web and Copy Email as other ways.",
 ]], kind="good")
 table(["Version", "What changed"], [
     ["3.53", [
