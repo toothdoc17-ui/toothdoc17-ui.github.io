@@ -319,7 +319,7 @@ section("3", "Results (Output)", "Legal-friendly chart note ready in minutes")
 shot(NEW + "354-results.png", 400, 169, "Results: the latest transcript and chart note.")
 p("After a recording saves, **View Raw Transcript** and **View Final Chart Note** fill like progress bars while the transcript and then the chart note are made, usually in 2 to 5 minutes. When a button is ready, tap it to open a pop-up.")
 h2("Reviewing the chart note")
-shot("04-chart-note.png", 400, 253, "The Final Chart Note pop-up (fictitious patient).")
+shot("04-chart-note.png", 360, 228, "The Final Chart Note pop-up (fictitious patient).")
 steps([
     "Fix anything by typing, or tap **Edit by Voice**, say the change (for example, \"change the chief complaint to cold sensitivity on number 14\"), and tap again when you're done talking. Only that part is rewritten. **Undo** puts it back.",
     "**Add CDT Codes** suggests CDT codes from the note. Check every code.",
@@ -380,7 +380,7 @@ table(["Tool", "What it does"], [
 
 # References
 section("R", "References", "Your Records by Date (side menu)", color=TEAL)
-shot("353-records-by-date.png", 400, 267, "References: Your Records by Date.")
+shot("353-records-by-date.png", 360, 240, "References: Your Records by Date.")
 p("Open References in the side menu for Your Records by Date, this User Guide and the Dental Analogies Guide. Pick your doctor first. Pick a tab (Recordings, Transcripts, Chart Notes, Perio Charts, Sticky Notes, Sherpa Plans), a date or All Dates, and optionally a patient name. Each date opens to that day's appointments by time (\"Unnamed Patient\" if no name was said). Transcripts and chart notes open right on the page. Nothing to do here; everything files itself.")
 table(["Behind the scenes", "What it means for you"], [
     ["Dental vocabulary", "Transcription listens for a list of dental and prosthodontic terms, and the note writer and voice editor use the same list to correct misheard words (for example \"sep to cane\" becomes Septocaine)."],
@@ -408,8 +408,6 @@ table(["Coming", "What it will do"], [
     ["Prosthodontic glossary", "The full Glossary of Prosthodontic Terms in the vocabulary."],
     ["Secure doctor login and the Katahdin iPhone app", "A secure login screen replaces the doctor list. Settings already follow the doctor to any computer or browser."],
 ], widths=["32%", "68%"], headbg=ORANGE)
-spacer(10)
-w(f'<p style="font-family:{FONT};font-size:9pt;color:{MUTED};text-align:center;margin:0">Katahdin Echo User Guide  ·  Version 3.54  ·  Voice charting powered by Dental Sherpa</p>')
 w('</body></html>')
 
 open(sys.argv[1], "w", encoding="utf-8").write("\n".join(out))

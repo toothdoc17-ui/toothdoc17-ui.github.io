@@ -22,6 +22,10 @@ for i, el in enumerate(body):
     elif 'paragraph' in el:
         st = el['paragraph'].get('paragraphStyle', {}).get('namedStyleType')
         if st in ('HEADING_2', 'HEADING_3'):
+            prev = body[i - 1]
+            if 'paragraph' in prev and prev['paragraph'].get('paragraphStyle', {}).get('namedStyleType') == 'NORMAL_TEXT' and 0 < len(ptext(prev['paragraph']).strip()) < 80 and ptext(prev['paragraph']).strip().isupper():
+                reqs.append({"updateParagraphStyle": {"range": {"startIndex": prev['startIndex'], "endIndex": prev['endIndex']},
+                             "paragraphStyle": {"keepWithNext": True}, "fields": "keepWithNext"}})
             reqs.append({"updateParagraphStyle": {"range": {"startIndex": el['startIndex'], "endIndex": el['endIndex']},
                          "paragraphStyle": {"keepWithNext": True}, "fields": "keepWithNext"}})
 print(json.dumps({"requests": reqs, "writeControl": {"requiredRevisionId": d['revisionId']}}))
