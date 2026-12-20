@@ -7,7 +7,7 @@ ORANGE = "#f28c28"; SOFT = "#f3f8f8"; LINE = "#dfe7ea"; MUTED = "#5a6b72"
 INK = "#14232b"; MINT = "#e9f7f0"; WARM = "#fff4e8"; LILAC = "#f1eafa"; PURPLE = "#4b2f7a"
 FONT = "Inter"
 IMG = "https://raw.githubusercontent.com/toothdoc17-ui/katahdin-dental/main/guide/"
-NEW = "https://raw.githubusercontent.com/toothdoc17-ui/toothdoc17-ui.github.io/9132b766cd70448a51b2a046a07fc5318d3020be/user-guide-build/img/"
+NEW = "https://raw.githubusercontent.com/toothdoc17-ui/toothdoc17-ui.github.io/609e90ffcc7148c08a9f1df410757c52e47bf580/user-guide-build/img/"
 ICON = "https://toothdoc17-ui.github.io/assets/katahdin-icon.jpg"
 
 out = []
@@ -143,7 +143,7 @@ w('<table style="border-collapse:collapse;width:100%"><tr>'
   f'<p style="font-family:{FONT};font-size:10.5pt;font-weight:bold;font-style:italic;color:{ORANGE};margin:0">Chart Less. Document Better. Practice at a Higher Level... Live More.</p>'
   '</td></tr>'
   f'<tr><td colspan="2" style="background:{TEAL};border:1pt solid {TEAL};padding:6pt 18pt">'
-  f'<p style="font-family:{FONT};font-size:9.5pt;font-weight:bold;color:#ffffff;margin:0">Version 3.54  ·  December 20, 2026  ·  For doctors and assistants</p></td></tr>'
+  f'<p style="font-family:{FONT};font-size:9.5pt;font-weight:bold;color:#ffffff;margin:0">Version 3.55  ·  December 20, 2026  ·  For doctors and assistants</p></td></tr>'
   '</table>')
 w('<table style="border-collapse:collapse;width:100%;border:none"><tr>'
   f'<td style="background:{GREEN};border:none;padding:0"><p style="font-size:3pt;line-height:1;margin:0">&nbsp;</p></td>'
@@ -156,22 +156,29 @@ table(["Part of Katahdin", "What it does"], [
     ["Echo", "Voice charting. Record the visit; get a legal-friendly chart note in minutes. This guide covers Echo."],
     ["Ryver", "Treatment planning: the Ryver Diagnostic Treatment Process. In Echo it opens from Chart Tools as Dental Sherpa (Diagnostic and Treatment Strategy Report)."],
     ["Cairn", "The AI-powered assistant for the whole office. Ask Cairn is in the side menu."],
-    ["Dental Sherpa", "The clinical intelligence that powers the whole suite and guides you along the way, built on years of chairside experience and updated over time."],
+    ["Dental Sherpa", "The clinical intelligence that powers the whole suite and guides you along the way, created by a Master of the Academy of General Dentistry (MAGD) with 20 years of experience in guiding dentists to a higher level of clinical care, and updated over time."],
 ], widths=["26%", "74%"], headbg=TEAL)
 
 # What's new
-section("★", "What's New", "Version 3.54 and earlier releases", color=ORANGE, newpage=False)
-callout("New in 3.54", [[
+section("★", "What's New", "Version 3.55 and earlier releases", color=ORANGE, newpage=False)
+callout("New in 3.55", [[
+    "**Log out.** Log out replaces Switch Doctor. On the website it goes back to Doctor Login on the Katahdin front page.",
+    "**Your doctor settings page.** Picking your name at Doctor Login on the front page opens your settings page: a welcome banner with all your Doctor Preferences and Recorder Settings, and **Save All Settings**, which saves them to your account.",
+    "**Beta login.** Username and password login is built in, and stays off until the first doctor login is created.",
+]], kind="good")
+table(["Version", "What changed"], [
+    ["3.54", [
+
     "**Echo.** The voice charting product is now called Echo. Katahdin is the name of the whole suite: Echo, Ryver, Cairn and Dental Sherpa. New tagline: Chart Less. Document Better. Practice at a Higher Level... Live More.",
-    "**Pick your doctor at the top of the page.** Please Select Doctor shows \"Logged in as Dr. X\" with Switch Doctor. Logging in on the Katahdin front page (the suite website) picks you in Echo too.",
+    "**Pick your doctor at the top of the page.** Please Select Doctor shows \"Logged in as Dr. X\". Logging in on the Katahdin front page (the suite website) picks you in Echo too.",
     "**Settings follow the doctor.** Doctor settings are saved to the doctor's name in the cloud whenever they change, so they follow you to any computer or browser.",
     "**Email options.** Email buttons open Gmail first, with Outlook on the Web and Copy Email as other options.",
     "**Echo Document List.** The Patient Document List is now the Echo Document List, and it loads faster.",
     "**Dental Sherpa** no longer shows \"still under construction\" notices.",
     "**Katahdin link.** The Katahdin word at the top of the side menu opens the suite website.",
-    "**Submit Feedback.** A navy tab on the right edge of every screen opens a short note to Nick in Gmail, with Outlook on the Web and Copy Email as other ways.",
-]], kind="good")
-table(["Version", "What changed"], [
+    "**Submit Feedback.** A navy tab on the right edge of every screen opens a short feedback note in Gmail, with Outlook on the Web and Copy Email as other ways.",
+
+    ]],
     ["3.53", [
 
     "**Compliance first.** The page opens with Chart Less. Document Better. Live More., and step 3 reads Legal-friendly chart note ready in minutes. The (i) tips are short paragraphs, one idea each, and the header no longer overlaps at any window size.",
@@ -213,7 +220,7 @@ flow([
     ("Review and paste", "Check the note, fix anything by typing or voice, paste it into your PMS."),
 ])
 p("The page has three numbered parts, top to bottom: **1 Set Up**, **2 Record**, **3 Results**. Everything else lives in the side menu on the left (on phones and small screens, tap Menu at the top left): Recorder Settings, Doctor Preferences, Other Ways to Upload, Chart Tools, References and Ask Cairn. Each one opens in a pop-up over the recorder, and a recording keeps going while it is open. The Katahdin word at the top of the side menu opens the suite website.")
-shot(NEW + "354-home.png", 400, 250, "The Echo page: Please Select Doctor at the top, the side menu on the left.")
+shot(NEW + "355-home.png", 400, 250, "The Echo page: the doctor at the top with Log out, the side menu on the left.")
 callout("Good to know before you start", [[
     "**Use Google Chrome only**, on computers, iPhones and iPads. Other browsers, including Safari, are not supported yet.",
     "**Bookmark the page** on every operatory computer (the Bookmark button at the top right; in Chrome press Ctrl+D, or Cmd+D on a Mac).",
@@ -227,7 +234,7 @@ section("1", "Set Up", "Pick the doctor and the visit")
 p("Pick your doctor in **Please Select Doctor** at the top of the page, then choose an **Appointment Type**. Everything else is already set; change it only if needed. Tap any (i) for a short explanation.")
 shot(NEW + "354-setup.png", 400, 61, "Set Up with the usual settings.")
 table(["Required", "What it does"], [
-    ["Doctor (Please Select Doctor)", ["At the top of the page. Once picked it reads \"Logged in as Dr. X\" with **Switch Doctor**. Or log in once on the Katahdin front page, and every product knows who you are.", "Everything on the page follows this doctor: the audio, transcript and chart note go to this doctor's Google Drive folders, and saved settings follow the doctor to any computer or browser. A secure login screen is coming to replace this list."]],
+    ["Doctor (Please Select Doctor)", ["At the top of the page. Once picked it reads \"Logged in as Dr. X\" with **Log out**, which takes you back to Doctor Login on the Katahdin front page. Or log in once on the Katahdin front page, and every product knows who you are.", "Everything on the page follows this doctor: the audio, transcript and chart note go to this doctor's Google Drive folders, and saved settings follow the doctor to any computer or browser. A secure login screen is coming to replace this list."]],
     ["Appointment Type", "Picks the cue card and the note format (ATEN for clinical visits, SOAP for exams, Acadia TMD and airway visits). Tap a section to open it and check the type. Check more than one for a combined visit: you get one cue card and one chart note. Tap **Done** to close the list."],
 ], widths=["26%", "74%"])
 shot("02-type-picker.png", 220, 339, "Tap a section, then check the visit type.")
@@ -237,7 +244,7 @@ table(["Row", "When it shows"], [
     ["Cue Card Detail", "Advanced, Moderate or Simple, for Acadia TMD and airway visits."],
     ["Sleep Apnea Diagnosed?", "For Acadia TMD and airway visits. \"No\" adds the assistant screen with STOP-BANG."],
 ], widths=["32%", "68%"])
-shot(NEW + "354-doctor-prefs.png", 300, 278, "Doctor Preferences, saved to each doctor's account.")
+shot(NEW + "355-doctor-settings.png", 300, 331, "Your doctor settings page: every preference in one place, then Save All Settings.")
 h2("Main page")
 table(["Setting", "What it does"], [
     ["Date of Service", "Today, unless you are writing up an earlier visit."],
@@ -262,7 +269,7 @@ table(["Setting", "What it does"], [
     ["Reminder Contacts", "Edit Contacts saves the doctor's email and a list of assistants and staff for each doctor."],
     ["Surgical Defaults", "Edit Defaults, in Lawyer Mode: each doctor's usual osteotomy drilling, implant insertion, pre-op antibiotic, post-op antibiotic and post-op rinse. They go into the note only when you say \"standard protocol\", \"standard antibiotics\" or \"standard drilling\" while recording. Anything you say differently wins."],
 ], widths=["26%", "74%"])
-callout("Saved for each doctor", ["Doctor settings are saved to the doctor's name in the cloud whenever they change, so they follow the doctor to any computer or browser. Chart notes don't use the templates and shortcuts yet; that comes in a later version."], kind="info")
+callout("Saved for each doctor", ["Doctor settings are saved to the doctor's name in the cloud whenever they change, so they follow the doctor to any computer or browser. You can also set them all at once: pick your name at Doctor Login on the Katahdin front page to open your doctor settings page, then tap **Save All Settings**. Chart notes don't use the templates and shortcuts yet; that comes in a later version."], kind="info")
 callout("HIPAA Compliance Filter", [
     "No longer shown on the page; it still runs behind the scenes for the associate doctors. When it is on, names, birth dates, phone numbers, addresses, emails, and insurance and ID numbers are taken out of the transcript before the chart note is written. The note and the file names show the appointment time (for example \"09:15 Appointment\") instead of the patient's name.",
     "To use your practice's own patient ID instead, pick Internal Patient ID in the HIPAA Compliance Patient Identifier box at the top of the cue card and type the ID; the note then reads \"Patient ID 1234\". Tooth numbers, findings, drugs and doses, and REF and lot numbers stay in the note. A banner on the recorder shows when the filter is on. It starts off for Dr. Roy and on for the other doctors. The audio recording itself is not changed.",
@@ -407,7 +414,7 @@ table(["Coming", "What it will do"], [
     ["Referrals for Acadia visits", "Referral letters built from the visit."],
     ["Skip Silence", "Pauses during long quiet stretches using speech detection, so drills and suction don't count as talking and first words aren't cut off."],
     ["Prosthodontic glossary", "The full Glossary of Prosthodontic Terms in the vocabulary."],
-    ["Secure doctor login and the Katahdin iPhone app", "A secure login screen replaces the doctor list. Settings already follow the doctor to any computer or browser."],
+    ["Secure doctor login and the Katahdin iPhone app", "Username and password login is built in and turns on once the first doctor login is created; it then replaces the doctor list."],
 ], widths=["32%", "68%"], headbg=ORANGE)
 w('</body></html>')
 
