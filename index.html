@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Katahdin Dental Efficiency Suite</title>
-<meta name="claude:search" content="Website for the Katahdin Dental Efficiency Suite, a set of voice-first dental software tools. A trailhead landing page offers three paths: voice-to-chart notes, the Dental Sherpa treatment planner, and Cairn, a set of clinical and business efficiency tools. Illustrated mountain-at-dawn banner, product pages and a company footer.">
-<meta name="description" content="Katahdin Dental Efficiency Suite: voice-to-chart notes, Dental Sherpa treatment strategies, and Cairn practice efficiency tools. Built in a working Maine dental practice.">
+<meta name="claude:search" content="Website for the Katahdin Dental Efficiency Suite, a set of voice-first dental software tools. A trailhead landing page offers three paths: voice-to-chart notes, the Ryver Diagnostic Treatment Process for diagnosis-first treatment planning, and Cairn, the practice voice assistant, with Dental Sherpa as the clinical guide throughout. Illustrated mountain-at-dawn banner, product pages and a company footer.">
+<meta name="description" content="Katahdin Dental Efficiency Suite: voice-to-chart notes, the Ryver Diagnostic Treatment Process for diagnosis-first treatment planning, Cairn the practice voice assistant, and Dental Sherpa, a clinical guide. Built in a working Maine dental practice.">
 <link rel="icon" href="assets/katahdin-icon.jpg">
 <link rel="apple-touch-icon" href="assets/katahdin-icon.jpg">
 <meta property="og:title" content="Katahdin Dental Efficiency Suite">
@@ -13,7 +13,7 @@
 <meta property="og:image" content="assets/staircase.jpg">
 <meta name="theme-color" content="#0f2a20">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0a1712);--ink:light-dark(#0f2a20,#e8f2ec);--soft:light-dark(#4a5f55,#a9bdb2);
@@ -178,6 +178,50 @@ footer .fine{font-size:13px;color:#7f998c;margin-top:18px;max-width:110ch}
 
 [data-view]{display:none}[data-view].on{display:block}
 @media(prefers-reduced-motion:reduce){.path{transition:none}.path:hover{transform:none}*{scroll-behavior:auto!important}}
+
+/* KAT-28 landing hero + CTA (scoped .lp-) */
+.lp-hero{position:relative;overflow:hidden;background:light-dark(#f3f6f3,#091410)}
+.lp-hero .lp-wrap{position:relative;z-index:2;max-width:1140px;margin-inline:auto;padding:clamp(56px,8vw,96px) max(20px,5vw) clamp(150px,20vw,210px)}
+.lp-kicker{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--green);background:color-mix(in srgb,#2fc484 14%,transparent);padding:6px 14px;border-radius:999px;margin-bottom:26px}
+.lp-kicker .dot{width:7px;height:7px;border-radius:50%;background:linear-gradient(118deg,#2fc484,#7cae4f 48%,#f28c28)}
+.lp-hero h1{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em;line-height:1.05;font-size:clamp(43px,7.5vw,80px);max-width:14ch;color:light-dark(#0f2a20,#eef4ef)}
+.lp-hero h1 em{font-style:italic;font-weight:500;color:var(--green)}
+.lp-hero .lp-lede{margin-top:24px;font-size:clamp(18px,2.4vw,22px);color:light-dark(#35483f,#cadbd0);max-width:36ch;line-height:1.5}
+.lp-actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px}
+.lp-hero .btn.line{color:light-dark(#0f2a20,#eef4ef)}
+.lp-note{margin-top:40px;font-size:14px;color:light-dark(#627268,#8aa093);display:flex;align-items:center;gap:10px}
+.lp-ridge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:auto;z-index:1;display:block}
+.lp-cta{background:linear-gradient(118deg,#2fc484 0%,#7cae4f 48%,#f28c28 100%);text-align:center;padding:clamp(56px,7vw,88px) max(20px,5vw)}
+.lp-cta h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(34px,5vw,53px);color:#0d241b;max-width:20ch;margin-inline:auto;letter-spacing:-.01em}
+.lp-cta p{margin:16px auto 0;color:#123a2a;font-size:18px;max-width:42ch}
+.lp-cta .btn{margin-top:32px;background:#0f2a20;color:#eef4ef}
+
+/* Dec 20: gradient buttons paint under their own border so no stripes show at the edges */
+.btn,.lp-cta .btn,.sg{background-origin:border-box!important;background-clip:border-box!important}
+.btn.go{border-color:transparent!important}
+/* 1: summary bubbles */
+.lp-bubbles{display:flex;flex-wrap:wrap;gap:10px;margin:-8px 0 30px;max-width:900px}
+.lp-bubbles span{background:light-dark(#fde7cf,#3a2a18);color:light-dark(#7a3d06,#ffd9b0);border:1px solid light-dark(#f8c999,#6b4a26);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;line-height:1.35}
+.lp-bubbles b{font-weight:800}
+/* 5/6: Dental Sherpa guide + guidance buttons */
+.sg{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #c2410c33;background:light-dark(#fff4e6,#2a1d10);color:light-dark(#7a2430,#ffd9b0);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.sg svg{flex:none}
+.sg:hover{background:light-dark(#fde7cf,#3a2a18)}
+dialog.sgd{max-width:min(520px,92vw);border:0;border-radius:22px;padding:0;box-shadow:0 30px 80px -20px rgba(15,42,32,.55);color:var(--ink);background:var(--bg)}
+dialog.sgd::backdrop{background:rgba(10,23,18,.55)}
+.sgd .hd{display:flex;align-items:center;gap:12px;padding:18px 22px;background:linear-gradient(118deg,#2fc484,#7cae4f 48%,#f28c28);color:#0d241b}
+.sgd .hd h3{font-size:19px}
+.sgd .bd{padding:20px 22px 22px}
+.sgd .bd p{color:var(--soft)}
+.sgd .bd p+p{margin-top:10px}
+.sgd .x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:#0f2a20;color:#fff;font-size:18px;cursor:pointer}
+.sherpa-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.55fr);gap:30px;align-items:center}
+@media (max-width:820px){.sherpa-band{grid-template-columns:minmax(0,1fr)}}
+.sherpa-band>svg{width:min(100%,260px);height:auto;justify-self:center}
+.dx-first{border-left:6px solid #f28c28;background:var(--panel);border-radius:18px;padding:22px 24px;margin-top:22px}
+.dx-first b{color:var(--ink)}
+.river-art{width:min(100%,320px);height:auto;justify-self:center;border-radius:22px;overflow:hidden}
+.btn.soon{cursor:default}.btn.soon small{font-weight:600;font-size:12px;opacity:.85;margin-left:2px}
 </style>
 </head>
 <body>
@@ -190,29 +234,53 @@ footer .fine{font-size:13px;color:#7f998c;margin-top:18px;max-width:110ch}
   <a class="brand" href="#top" aria-label="Katahdin Dental home"><img src="assets/katahdin-icon.jpg" alt=""><span class="wm"><b>Katahdin</b><span>DENTAL</span></span></a>
   <nav aria-label="Main">
    <a href="#voice-charting">Voice Charting</a>
-   <a href="#dental-sherpa">Dental Sherpa</a>
+   <a href="#ryver">Ryver</a>
    <a href="#cairn">Cairn</a>
+   <a href="#sherpa-guide">Dental Sherpa</a>
    <a href="#about">About</a>
   </nav>
-  <a class="btn go" href="https://toothdoc17-ui.github.io/katahdin-dental/">Team sign-in</a>
+  <span class="btn go soon" aria-disabled="true" title="Team login is coming soon">Team Sign In <small>(coming soon)</small></span>
  </div>
 </header>
 
 <main>
 <!-- ============ HOME ============ -->
 <section data-view="top">
+ <div class="lp-hero">
+  <div class="lp-wrap">
+   <span class="lp-kicker"><span class="dot"></span>Katahdin Dental Efficiency Suite</span>
+   <div class="lp-bubbles" aria-label="What is in the suite">
+    <span><b>Katahdin</b> voice transcription and legally compliant chart notes</span>
+    <span><b>Ryver</b> diagnosis-first treatment planning</span>
+    <span><b>Dental Sherpa</b> your clinical digital mentor across the suite</span>
+    <span>and many other additional tools</span>
+   </div>
+   <h1>Climb the <em>summit</em> of dentistry.</h1>
+   <p class="lp-lede">Chart less. Document better. Live more. Katahdin guides every visit toward a complete medical-legal record, then drafts the chart note before you leave the operatory.</p>
+   <div class="lp-actions">
+    <a class="btn go" href="#access">Request early access</a>
+    <a class="btn line" href="#trails">See how it works</a>
+   </div>
+   <p class="lp-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20l6-13 4 8 3-5 5 10z" fill="var(--green)"/></svg>Built in practice, across six dental offices in Maine.</p>
+  </div>
+  <svg class="lp-ridge" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+   <defs><linearGradient id="lpg" x1="0" y1="0" x2="1" y2="0.5"><stop offset="0" stop-color="#2fc484"/><stop offset="0.5" stop-color="#7cae4f"/><stop offset="1" stop-color="#f28c28"/></linearGradient></defs>
+   <path d="M0,220 L0,150 L240,70 L430,130 L600,40 L760,120 L900,60 L1080,135 L1250,75 L1440,140 L1440,220 Z" fill="url(#lpg)" opacity="0.16"/>
+   <path d="M0,220 L0,185 L300,120 L520,170 L720,95 L920,160 L1140,110 L1440,175 L1440,220 Z" fill="url(#lpg)"/>
+  </svg>
+ </div>
  <div class="hero">
   <div class="copy">
    <p class="kick">Katahdin Dental Efficiency Suite</p>
-   <h1>Three trails to the summit of dentistry.</h1>
-   <p class="lead">Voice-first software built chairside in a working Maine dental practice. Cue cards guide every visit toward a complete medical-legal record, and the chart note drafts itself. Turn findings into treatment strategies, with risks and alternatives patients understand. Keep every loose end marked so nothing slips.</p>
+   <h2 style="font-size:clamp(32px,4.4vw,50px);max-width:16ch">Three trails to the summit of dentistry.</h2>
+   <p class="lead">Voice-first software built chairside in a working Maine dental practice. Cue cards guide every visit toward a complete medical-legal record, and the chart note drafts itself. Plan treatment diagnosis first, with risks and alternatives patients understand. Keep every loose end marked so nothing slips.</p>
    <div class="row">
     <a class="btn go" href="#trails">Choose your path</a>
     <a class="btn line" href="#about">Who we are</a>
    </div>
   </div>
   <!--HERO-->
-<svg class="scene" viewBox="0 0 1440 640" role="img" aria-label="A dentist in a white coat and backpack stands at a trailhead below Mount Katahdin at dawn, pointing up the mountain. A signpost marks three trails: Voice Charting, Dental Sherpa and Cairn. Stone cairns mark the Cairn trail.">
+<svg class="scene" viewBox="0 0 1440 640" role="img" aria-label="A dentist in a white coat and backpack stands at a trailhead below Mount Katahdin at dawn, pointing up the mountain. Beside the dentist stands Dental Sherpa, a mountain guide in Himalayan dress. A signpost marks three trails: Voice Charting, Ryver and Cairn. A river runs down the mountain, and stone cairns mark the Cairn trail.">
 <defs>
  <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6df"/><stop offset=".22" stop-color="#ffe2a8"/><stop offset=".55" stop-color="#ffc676" stop-opacity=".55"/><stop offset="1" stop-color="#f28c28" stop-opacity="0"/></radialGradient>
  <linearGradient id="litF" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mtnlit)"/><stop offset="1" stop-color="var(--mtn)"/></linearGradient>
@@ -222,6 +290,7 @@ footer .fine{font-size:13px;color:#7f998c;margin-top:18px;max-width:110ch}
  <linearGradient id="mist" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
  <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--hill)"/><stop offset="1" stop-color="var(--ground)"/></linearGradient>
  <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6239"/><stop offset="1" stop-color="#5e4024"/></linearGradient>
+ <linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f1fb"/><stop offset=".45" stop-color="#7cc4e2"/><stop offset="1" stop-color="#3f8fb8"/></linearGradient>
  <clipPath id="lakeclip"><path d="M70 482 C160 466 330 462 470 470 C540 474 590 482 600 490 C520 500 300 506 120 500 C80 498 60 490 70 482Z"/></clipPath>
 </defs>
 
@@ -254,6 +323,16 @@ footer .fine{font-size:13px;color:#7f998c;margin-top:18px;max-width:110ch}
 <path d="M888 86 L888 50" stroke="#0f2a20" stroke-width="2.5"/>
 <path d="M888 50 Q900 52 912 50 Q906 57 912 64 Q900 66 888 62Z" fill="#f28c28"/>
 
+
+<!-- Ryver: a river running from the snow down the mountain into the lake -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M826 196 C808 222 790 236 776 262 C760 292 736 300 716 330" stroke="url(#river)" stroke-width="5"/>
+ <path d="M716 330 C696 360 690 378 668 402 C646 426 640 444 616 462 C600 474 584 480 560 486" stroke="url(#river)" stroke-width="9"/>
+ <path d="M826 196 C808 222 790 236 776 262 C760 292 736 300 716 330 C696 360 690 378 668 402 C646 426 640 444 616 462 C600 474 584 480 560 486" stroke="#f4fbff" stroke-opacity=".85" stroke-width="1.6" stroke-dasharray="6 14"/>
+ <path d="M700 352 q-6 8 -14 10 M650 424 q-6 6 -14 8" stroke="#f4fbff" stroke-opacity=".7" stroke-width="1.4"/>
+</g>
+<ellipse cx="562" cy="487" rx="16" ry="3" fill="#f4fbff" opacity=".55"/>
+
 <!-- mist at the base of the mountain -->
 <ellipse cx="900" cy="402" rx="420" ry="22" fill="url(#mist)"/>
 <ellipse cx="760" cy="424" rx="300" ry="14" fill="url(#mist)" opacity=".7"/>
@@ -268,8 +347,8 @@ footer .fine{font-size:13px;color:#7f998c;margin-top:18px;max-width:110ch}
 <!-- trail labels -->
 <g font-family="Inter,sans-serif" font-weight="700" font-size="16">
  <g transform="translate(652 352)"><rect x="0" y="-19" width="140" height="28" rx="14" fill="#2fc484"/><circle cx="14" cy="-5" r="4" fill="#0f2a20"/><text x="24" y="0" fill="#0f2a20">Voice Charting</text></g>
- <g transform="translate(958 334)"><rect x="0" y="-19" width="138" height="28" rx="14" fill="#f28c28"/><circle cx="14" cy="-5" r="4" fill="#0f2a20"/><text x="24" y="0" fill="#0f2a20">Dental Sherpa</text></g>
- <g transform="translate(1176 382)"><rect x="0" y="-19" width="74" height="28" rx="14" fill="#fff4e6"/><circle cx="14" cy="-5" r="4" fill="#0f2a20"/><text x="24" y="0" fill="#0f2a20">Cairn</text></g>
+ <g transform="translate(958 334)"><rect x="0" y="-19" width="74" height="28" rx="14" fill="#f28c28"/><circle cx="14" cy="-5" r="4" fill="#0f2a20"/><text x="24" y="0" fill="#0f2a20">Ryver</text></g>
+ <g transform="translate(1214 318)"><rect x="0" y="-19" width="74" height="28" rx="14" fill="#fff4e6"/><circle cx="14" cy="-5" r="4" fill="#0f2a20"/><text x="24" y="0" fill="#0f2a20">Cairn</text></g>
 </g>
 
 <!-- forested foothills -->
@@ -330,7 +409,7 @@ footer .fine{font-size:13px;color:#7f998c;margin-top:18px;max-width:110ch}
  <path d="M-52 84 H76 L76 88 H-52Z" fill="#0f2a20" opacity=".18"/>
  <path d="M78 96 H-46 L-64 112 L-46 128 H78Z" fill="#fff4e6" stroke="#0f2a20" stroke-width="2"/>
  <g font-family="Inter,sans-serif" font-weight="800" font-size="13.5" fill="#0f2a20">
-  <text x="-46" y="37">VOICE CHARTING</text><text x="-42" y="77">DENTAL SHERPA</text><text x="-34" y="117">CAIRN</text>
+  <text x="-46" y="37">VOICE CHARTING</text><text x="-14" y="77">RYVER</text><text x="-34" y="117">CAIRN</text>
  </g>
  <use href="#cairn-s" x="14" y="109" width="12" height="15"/>
 </g>
@@ -400,6 +479,54 @@ footer .fine{font-size:13px;color:#7f998c;margin-top:18px;max-width:110ch}
  <path d="M-44 -154 Q-49 -158 -46 -162 L-41 -158 Q-40 -154 -44 -154Z" fill="#e7b48e"/>
  <path d="M-46 -161 L-53 -171" stroke="#e7b48e" stroke-width="3.4" stroke-linecap="round"/>
 </g></g>
+<!-- Dental Sherpa beside the dentist -->
+<g transform="translate(1168 628) scale(1.5)"><g id="sherpa">
+ <ellipse cx="0" cy="1" rx="40" ry="6.5" fill="#08140f" opacity=".35"/>
+ <!-- wooden staff -->
+ <path d="M-34 -176 L-27 0" stroke="#6b4626" stroke-width="3.4" stroke-linecap="round"/>
+ <path d="M-36 -182 q2 -6 6 -3" stroke="#6b4626" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+ <!-- prayer-flag tie on the staff -->
+ <path d="M-33 -160 l9 3 l-1 6 l-9 -3z" fill="#3a7bd5"/><path d="M-32 -152 l9 3 l-1 6 l-9 -3z" fill="#f4f1e8"/><path d="M-31 -144 l9 3 l-1 6 l-9 -3z" fill="#d23b3b"/>
+ <!-- boots -->
+ <path d="M-20 -14 L-4 -14 L-3 -3 Q-3 0 -8 0 L-26 0 Q-27 -8 -20 -14Z" fill="#3a2414"/>
+ <path d="M4 -14 L20 -14 L22 -3 Q22 0 17 0 L2 0 Q1 -8 4 -14Z" fill="#2c1b0f"/>
+ <path d="M-22 -10 h17 M3 -10 h17" stroke="#d23b3b" stroke-width="2"/>
+ <!-- chuba robe -->
+ <path d="M-22 -128 Q0 -138 22 -128 L30 -16 Q0 -10 -30 -16Z" fill="#7a2430"/>
+ <path d="M4 -134 Q18 -132 22 -128 L30 -16 Q18 -13 8 -13Z" fill="#5c1a24"/>
+ <path d="M-30 -16 Q0 -10 30 -16 L30 -21 Q0 -15 -30 -21Z" fill="#e8c46a"/>
+ <!-- fur collar crossing over -->
+ <path d="M-14 -132 Q-2 -116 10 -100 L14 -104 Q2 -120 -6 -134Z" fill="#efe6d2"/>
+ <!-- striped pangden apron -->
+ <rect x="-17" y="-86" width="26" height="62" rx="3" fill="#2f6fb5"/>
+ <g>
+  <rect x="-17" y="-80" width="26" height="5" fill="#d23b3b"/><rect x="-17" y="-70" width="26" height="5" fill="#f2b632"/>
+  <rect x="-17" y="-60" width="26" height="5" fill="#2fc484"/><rect x="-17" y="-50" width="26" height="5" fill="#f28c28"/>
+  <rect x="-17" y="-40" width="26" height="5" fill="#f4f1e8"/><rect x="-17" y="-30" width="26" height="5" fill="#d23b3b"/>
+ </g>
+ <!-- sash -->
+ <path d="M-24 -92 Q0 -86 25 -92 L25 -84 Q0 -78 -24 -84Z" fill="#f2b632"/>
+ <!-- arm holding the staff -->
+ <path d="M-14 -122 Q-26 -108 -31 -96" stroke="#93353f" stroke-width="11" stroke-linecap="round" fill="none"/>
+ <path d="M-31 -96 q-1 -4 2 -6" stroke="#efe6d2" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="-31.5" cy="-93" r="4.8" fill="#c98a5e"/>
+ <!-- far arm, open hand toward the dentist -->
+ <path d="M14 -122 Q22 -104 20 -90" stroke="#5c1a24" stroke-width="10" stroke-linecap="round" fill="none"/>
+ <circle cx="20" cy="-87" r="4.6" fill="#a86c45"/>
+ <!-- head -->
+ <path d="M-5 -142 L5 -142 L5 -132 L-5 -132Z" fill="#a86c45"/>
+ <ellipse cx="0" cy="-153" rx="11" ry="12" fill="#c98a5e"/>
+ <ellipse cx="-6" cy="-152" rx="1.5" ry="1.9" fill="#1d1410"/><ellipse cx="4" cy="-152" rx="1.5" ry="1.9" fill="#1d1410"/>
+ <path d="M-5 -145 q4 3 8 0" stroke="#6e3f27" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+ <path d="M-9 -149 q2 1 3 0 M3 -149 q2 1 3 0" stroke="#e0805e" stroke-width="1.4" opacity=".6"/>
+ <!-- fur-lined hat with ear flaps -->
+ <path d="M-13 -158 Q-14 -178 0 -180 Q14 -178 13 -158Z" fill="#f2b632"/>
+ <path d="M-13 -160 Q0 -166 13 -160 L13 -156 Q0 -162 -13 -156Z" fill="#efe6d2"/>
+ <path d="M-14 -160 Q-19 -150 -15 -140 L-11 -142 Q-13 -150 -10 -158Z" fill="#efe6d2"/>
+ <path d="M14 -160 Q19 -150 15 -140 L11 -142 Q13 -150 10 -158Z" fill="#e3d8c0"/>
+ <circle cx="0" cy="-182" r="3.2" fill="#d23b3b"/>
+ <path d="M-6 -176 Q0 -172 6 -176" stroke="#d23b3b" stroke-width="1.6" fill="none"/>
+</g></g>
 </svg>
 <!--/HERO-->
  </div>
@@ -407,14 +534,14 @@ footer .fine{font-size:13px;color:#7f998c;margin-top:18px;max-width:110ch}
  <div class="band strip">
   <div class="wrap">
    <div class="head">
-    <div><h2>The climb so far</h2><p class="lead">Snapshots from the build: the first-login setup, the Sherpa case page, its consult deck, and where Katahdin sits on the charting staircase.</p></div>
+    <div><h2>The climb so far</h2><p class="lead">Snapshots from the build: Hike Preparation, the Ryver case page, its consult deck, and where Katahdin sits on the charting staircase.</p></div>
     <div class="arrows"><button type="button" id="prev" aria-label="Previous picture">&#8592;</button><button type="button" id="next" aria-label="Next picture">&#8594;</button></div>
    </div>
    <div class="reel" id="reel">
     <figure><img src="assets/staircase.jpg" alt="Cartoon teeth climbing a staircase from paper charts to typing at night, templates, do-it-yourself AI, and Katahdin at the top"><figcaption><b>From paper chart to the summit</b>Paper, late-night typing, templates, DIY AI, then Katahdin: talk, done.</figcaption></figure>
-    <figure><img src="assets/feature-level.jpg" alt="Setup screen titled Choose your feature level with Simple Mode, Cue Card Mode and Lawyer Mode"><figcaption><b>Your first climb</b>Setup that teaches as it goes, with Simple, Cue Card and Lawyer modes.</figcaption></figure>
-    <figure><img src="assets/sherpa-case.jpg" alt="Dental Sherpa case page with diagnostic and doctor directives"><figcaption><b>Dental Sherpa case page</b>Diagnostic directives in, treatment strategies out.</figcaption></figure>
-    <figure><img src="assets/sherpa-deck.jpg" alt="Grid of consult presentation slides made by Dental Sherpa"><figcaption><b>Consult presentation</b>A patient-ready slide deck built from the same case.</figcaption></figure>
+    <figure><img src="assets/feature-level.jpg" alt="Hike Preparation setup screen where the doctor customizes the hiking experience with Simple Mode, Cue Card Mode and Lawyer Mode"><figcaption><b>Hike Preparation</b>Gathering the equipment for a successful hike: customize your hiking experience with Simple, Cue Card or Lawyer Mode.</figcaption></figure>
+    <figure><img src="assets/sherpa-case.jpg" alt="Ryver case page with diagnostic and doctor directives"><figcaption><b>Ryver case page</b>Diagnosis first: diagnostic directives in, treatment strategies out.</figcaption></figure>
+    <figure><img src="assets/sherpa-deck.jpg" alt="Grid of consult presentation slides made by Ryver"><figcaption><b>Consult presentation</b>A patient-ready slide deck built from the same case, plus a patient-friendly summary emailed to the patient.</figcaption></figure>
    </div>
    <p class="note" style="color:#88a898">Screens show sample patients only.</p>
   </div>
@@ -423,12 +550,79 @@ footer .fine{font-size:13px;color:#7f998c;margin-top:18px;max-width:110ch}
  <div class="band" id="trails">
   <div class="wrap">
    <h2>Choose your path</h2>
-   <p class="lead" style="margin-top:12px">Each trail stands on its own. Together they take the paperwork, the planning and the loose ends off a dentist's evening, and close the documentation gaps that create risk.</p>
+   <p class="lead" style="margin-top:12px">Each trail stands on its own. Together they take the paperwork, the planning and the loose ends off a dentist's evening, and close the documentation gaps that create risk. Dental Sherpa walks beside you on every trail.</p>
    <div class="paths">
     <a class="path" href="#voice-charting"><div class="blaze b1"></div><p class="tag">Trail one</p><h3>Voice-to-Chart Notes</h3><p>Most dental voice tools just transcribe. Katahdin guides you through the appointment, cue by cue, for maximum medical-legal compliance, then drafts a chart note customized to you.</p><span class="more">Explore Voice Charting &#8594;</span></a>
-    <a class="path" href="#dental-sherpa"><div class="blaze b2"></div><p class="tag">Trail two</p><h3>Dental Sherpa</h3><p>Your guide for comprehensive treatment planning. Sherpa lays out every strategy with its risks, benefits and alternatives, so the informed-consent conversation is documented, not just spoken.</p><span class="more">Explore Dental Sherpa &#8594;</span></a>
-    <a class="path" href="#cairn"><svg class="ci" viewBox="0 0 100 122" aria-hidden="true"><use href="#cairn"/></svg><p class="tag">Trail three</p><h3>Cairn</h3><p>Clinical and business efficiency tools: action items, sticky notes, patient handouts, code checks and a voice-searchable map of every drawer, marking every loose end so nothing gets lost.</p><span class="more">Explore Cairn &#8594;</span></a>
+    <a class="path" href="#ryver"><svg width="34" height="46" viewBox="0 0 34 46" aria-hidden="true"><path d="M20 2 C10 12 24 18 14 28 C8 34 16 40 12 44" fill="none" stroke="#7cc4e2" stroke-width="7" stroke-linecap="round"/><path d="M20 2 C10 12 24 18 14 28 C8 34 16 40 12 44" fill="none" stroke="#f4fbff" stroke-width="1.6" stroke-dasharray="3 6" stroke-linecap="round"/></svg><p class="tag">Trail two</p><h3>Ryver Dental Treatment Planning</h3><p>The Ryver Diagnostic Treatment Process plans diagnosis first: the diagnosis is the groundwork, then every strategy is laid out with its risks, benefits and alternatives, so the informed-consent conversation is documented, not just spoken.</p><span class="more">Explore Ryver &#8594;</span></a>
+    <a class="path" href="#cairn"><svg class="ci" viewBox="0 0 100 122" aria-hidden="true"><use href="#cairn"/></svg><p class="tag">Trail three</p><h3>Cairn</h3><p>The voice assistant that represents your dental practice and makes every team member more efficient: action items, sticky notes, patient handouts, code checks and answers from your own practice library, so nothing gets lost.</p><span class="more">Explore Cairn &#8594;</span></a>
    </div>
+  </div>
+ </div>
+
+ <div class="band" id="sherpa-guide" style="background:var(--panel)">
+  <div class="wrap sherpa-band">
+   <div>
+    <p class="tag">A guide on every trail</p>
+    <h2>Dental Sherpa, your clinical digital mentor</h2>
+    <p class="lead" style="margin-top:14px">Dental Sherpa is not a trail. It is the guide who walks every trail with you, helping with each part of high-quality treatment planning, documentation and clinical execution, so every dentist can climb to a higher level of clinical ability.</p>
+    <p class="lead" style="margin-top:12px">Look for the Dental Sherpa guidance buttons across the suite. Tap one for help at that step.</p>
+    <button type="button" class="sg" data-sg="sherpa"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-13 4 8 3-5 5 10z" fill="#f28c28"/></svg>Dental Sherpa guidance</button>
+   </div>
+   <svg viewBox="-60 -200 120 210" role="img" aria-label="Dental Sherpa, a mountain guide in Himalayan dress with a fur-lined hat, a striped apron and a wooden staff"><g id="sherpa">
+ <ellipse cx="0" cy="1" rx="40" ry="6.5" fill="#08140f" opacity=".35"/>
+ <!-- wooden staff -->
+ <path d="M-34 -176 L-27 0" stroke="#6b4626" stroke-width="3.4" stroke-linecap="round"/>
+ <path d="M-36 -182 q2 -6 6 -3" stroke="#6b4626" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+ <!-- prayer-flag tie on the staff -->
+ <path d="M-33 -160 l9 3 l-1 6 l-9 -3z" fill="#3a7bd5"/><path d="M-32 -152 l9 3 l-1 6 l-9 -3z" fill="#f4f1e8"/><path d="M-31 -144 l9 3 l-1 6 l-9 -3z" fill="#d23b3b"/>
+ <!-- boots -->
+ <path d="M-20 -14 L-4 -14 L-3 -3 Q-3 0 -8 0 L-26 0 Q-27 -8 -20 -14Z" fill="#3a2414"/>
+ <path d="M4 -14 L20 -14 L22 -3 Q22 0 17 0 L2 0 Q1 -8 4 -14Z" fill="#2c1b0f"/>
+ <path d="M-22 -10 h17 M3 -10 h17" stroke="#d23b3b" stroke-width="2"/>
+ <!-- chuba robe -->
+ <path d="M-22 -128 Q0 -138 22 -128 L30 -16 Q0 -10 -30 -16Z" fill="#7a2430"/>
+ <path d="M4 -134 Q18 -132 22 -128 L30 -16 Q18 -13 8 -13Z" fill="#5c1a24"/>
+ <path d="M-30 -16 Q0 -10 30 -16 L30 -21 Q0 -15 -30 -21Z" fill="#e8c46a"/>
+ <!-- fur collar crossing over -->
+ <path d="M-14 -132 Q-2 -116 10 -100 L14 -104 Q2 -120 -6 -134Z" fill="#efe6d2"/>
+ <!-- striped pangden apron -->
+ <rect x="-17" y="-86" width="26" height="62" rx="3" fill="#2f6fb5"/>
+ <g>
+  <rect x="-17" y="-80" width="26" height="5" fill="#d23b3b"/><rect x="-17" y="-70" width="26" height="5" fill="#f2b632"/>
+  <rect x="-17" y="-60" width="26" height="5" fill="#2fc484"/><rect x="-17" y="-50" width="26" height="5" fill="#f28c28"/>
+  <rect x="-17" y="-40" width="26" height="5" fill="#f4f1e8"/><rect x="-17" y="-30" width="26" height="5" fill="#d23b3b"/>
+ </g>
+ <!-- sash -->
+ <path d="M-24 -92 Q0 -86 25 -92 L25 -84 Q0 -78 -24 -84Z" fill="#f2b632"/>
+ <!-- arm holding the staff -->
+ <path d="M-14 -122 Q-26 -108 -31 -96" stroke="#93353f" stroke-width="11" stroke-linecap="round" fill="none"/>
+ <path d="M-31 -96 q-1 -4 2 -6" stroke="#efe6d2" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="-31.5" cy="-93" r="4.8" fill="#c98a5e"/>
+ <!-- far arm, open hand toward the dentist -->
+ <path d="M14 -122 Q22 -104 20 -90" stroke="#5c1a24" stroke-width="10" stroke-linecap="round" fill="none"/>
+ <circle cx="20" cy="-87" r="4.6" fill="#a86c45"/>
+ <!-- head -->
+ <path d="M-5 -142 L5 -142 L5 -132 L-5 -132Z" fill="#a86c45"/>
+ <ellipse cx="0" cy="-153" rx="11" ry="12" fill="#c98a5e"/>
+ <ellipse cx="-6" cy="-152" rx="1.5" ry="1.9" fill="#1d1410"/><ellipse cx="4" cy="-152" rx="1.5" ry="1.9" fill="#1d1410"/>
+ <path d="M-5 -145 q4 3 8 0" stroke="#6e3f27" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+ <path d="M-9 -149 q2 1 3 0 M3 -149 q2 1 3 0" stroke="#e0805e" stroke-width="1.4" opacity=".6"/>
+ <!-- fur-lined hat with ear flaps -->
+ <path d="M-13 -158 Q-14 -178 0 -180 Q14 -178 13 -158Z" fill="#f2b632"/>
+ <path d="M-13 -160 Q0 -166 13 -160 L13 -156 Q0 -162 -13 -156Z" fill="#efe6d2"/>
+ <path d="M-14 -160 Q-19 -150 -15 -140 L-11 -142 Q-13 -150 -10 -158Z" fill="#efe6d2"/>
+ <path d="M14 -160 Q19 -150 15 -140 L11 -142 Q13 -150 10 -158Z" fill="#e3d8c0"/>
+ <circle cx="0" cy="-182" r="3.2" fill="#d23b3b"/>
+ <path d="M-6 -176 Q0 -172 6 -176" stroke="#d23b3b" stroke-width="1.6" fill="none"/>
+</g></svg>
+  </div>
+ </div>
+
+ <div class="band" id="diagnosis-first">
+  <div class="wrap">
+   <h2>Diagnosis first. Solutions second.</h2>
+   <p class="lead" style="margin-top:14px">Most dentists plan treatment with solutions in mind instead of problems in mind. Katahdin turns that around. The diagnosis is the groundwork, and treatment solutions are chosen from it.</p>
+   <div class="dx-first"><p><b>How the suite keeps diagnosis first:</b> cue cards prompt the diagnosis in every chart note, Ryver will not build strategies until the diagnostic directives are set, and every strategy traces back to the problems it solves.</p></div>
   </div>
  </div>
 
@@ -457,10 +651,10 @@ footer .fine{font-size:13px;color:#7f998c;margin-top:18px;max-width:110ch}
   <div class="wrap intro">
    <div>
     <h2>Built by a dentist who wanted to leave on time</h2>
-    <p class="lead" style="margin-top:16px">The Katahdin Dental Efficiency Suite started as one doctor's fix for charting at night. It is now a set of tools that share one sign-in, one set of doctor preferences and the practice's own folders, each tested chairside before it reaches another practice.</p>
+    <p class="lead" style="margin-top:16px">The Katahdin Dental Efficiency Suite started as one doctor's fix for charting at night. It is now a set of tools that share one set of doctor preferences and the practice's own folders, each tested chairside before it reaches another practice.</p>
     <div class="facts">
      <div><b>41</b><span>visit types with their own medical-legal cue card</span></div>
-     <div><b>3</b><span>feature levels, from simple to Lawyer Mode</span></div>
+     <div><b>3</b><span>ways to customize your hiking experience, from Simple to Lawyer Mode</span></div>
      <div><b>CDT</b><span>procedure codes suggested with every note</span></div>
     </div>
    </div>
@@ -471,9 +665,16 @@ footer .fine{font-size:13px;color:#7f998c;margin-top:18px;max-width:110ch}
  <div class="band summit">
   <div class="wrap">
    <h2>Ready to climb the summit of dentistry?</h2>
-   <p class="lead">Pick a trail above, or sign in if your practice is already on the mountain.</p>
-   <div class="cta" style="justify-content:center"><a class="btn go" href="#trails">Start at the trailhead</a><a class="btn line" href="https://toothdoc17-ui.github.io/katahdin-dental/">Team sign-in</a></div>
+   <p class="lead">Pick a trail above. Team sign-in is coming soon.</p>
+   <div class="cta" style="justify-content:center"><a class="btn go" href="#trails">Start at the trailhead</a><span class="btn line soon" aria-disabled="true">Team Sign In <small>(coming soon)</small></span></div>
   </div>
+ </div>
+
+ <div class="lp-cta" id="access">
+  <h2>Ready to reach the summit?</h2>
+  <p>Katahdin is opening to a first group of practices. Tell us about yours and we'll be in touch.</p>
+  <a class="btn" href="mailto:hello@katahdindental.com?subject=Katahdin%20early%20access">Request early access</a>
+  <p style="font-size:16px">Or email us directly: <strong style="user-select:all">hello@katahdindental.com</strong></p>
  </div>
 </section>
 
@@ -493,12 +694,13 @@ footer .fine{font-size:13px;color:#7f998c;margin-top:18px;max-width:110ch}
     <h2>One visit, start to finish</h2>
     <ol class="steps">
      <li><i>1</i><div><b>Pick the visit and press record</b><span>Choose the appointment type. Hands-free voice commands run the recorder.</span></div></li>
-     <li><i>2</i><div><b>The cue card guides compliance</b><span>A live checklist for each visit type covers the clinical and medical-legal record, including diagnosis, risks and benefits, and materials used.</span></div></li>
+     <li><i>&#183;</i><div><b>Hike Preparation</b><span>Gathering the equipment for a successful hike: set up once, then customize your hiking experience.</span></div></li>
+     <li><i>2</i><div><b>The cue card guides compliance</b><span>A live checklist for each visit type covers the clinical and medical-legal record, diagnosis first, then risks and benefits, and materials used.</span><button type="button" class="sg" data-sg="voice"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-13 4 8 3-5 5 10z" fill="#f28c28"/></svg>Dental Sherpa guidance</button></div></li>
      <li><i>3</i><div><b>The note writes itself</b><span>ATEN notes for treatment, SOAP notes for exams, with suggested CDT codes. Audio, transcript and note file themselves in the doctor's own folders.</span></div></li>
      <li><i>4</i><div><b>Review, then paste</b><span>Read and edit the note, then paste it into your practice management software before the next patient sits down.</span></div></li>
     </ol>
    </div>
-   <div><img class="shot" src="assets/feature-level.jpg" alt="Choose your feature level screen"><p class="note">Sample doctor shown.</p></div>
+   <div><img class="shot" src="assets/feature-level.jpg" alt="Hike Preparation: customize your hiking experience screen"><p class="note">Sample doctor shown.</p></div>
   </div>
  </div>
  <div class="band" style="background:var(--panel)">
@@ -506,7 +708,7 @@ footer .fine{font-size:13px;color:#7f998c;margin-top:18px;max-width:110ch}
    <h2>Along this trail</h2>
    <div class="tools">
     <div class="tool"><h3>Cue Cards</h3><p>Medical-legal checklists per visit type, with required items each doctor can customize and print. Legal cues always stay on.</p></div>
-    <div class="tool"><h3>Feature levels</h3><p>Simple Mode, Cue Card Mode or Lawyer Mode. Switch with one tap.</p></div>
+    <div class="tool"><h3>Customize your hiking experience</h3><p>Pick your feature level based on how you practice, so the Katahdin suite can process the information to suit each doctor's preferences: Simple Mode, Cue Card Mode or Lawyer Mode. Switch with one tap.</p></div>
     <div class="tool"><h3>Perio Chart by Voice</h3><p>Call out the numbers and the chart fills in.</p><a class="open" href="https://toothdoc17-ui.github.io/katahdin-dental/#perio">Open the tool &#8594;</a></div>
     <div class="tool"><h3>Add to an Earlier Note</h3><p>Record an addendum that joins the right visit.</p><a class="open" href="https://toothdoc17-ui.github.io/katahdin-dental/#add-to-note">Open the tool &#8594;</a></div>
     <div class="tool"><h3>Doctor Preferences</h3><p>Action words, appointment types, note templates and verbal shortcuts for each doctor.</p></div>
@@ -517,27 +719,46 @@ footer .fine{font-size:13px;color:#7f998c;margin-top:18px;max-width:110ch}
 </section>
 
 <!-- ============ DENTAL SHERPA ============ -->
-<section data-view="dental-sherpa">
+<section data-view="ryver">
+ <span id="dental-sherpa"></span>
  <div class="band phero">
   <div class="wrap">
    <a class="crumb" href="#trails">&#8592; Back to the trailhead</a>
-   <h1>A guide for every treatment plan.</h1>
-   <p class="lead">Dental Sherpa turns your findings and directives into clear treatment strategies, from the simplest to the most complete, each with its risks, benefits and alternatives in writing. Comprehensive planning and informed consent are not every practice's strength. Sherpa helps make them routine, which helps lower your exposure to risk.</p>
-   <div class="cta"><a class="btn go" href="https://toothdoc17-ui.github.io/katahdin-dental/#sherpa">Open Dental Sherpa</a></div>
+   <div class="chero"><div>
+   <p class="tag">Ryver Diagnostic Treatment Process</p>
+   <h1>Diagnosis first. Then the plan flows.</h1>
+   <p class="lead">Most dentists plan with solutions in mind instead of problems in mind. Ryver starts with the diagnosis as the groundwork, then turns your findings and directives into clear treatment strategies, from the simplest to the most complete, each with its risks, benefits and alternatives in writing. Comprehensive planning and informed consent are not every practice's strength. Ryver helps make them routine, which helps lower your exposure to risk.</p>
+   <div class="cta"><a class="btn go" href="https://toothdoc17-ui.github.io/katahdin-dental/#sherpa">Open Ryver</a></div>
+   </div>
+   <svg class="river-art" viewBox="0 0 320 260" role="img" aria-label="A river runs from a snowy summit down the mountain into a lake at dawn">
+ <defs><radialGradient id="rsun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6df"/><stop offset=".5" stop-color="#ffc676" stop-opacity=".6"/><stop offset="1" stop-color="#f28c28" stop-opacity="0"/></radialGradient>
+ <linearGradient id="rmtn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cae4f"/><stop offset="1" stop-color="#2f6b4f"/></linearGradient>
+ <linearGradient id="rriv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f6fc"/><stop offset=".5" stop-color="#7cc4e2"/><stop offset="1" stop-color="#3f8fb8"/></linearGradient></defs>
+ <circle cx="190" cy="70" r="90" fill="url(#rsun)"/>
+ <path d="M0 200 L70 120 L110 150 L180 40 L250 130 L320 100 L320 260 L0 260Z" fill="url(#rmtn)"/>
+ <path d="M180 40 L196 62 L188 60 L180 72 L172 60 L164 64Z" fill="#fffaf2"/>
+ <path d="M182 66 C170 96 196 112 176 140 C160 164 190 178 160 204 C140 222 110 226 80 234" fill="none" stroke="url(#rriv)" stroke-width="10" stroke-linecap="round"/>
+ <path d="M182 66 C170 96 196 112 176 140 C160 164 190 178 160 204 C140 222 110 226 80 234" fill="none" stroke="#f4fbff" stroke-width="2" stroke-dasharray="5 11" stroke-linecap="round"/>
+ <path d="M0 236 C60 226 140 228 220 238 C260 244 300 246 320 244 L320 260 L0 260Z" fill="#3f8fb8"/>
+ <path d="M30 244 h50 M150 248 h60" stroke="#e6f6fc" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+ <g fill="#1f5c43"><path d="M20 236 l10 -30 l10 30z"/><path d="M44 238 l8 -24 l8 24z"/><path d="M270 240 l10 -32 l10 32z"/><path d="M292 242 l8 -24 l8 24z"/></g>
+</svg>
+   </div>
   </div>
  </div>
  <div class="band">
   <div class="wrap split">
    <div>
-    <h2>From findings to a plan the patient can say yes to</h2>
+    <h2>From diagnosis to a plan the patient can say yes to</h2>
     <ol class="steps">
      <li><i>1</i><div><b>Build the case</b><span>Problem list, odontogram cue cards, chief complaint, goals and medical history, by typing or voice.</span></div></li>
-     <li><i>2</i><div><b>Set the directives</b><span>Perio diagnosis, bite stress, caries risk, strategy depth and the patient's financial picture.</span></div></li>
+     <li><i>2</i><div><b>Diagnose first</b><span>Perio diagnosis, bite stress and caries risk come first and are the groundwork, then strategy depth and the patient's financial picture.</span><button type="button" class="sg" data-sg="ryver-dx"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-13 4 8 3-5 5 10z" fill="#f28c28"/></svg>Dental Sherpa guidance</button></div></li>
      <li><i>3</i><div><b>Present the strategies</b><span>A patient presentation with pros, risks, alternatives and fee ranges from your own fee schedule.</span></div></li>
      <li><i>4</i><div><b>Deliver it your way</b><span>Print packet, phone-friendly PDF, consult slide deck or a doctor-facing detailed summary.</span></div></li>
+     <li><i>5</i><div><b>Patient-friendly summary by email</b><span>Besides the consult presentation, a plain-language summary of the Ryver workup is emailed to the patient automatically. (Planned.)</span></div></li>
     </ol>
    </div>
-   <div><img class="shot" src="assets/sherpa-case.jpg" alt="Dental Sherpa case page"><img class="shot" src="assets/sherpa-deck.jpg" alt="Consult presentation slides" style="margin-top:18px"><p class="note">Sample patient shown.</p></div>
+   <div><img class="shot" src="assets/sherpa-case.jpg" alt="Ryver case page"><img class="shot" src="assets/sherpa-deck.jpg" alt="Consult presentation slides" style="margin-top:18px"><p class="note">Sample patient shown.</p></div>
   </div>
  </div>
 </section>
@@ -548,8 +769,8 @@ footer .fine{font-size:13px;color:#7f998c;margin-top:18px;max-width:110ch}
   <div class="wrap">
    <a class="crumb" href="#trails">&#8592; Back to the trailhead</a>
    <div class="chero"><div>
-   <h1>Cairn marks the trail so nothing gets lost.</h1>
-   <p class="lead">Hikers stack cairns so the next person never loses the way. Cairn does the same for a dental practice: clinical and business tools, run by voice or keyboard, that capture every action item, loose end and patient handout and answer the team's questions from the practice's own library.</p>
+   <h1>Cairn, the voice of your practice.</h1>
+   <p class="lead">Hikers stack cairns so the next person never loses the way. Cairn does the same for a dental practice: a voice assistant that represents the practice and makes every team member more efficient, with clinical and business tools, run by voice or keyboard, that capture every action item, loose end and patient handout and answer the team's questions from the practice's own library.</p>
    <div class="cta"><a class="btn go" href="https://toothdoc17-ui.github.io/katahdin-dental/#suite">Open Cairn tools</a></div>
    </div>
    <svg class="big" viewBox="0 0 100 122" role="img" aria-label="A stone cairn"><use href="#cairn"/></svg>
@@ -562,6 +783,7 @@ footer .fine{font-size:13px;color:#7f998c;margin-top:18px;max-width:110ch}
  <div class="band">
   <div class="wrap">
    <h2>Tools on this trail</h2>
+   <button type="button" class="sg" data-sg="cairn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-13 4 8 3-5 5 10z" fill="#f28c28"/></svg>Dental Sherpa guidance</button>
    <div class="tools">
     <div class="tool"><svg class="ci" viewBox="0 0 100 122" aria-hidden="true"><use href="#cairn-s"/></svg><h3>Open Action Items</h3><p>Say "create action item" mid-visit and it lands on one shared list.</p><small>In use</small><br><a class="open" href="https://toothdoc17-ui.github.io/katahdin-dental/#action-items">Open the tool &#8594;</a></div>
     <div class="tool"><svg class="ci" viewBox="0 0 100 122" aria-hidden="true"><use href="#cairn-s"/></svg><h3>Digital Sticky Notes</h3><p>Quick notes for the team that close their own loop when the task is done.</p><small>In use</small><br><a class="open" href="https://toothdoc17-ui.github.io/katahdin-dental/#sticky-notes">Open the tool &#8594;</a></div>
@@ -635,15 +857,15 @@ footer .fine{font-size:13px;color:#7f998c;margin-top:18px;max-width:110ch}
    <div class="about">
     <a class="brand" href="#top"><img src="assets/katahdin-icon.jpg" alt=""><span class="wm"><b>Katahdin</b><span>DENTAL</span></span></a>
     <p>The Katahdin Dental Efficiency Suite. Clinical and business software for dental practices, designed by a dentist and proven chairside.</p>
-    <div class="seals"><span>Voice first</span><span>Compliance guided</span><span>Made in Maine</span><span>Built in a working practice</span><span>CDT coded</span></div>
+    <div class="seals"><span>Voice first</span><span>Compliance guided</span><span>Made in Maine</span><span>Diagnosis first</span><span>Built in a working practice</span><span>CDT coded</span></div>
    </div>
-   <div><h4>Products</h4><ul><li><a href="#voice-charting">Voice-to-Chart Notes</a></li><li><a href="#dental-sherpa">Dental Sherpa</a></li><li><a href="#cairn">Cairn</a></li></ul></div>
+   <div><h4>Products</h4><ul><li><a href="#voice-charting">Voice-to-Chart Notes</a></li><li><a href="#ryver">Ryver Treatment Planning</a></li><li><a href="#sherpa-guide">Dental Sherpa</a></li><li><a href="#cairn">Cairn</a></li></ul></div>
    <div><h4>Company</h4><ul><li><a href="#about">About Katahdin</a></li><li><a href="#privacy">Privacy and patient records</a></li><li><a href="#about">Contact</a></li></ul></div>
-   <div><h4>For practices</h4><ul><li><a href="https://toothdoc17-ui.github.io/katahdin-dental/">Team sign-in</a></li><li><a href="#trails">Choose a trail</a></li></ul></div>
+   <div><h4>For practices</h4><ul><li><span>Team Sign In (coming soon)</span></li><li><a href="#trails">Choose a trail</a></li></ul></div>
   </div>
   <div class="legal">
    <span>&copy; 2026 Katahdin Dental. All rights reserved.</span>
-   <span>Website version 1.2</span>
+   <span>Website version 1.3</span>
   </div>
   <p class="fine">Katahdin drafts clinical documentation for review by a licensed dentist and does not replace professional judgment. CDT is a registered trademark of the American Dental Association. Katahdin Dental is not affiliated with Baxter State Park.</p>
  </div>
@@ -668,6 +890,22 @@ footer .fine{font-size:13px;color:#7f998c;margin-top:18px;max-width:110ch}
  document.getElementById('next').addEventListener('click',()=>step(1));
  reel.tabIndex=0;
  reel.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+}
+</script>
+
+<dialog class="sgd" id="sgd" aria-labelledby="sgdT"><div class="hd"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-13 4 8 3-5 5 10z" fill="#0d241b"/></svg><h3 id="sgdT">Dental Sherpa</h3><button type="button" class="x" aria-label="Close">&#215;</button></div><div class="bd" id="sgdB"></div></dialog>
+<script>
+{
+ const G={
+  sherpa:["Dental Sherpa","I walk every trail with you: treatment planning, documentation and clinical execution.","Tap a guidance button anywhere in the suite and I'll show the best practice for that step."],
+  voice:["Diagnosis on every cue card","Say the diagnosis before the treatment. The cue card asks for it, and the chart note records it first.","Then cover risks, benefits, alternatives and consent so the medical-legal record is complete."],
+  "ryver-dx":["Diagnose before you plan","Set the perio diagnosis, bite stress and caries risk before choosing any treatment.","Strategies built on the problems, not on a favorite solution, are easier to explain and to defend."],
+  cairn:["Let Cairn carry the details","Say \u201ccreate action item\u201d during the visit, and Cairn keeps the loose end until it's closed.","Ask Cairn practice questions out loud; answers come from your own approved library."]
+ };
+ const d=document.getElementById('sgd');
+ document.querySelectorAll('[data-sg]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const g=G[b.dataset.sg]||G.sherpa;document.getElementById('sgdT').textContent=g[0];const bd=document.getElementById('sgdB');bd.textContent='';g.slice(1).forEach(x=>{const p=document.createElement('p');p.textContent=x;bd.appendChild(p)});const n=document.createElement('p');n.style.fontSize='13px';n.textContent='More guidance from Dental Sherpa is on the way.';bd.appendChild(n);d.showModal()}));
+ d.querySelector('.x').addEventListener('click',()=>d.close());
+ d.addEventListener('click',e=>{if(e.target===d)d.close()});
 }
 </script>
 </body>
