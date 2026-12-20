@@ -124,11 +124,8 @@ def flow(stepsl):
     w('</tr></table>')
 
 def card(title, kicker, body_fn, edge=TEAL):
-    w('<table style="border-collapse:collapse;width:100%;margin:6pt 0 10pt 0">')
-    w(f'<tr><td style="background:{SOFT};border:1pt solid {LINE};border-left:4pt solid {edge};padding:7pt 12pt">'
-      f'<p style="font-family:{FONT};font-size:8pt;font-weight:bold;letter-spacing:1.5pt;color:{edge};margin:0">{html.escape(kicker.upper())}</p>'
-      f'<h2 style="font-family:{FONT};font-size:13pt;font-weight:bold;color:{NAVY};margin:1pt 0 0 0">{html.escape(title)}</h2></td></tr>')
-    w('</table>')
+    w(f'<p style="font-family:{FONT};font-size:8pt;font-weight:bold;letter-spacing:1.5pt;color:{edge};margin:12pt 0 0 0">{html.escape(kicker.upper())}</p>')
+    w(f'<h2 style="font-family:{FONT};font-size:13pt;font-weight:bold;color:{NAVY};margin:1pt 0 6pt 0">{html.escape(title)}</h2>')
     body_fn()
 
 # ---------------------------------------------------------------- document
@@ -203,7 +200,7 @@ flow([
     ("Review and paste", "Check the note, fix anything by typing or voice, paste it into your PMS."),
 ])
 p("The page has three numbered parts, top to bottom: **1 Set Up**, **2 Record**, **3 Results**. Everything else lives in the side menu on the left (on phones and small screens, tap Menu at the top left): Recorder Settings, Doctor Preferences, Other Ways to Upload, Chart Tools, References and Ask Cairn. Each one opens in a pop-up over the recorder, and a recording keeps going while it is open.")
-shot("353-home.png", 440, 275, "The Echo page: 1 Set Up, 2 Record, 3 Results, with the side menu on the left.")
+shot("353-home.png", 400, 250, "The Echo page: 1 Set Up, 2 Record, 3 Results, with the side menu on the left.")
 callout("Good to know before you start", [[
     "**Use Google Chrome only**, on computers, iPhones and iPads. Other browsers, including Safari, are not supported yet.",
     "**Bookmark the page** on every operatory computer (the Bookmark button at the top right; in Chrome press Ctrl+D, or Cmd+D on a Mac).",
@@ -214,20 +211,20 @@ callout("Your responsibility", ["Katahdin cue cards are a documentation guide, n
 
 # 1 Set Up
 section("1", "Set Up", "Pick the doctor and the visit")
-shot("349-setup.png", 440, 247, "Set Up with the usual settings.")
+shot("349-setup.png", 400, 225, "Set Up with the usual settings.")
 p("Choose a **Provider** and an **Appointment Type**. Everything else is already set; change it only if needed. Tap any (i) for a short explanation.")
 table(["Required", "What it does"], [
     ["Provider", "The doctor. The audio, transcript and chart note go to this doctor's Google Drive folders."],
     ["Appointment Type", "Picks the cue card and the note format (ATEN for clinical visits, SOAP for exams, Acadia TMD and airway visits). Tap a section to open it and check the type. Check more than one for a combined visit: you get one cue card and one chart note. Tap **Done** to close the list."],
 ], widths=["26%", "74%"])
-shot("02-type-picker.png", 260, 401, "Tap a section, then check the visit type.")
+shot("02-type-picker.png", 220, 339, "Tap a section, then check the visit type.")
 h2("Rows some visit types add")
 table(["Row", "When it shows"], [
     ["Limited Exam Reason (required)", "For Limited Exams. The reason goes on the cue card and in the file name."],
     ["Cue Card Detail", "Advanced, Moderate or Simple, for Acadia TMD and airway visits."],
     ["Sleep Apnea Diagnosed?", "For Acadia TMD and airway visits. \"No\" adds the assistant screen with STOP-BANG."],
 ], widths=["32%", "68%"])
-shot("353-doctor-prefs.png", 450, 281, "Doctor Preferences, saved to each doctor's account.")
+shot("353-doctor-prefs.png", 400, 250, "Doctor Preferences, saved to each doctor's account.")
 h2("Main page")
 table(["Setting", "What it does"], [
     ["Date of Service", "Today, unless you are writing up an earlier visit."],
@@ -260,7 +257,7 @@ callout("HIPAA Compliance Filter", [
 
 # 2 Record
 section("2", "Record", "Talk through the visit, cue by cue")
-shot("353-record.png", 450, 281, "The Recording box and the cue card for the chosen visit.")
+shot("353-record.png", 400, 250, "The Recording box and the cue card for the chosen visit.")
 steps([
     "Tap the round record button. The first time on each computer, allow the microphone.",
     "**Assistant:** ask the patient's OK to record and say \"patient consents to recording\". Then say \"patient name\" and the first initial and last name only (for example, \"patient name J. Smith\"), and \"assistant name\" with your first name.",
@@ -306,10 +303,10 @@ table(["Option", "How it works"], [
 
 # 3 Results
 section("3", "Results (Output)", "Legal-friendly chart note ready in minutes")
-shot("349-results.png", 440, 157, "Results: the latest transcript and chart note.")
+shot("349-results.png", 420, 150, "Results: the latest transcript and chart note.")
 p("After a recording saves, **View Raw Transcript** and **View Final Chart Note** fill like progress bars while the transcript and then the chart note are made, usually in 2 to 5 minutes. When a button is ready, tap it to open a pop-up.")
 h2("Reviewing the chart note")
-shot("04-chart-note.png", 440, 278, "The Final Chart Note pop-up (fictitious patient).")
+shot("04-chart-note.png", 400, 253, "The Final Chart Note pop-up (fictitious patient).")
 steps([
     "Fix anything by typing, or tap **Edit by Voice**, say the change (for example, \"change the chief complaint to cold sensitivity on number 14\"), and tap again when you're done talking. Only that part is rewritten. **Undo** puts it back.",
     "**Add CDT Codes** suggests CDT codes from the note. Check every code.",
@@ -333,11 +330,11 @@ callout("Where everything is saved", ["Each recording, transcript and chart note
 
 # Chart Tools
 section("+", "Chart Tools", "Every tool, one tap away (side menu)", color=TEAL)
-shot("353-chart-tools.png", 440, 283, "Chart Tools.")
+shot("353-chart-tools.png", 380, 244, "Chart Tools.")
 p("Tap Chart Tools in the side menu to see every tool as a card: Dental Sherpa, Digital Sticky Note Vault, Patient Document List, PIE Sheets for Patients, Perio Chart by Voice, Add to an Earlier Note, Dental Auxiliaries and the Dental Analogies Guide. Each opens in its own pop-up over the recorder.")
 
 def perio():
-    shot("07-perio-chart.png", 380, 317, "Perio Chart by Voice.")
+    shot("07-perio-chart.png", 330, 275, "Perio Chart by Voice.")
     steps([
         "Enter the patient and the **Missing teeth** (type or use the mic).",
         "Tap **Start Charting** and call depths in order, three per tooth: upper facial #1 to #16, upper lingual #16 to #1, lower facial #32 to #17, lower lingual #17 to #32. Missing teeth are skipped.",
@@ -347,7 +344,7 @@ def perio():
 card("Perio Chart by Voice", "Chart Tool", perio, edge=DGREEN)
 
 def sherpa():
-    shot("08-dental-sherpa.png", 380, 317, "Dental Sherpa home.")
+    shot("08-dental-sherpa.png", 330, 275, "Dental Sherpa home.")
     p("Dental Sherpa turns an exam into a patient-ready Diagnostic and Treatment Strategy Report with a phased treatment plan. It opens with The Treatment Planning Climb: six base camps from the patient's first visit to the start of treatment. Every strategy lists its risks, benefits and alternatives, so the informed-consent conversation is documented, not just spoken.")
     steps([
         "**New Patient Case:** build the Problem List by typing or pasting, tapping teeth on the odontogram (or reading a photo or screenshot of it), speaking, uploading a file, or ticking Problem List Cues. **Organize the Problem List** sorts it and fills Case Details. **Load example** fills a fictitious sample case.",
@@ -370,7 +367,7 @@ table(["Tool", "What it does"], [
 
 # References
 section("R", "References", "Your Records by Date (side menu)", color=TEAL)
-shot("353-records-by-date.png", 440, 294, "References: Your Records by Date.")
+shot("353-records-by-date.png", 400, 267, "References: Your Records by Date.")
 p("Open References in the side menu for Your Records by Date, this User Guide and the Dental Analogies Guide. Choose a Provider first. Pick a tab (Recordings, Transcripts, Chart Notes, Perio Charts, Sticky Notes, Sherpa Plans), a date or All Dates, and optionally a patient name. Each date opens to that day's appointments by time (\"Unnamed Patient\" if no name was said). Transcripts and chart notes open right on the page. Nothing to do here; everything files itself.")
 table(["Behind the scenes", "What it means for you"], [
     ["Dental vocabulary", "Transcription listens for a list of dental and prosthodontic terms, and the note writer and voice editor use the same list to correct misheard words (for example \"sep to cane\" becomes Septocaine)."],
