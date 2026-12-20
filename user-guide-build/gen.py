@@ -7,7 +7,7 @@ ORANGE = "#f28c28"; SOFT = "#f3f8f8"; LINE = "#dfe7ea"; MUTED = "#5a6b72"
 INK = "#14232b"; MINT = "#e9f7f0"; WARM = "#fff4e8"; LILAC = "#f1eafa"; PURPLE = "#4b2f7a"
 FONT = "Inter"
 IMG = "https://raw.githubusercontent.com/toothdoc17-ui/katahdin-dental/main/guide/"
-NEW = "https://raw.githubusercontent.com/toothdoc17-ui/toothdoc17-ui.github.io/609e90ffcc7148c08a9f1df410757c52e47bf580/user-guide-build/img/"
+NEW = "https://raw.githubusercontent.com/toothdoc17-ui/toothdoc17-ui.github.io/9c2d1954aef90d193ca213701b277a0ce81883ae/user-guide-build/img/"
 ICON = "https://toothdoc17-ui.github.io/assets/katahdin-icon.jpg"
 
 out = []
@@ -143,7 +143,7 @@ w('<table style="border-collapse:collapse;width:100%"><tr>'
   f'<p style="font-family:{FONT};font-size:10.5pt;font-weight:bold;font-style:italic;color:{ORANGE};margin:0">Chart Less. Document Better. Practice at a Higher Level... Live More.</p>'
   '</td></tr>'
   f'<tr><td colspan="2" style="background:{TEAL};border:1pt solid {TEAL};padding:6pt 18pt">'
-  f'<p style="font-family:{FONT};font-size:9.5pt;font-weight:bold;color:#ffffff;margin:0">Version 3.55  ·  December 20, 2026  ·  For doctors and assistants</p></td></tr>'
+  f'<p style="font-family:{FONT};font-size:9.5pt;font-weight:bold;color:#ffffff;margin:0">Version 3.56  ·  December 20, 2026  ·  For doctors and assistants</p></td></tr>'
   '</table>')
 w('<table style="border-collapse:collapse;width:100%;border:none"><tr>'
   f'<td style="background:{GREEN};border:none;padding:0"><p style="font-size:3pt;line-height:1;margin:0">&nbsp;</p></td>'
@@ -160,13 +160,21 @@ table(["Part of Katahdin", "What it does"], [
 ], widths=["26%", "74%"], headbg=TEAL)
 
 # What's new
-section("★", "What's New", "Version 3.55 and earlier releases", color=ORANGE, newpage=False)
-callout("New in 3.55", [[
+section("★", "What's New", "Version 3.56 and earlier releases", color=ORANGE, newpage=False)
+callout("New in 3.56", [[
+    "**Straight to work.** Echo now opens right on the Set Up, Record and Results steps. The staircase picture and the Chart Less pitch moved to the Echo page of the Katahdin website.",
+    "**A softer look.** The background is a soft mint-to-sand gradient with a faint mountain ridge instead of white.",
+    "**Phones.** The Submit Feedback tab hides while a pop-up is open.",
+    "**Doctor bar.** It no longer says a login screen is coming.",
+]], kind="good")
+table(["Version", "What changed"], [
+    ["3.55", [
+
     "**Log out.** Log out replaces Switch Doctor. On the website it goes back to Doctor Login on the Katahdin front page.",
     "**Your doctor settings page.** Picking your name at Doctor Login on the front page opens your settings page: a welcome banner with all your Doctor Preferences and Recorder Settings, and **Save All Settings**, which saves them to your account.",
     "**Beta login.** Username and password login is built in, and stays off until the first doctor login is created.",
-]], kind="good")
-table(["Version", "What changed"], [
+
+    ]],
     ["3.54", [
 
     "**Echo.** The voice charting product is now called Echo. Katahdin is the name of the whole suite: Echo, Ryver, Cairn and Dental Sherpa. New tagline: Chart Less. Document Better. Practice at a Higher Level... Live More.",
@@ -220,7 +228,7 @@ flow([
     ("Review and paste", "Check the note, fix anything by typing or voice, paste it into your PMS."),
 ])
 p("The page has three numbered parts, top to bottom: **1 Set Up**, **2 Record**, **3 Results**. Everything else lives in the side menu on the left (on phones and small screens, tap Menu at the top left): Recorder Settings, Doctor Preferences, Other Ways to Upload, Chart Tools, References and Ask Cairn. Each one opens in a pop-up over the recorder, and a recording keeps going while it is open. The Katahdin word at the top of the side menu opens the suite website.")
-shot(NEW + "355-home.png", 400, 250, "The Echo page: the doctor at the top with Log out, the side menu on the left.")
+shot(NEW + "356-home.png", 400, 250, "The Echo page opens straight on Set Up, Record and Results, with the side menu on the left.")
 callout("Good to know before you start", [[
     "**Use Google Chrome only**, on computers, iPhones and iPads. Other browsers, including Safari, are not supported yet.",
     "**Bookmark the page** on every operatory computer (the Bookmark button at the top right; in Chrome press Ctrl+D, or Cmd+D on a Mac).",
@@ -234,7 +242,7 @@ section("1", "Set Up", "Pick the doctor and the visit")
 p("Pick your doctor in **Please Select Doctor** at the top of the page, then choose an **Appointment Type**. Everything else is already set; change it only if needed. Tap any (i) for a short explanation.")
 shot(NEW + "354-setup.png", 400, 61, "Set Up with the usual settings.")
 table(["Required", "What it does"], [
-    ["Doctor (Please Select Doctor)", ["At the top of the page. Once picked it reads \"Logged in as Dr. X\" with **Log out**, which takes you back to Doctor Login on the Katahdin front page. Or log in once on the Katahdin front page, and every product knows who you are.", "Everything on the page follows this doctor: the audio, transcript and chart note go to this doctor's Google Drive folders, and saved settings follow the doctor to any computer or browser. A secure login screen is coming to replace this list."]],
+    ["Doctor (Please Select Doctor)", ["At the top of the page. Once picked it reads \"Logged in as Dr. X\" with **Log out**, which takes you back to Doctor Login on the Katahdin front page. Or log in once on the Katahdin front page, and every product knows who you are.", "Everything on the page follows this doctor: the audio, transcript and chart note go to this doctor's Google Drive folders, and saved settings follow the doctor to any computer or browser."]],
     ["Appointment Type", "Picks the cue card and the note format (ATEN for clinical visits, SOAP for exams, Acadia TMD and airway visits). Tap a section to open it and check the type. Check more than one for a combined visit: you get one cue card and one chart note. Tap **Done** to close the list."],
 ], widths=["26%", "74%"])
 shot("02-type-picker.png", 220, 339, "Tap a section, then check the visit type.")
