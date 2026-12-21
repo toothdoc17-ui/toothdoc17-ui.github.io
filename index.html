@@ -1311,7 +1311,7 @@ footer .wm span{color:#8ff0c4!important}
   </div>
   <div class="legal">
    <span>&copy; 2026 Katahdin Dental. All rights reserved.</span>
-   <span>Website version 1.11</span>
+   <span>Website version 1.12</span>
   </div>
   <p class="fine">Katahdin drafts clinical documentation for review by a licensed dentist and does not replace professional judgment. CDT is a registered trademark of the American Dental Association. Katahdin Dental is not affiliated with Baxter State Park.</p>
  </div>
@@ -1567,11 +1567,7 @@ header nav a{display:inline-flex;align-items:center}
   sel.addEventListener("change", function(){ try { localStorage.setItem(K, sel.value); } catch (e) {} paint(); var n = document.querySelector("#dlCard .dl-n"); if (n) n.textContent = "Before our first hike together, let\u2019s prepare a few things. Opening your settings\u2026"; if (/github\.io$/.test(location.hostname)) setTimeout(function(){ location.href = "katahdin-dental/#doctor-setup"; }, 500); });
   document.getElementById("dlSwitch").addEventListener("click", function(){ try { localStorage.removeItem(K); } catch (e) {} var hh = document.getElementById("dlHead"); if (hh) hh.textContent = "Doctor Login"; card.classList.remove("in"); band.classList.remove("in"); document.getElementById("dlPick").hidden = false; document.getElementById("dlWho").hidden = true; sel.focus(); });
   function needLogin(){ location.hash = "#top"; setTimeout(function(){ band.scrollIntoView({ behavior: "smooth", block: "center" }); card.classList.remove("pulse"); void card.offsetWidth; card.classList.add("pulse"); sel.focus(); }, 60); }
-  // Products need a doctor first.
-  document.addEventListener("click", function(e){
-    var a = e.target.closest && e.target.closest('a[href*="katahdin-dental/"]'); if (!a || NAMES[get()]) return;
-    e.preventDefault(); needLogin();
-  }, true);
+  // Product links always open the product (Nick, Dec 21): the recorder has its own doctor picker.
   document.getElementById("dlHead").addEventListener("click", function(e){ e.preventDefault(); needLogin(); });
   window.addEventListener("storage", function(e){ if (e.key === K) paint(); });
   paint();
