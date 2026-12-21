@@ -7,7 +7,7 @@ ORANGE = "#f28c28"; SOFT = "#f3f8f8"; LINE = "#dfe7ea"; MUTED = "#5a6b72"
 INK = "#14232b"; MINT = "#e9f7f0"; WARM = "#fff4e8"; LILAC = "#f1eafa"; PURPLE = "#4b2f7a"
 FONT = "Inter"
 IMG = "https://raw.githubusercontent.com/toothdoc17-ui/katahdin-dental/main/guide/"
-NEW = "https://raw.githubusercontent.com/toothdoc17-ui/toothdoc17-ui.github.io/983371da2c57b22391c634c5948c13100cfdca17/user-guide-build/img/"
+NEW = "https://raw.githubusercontent.com/toothdoc17-ui/toothdoc17-ui.github.io/63dd9d1e1669a30e3592aab27db5dcc26efae6eb/user-guide-build/img/"
 ICON = "https://toothdoc17-ui.github.io/assets/katahdin-icon.jpg"
 
 out = []
@@ -143,7 +143,7 @@ w('<table style="border-collapse:collapse;width:100%"><tr>'
   f'<p style="font-family:{FONT};font-size:10.5pt;font-weight:bold;font-style:italic;color:{ORANGE};margin:0">Chart Less. Document Better. Practice at a Higher Level... Live More.</p>'
   '</td></tr>'
   f'<tr><td colspan="2" style="background:{TEAL};border:1pt solid {TEAL};padding:6pt 18pt">'
-  f'<p style="font-family:{FONT};font-size:9.5pt;font-weight:bold;color:#ffffff;margin:0">Version 3.58  ·  December 20, 2026  ·  For doctors and assistants</p></td></tr>'
+  f'<p style="font-family:{FONT};font-size:9.5pt;font-weight:bold;color:#ffffff;margin:0">Version 3.59  ·  December 21, 2026  ·  For doctors and assistants</p></td></tr>'
   '</table>')
 w('<table style="border-collapse:collapse;width:100%;border:none"><tr>'
   f'<td style="background:{GREEN};border:none;padding:0"><p style="font-size:3pt;line-height:1;margin:0">&nbsp;</p></td>'
@@ -160,16 +160,26 @@ table(["Part of Katahdin", "What it does"], [
 ], widths=["26%", "74%"], headbg=TEAL)
 
 # What's new
-section("★", "What's New", "Version 3.58 and earlier releases", color=ORANGE, newpage=False)
-callout("New in 3.58", [[
+section("★", "What's New", "Version 3.59 and earlier releases", color=ORANGE, newpage=False)
+callout("New in 3.59", [[
+    "**Cue Card Mode is the default.** Echo now starts every doctor in Cue Card Mode: the cue card and live checklist as guidance, with no cue required to save. Everyone was switched once; after that, your own pick in Recorder Settings stays. Lawyer Mode is one tap away.",
+    "**A tighter cue card.** Cues sit closer together, and a covered cue hides its \"say\" line, so there is less scrolling.",
+    "**Boxes tick at 100%.** A keyword alone no longer ticks a cue. It ticks when what you said covers the cue, and shows its percentage and what's missing until then.",
+    "**New and better cues.** Concerns Since Last Visit (in the patient's own words), and Patient Name now asks for the first and last name.",
+    "**Patient summaries.** Dental IQ is now 1 (Simple) to 5 (Advanced), and a new Personality choice (Driver, Analytical, Amiable, Expressive) sets how long and detailed the letter is.",
+    "**Faster results.** The page checks for your transcript and note every 5 seconds for the first 6 minutes.",
+    "**Wording.** Perio diagnoses now say 2017 AAP classification.",
+]], kind="good")
+shot(NEW + "359-feature-level.png", 360, 62, "Choose Your Feature Level, with Cue Card Mode picked (the default).")
+table(["Version", "What changed"], [
+    ["3.58", [
     "**The Treatment Planning Climb.** Ryver now opens on seven base camps, from the patient presenting with problems to treatment starting. Hover over (or tap) a camp to see why it matters.",
     "**A cleaner Ryver bar.** The Home button is gone. The bar reads + New Patient Case, Resume case, Branding, Treatment Planning Auxiliaries, Upload Fee Schedule and Doctor Settings, with Return to Main Screen on the right.",
     "**Defaults live in Doctor Settings.** Set your default directives for every new case right in the Doctor Settings pop-up. Every new case starts from them, and you can still change any directive on a single case.",
     "**Where the recommended strategy goes.** Second to last is the default because of the decoy effect (Dan Ariely, Predictably Irrational). Tap the (i) for why.",
     "**Exams and training.** Exams included at each level now has a None (skip these exams) row and an Aesthetic analysis row. Advanced training is a grid of courses, and NECADE is no longer listed there (it stays a dental influencer choice).",
-]], kind="good")
-table(["Version", "What changed"], [
-    ["3.57", [
+    ]],
+        ["3.57", [
 
     "**Ryver.** Treatment planning is now called Ryver: Ryver · Dental Treatment Planning · powered by Dental Sherpa. That covers the button, the Chart Tools card and link, and the report footers. In Your Records by Date, Sherpa Plans is now Ryver Treatment Plans. Dental Sherpa stays as the clinical intelligence and mentor behind everything.",
     "**New subtitle.** Echo is now the Voice Charting and Chart Note Creator.",
@@ -281,7 +291,7 @@ table(["Setting", "What it does"], [
     ["Cue Cards (on)", "Turn off to show the recorder alone."],
     ["Skip Silence (Coming soon)", "Shown in yellow and turned off while it is being improved."],
     ["Hands-Free Voice Commands (always on)", "See Hands-free voice commands under 2 Record."],
-    ["Choose Your Feature Level", ["**Simple Mode** is just you and the recorder.", "**Cue Card Mode** adds voice recording with a live, interactive checklist: cue cards, the live compliance check and the check at Stop.", "**Lawyer Mode** (the default) has all the bells and whistles for maximum compliance, including Select DX, Customize and Print, Digital Sticky Notes and Surgical Defaults. The three boxes are light, medium and deep purple."]],
+    ["Choose Your Feature Level", ["**Simple Mode** is just you and the recorder.", "**Cue Card Mode** (the default) adds voice recording with a live, interactive checklist: cue cards, the live compliance check and the check at Stop. Cues are guidance; none are required.", "**Lawyer Mode** has all the bells and whistles for maximum compliance, including Select DX, Customize and Print, Digital Sticky Notes and Surgical Defaults. The three boxes are light, medium and deep purple."]],
 ], widths=["30%", "70%"])
 h2("Doctor Preferences (side menu)")
 table(["Setting", "What it does"], [
@@ -302,10 +312,10 @@ callout("HIPAA Compliance Filter", [
 
 # 2 Record
 section("2", "Record", "Talk through the visit, cue by cue")
-shot(NEW + "354-record.png", 400, 167, "The Recording box and the cue card for the chosen visit.")
+shot(NEW + "359-record.png", 300, 461, "The Recording box and the Cue Card Mode cue card for a Periodic Exam.")
 steps([
     "Tap the round record button. The first time on each computer, allow the microphone.",
-    "**Assistant:** ask the patient's OK to record and say \"patient consents to recording\". Then say \"patient name\" and the first initial and last name only (for example, \"patient name J. Smith\"), and \"assistant name\" with your first name.",
+    "**Assistant:** ask the patient's OK to record and say \"patient consents to recording\". Then say \"patient name\" and the patient's first and last name, spelling hard names (for example, \"patient name Bill Smith\"), and \"assistant name\" with your first name.",
     "Work through the cue card out loud. Say tooth numbers, findings and treatment so they make it into the note. Say anesthetics with the carpule count and the drug, for example \"two carpules of Septocaine one to one hundred.\"",
     "Tap **Stop and Save** to finish. (The big button only pauses and resumes.) Keep the page open until it says **Saved to Drive**.",
 ])
@@ -361,7 +371,7 @@ steps([
 ])
 h2("Also in the chart note pop-up")
 table(["Button", "What it does"], [
-    ["Patient Summary", "A plain-language summary of the visit for the patient. Choose the patient's Dental IQ (High, Medium, Low), then **Print**, **Copy**, **Redraft** or **Email to Patient**. Check it before giving it to the patient."],
+    ["Patient Summary", "A plain-language summary of the visit for the patient. Choose the patient's Dental IQ (1 Simple to 5 Advanced) and Personality (Driver, Analytical, Amiable, Expressive), then **Print**, **Copy**, **Redraft** or **Email to Patient**. Check it before giving it to the patient."],
     ["Insurance Narrative", "A short claim narrative from the note and CDT codes, for crowns, build-ups, S/RP and similar. Tap Add CDT Codes first. Check every statement and code."],
 ], widths=["26%", "74%"])
 h2("Below the two result buttons")
