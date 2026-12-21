@@ -7,7 +7,7 @@ ORANGE = "#f28c28"; SOFT = "#f3f8f8"; LINE = "#dfe7ea"; MUTED = "#5a6b72"
 INK = "#14232b"; MINT = "#e9f7f0"; WARM = "#fff4e8"; LILAC = "#f1eafa"; PURPLE = "#4b2f7a"
 FONT = "Inter"
 IMG = "https://raw.githubusercontent.com/toothdoc17-ui/katahdin-dental/main/guide/"
-NEW = "https://raw.githubusercontent.com/toothdoc17-ui/toothdoc17-ui.github.io/c064158724f9006e2421e486ce480b87b30961ff/user-guide-build/img/"
+NEW = "https://raw.githubusercontent.com/toothdoc17-ui/toothdoc17-ui.github.io/983371da2c57b22391c634c5948c13100cfdca17/user-guide-build/img/"
 ICON = "https://toothdoc17-ui.github.io/assets/katahdin-icon.jpg"
 
 out = []
@@ -143,7 +143,7 @@ w('<table style="border-collapse:collapse;width:100%"><tr>'
   f'<p style="font-family:{FONT};font-size:10.5pt;font-weight:bold;font-style:italic;color:{ORANGE};margin:0">Chart Less. Document Better. Practice at a Higher Level... Live More.</p>'
   '</td></tr>'
   f'<tr><td colspan="2" style="background:{TEAL};border:1pt solid {TEAL};padding:6pt 18pt">'
-  f'<p style="font-family:{FONT};font-size:9.5pt;font-weight:bold;color:#ffffff;margin:0">Version 3.57  ·  December 20, 2026  ·  For doctors and assistants</p></td></tr>'
+  f'<p style="font-family:{FONT};font-size:9.5pt;font-weight:bold;color:#ffffff;margin:0">Version 3.58  ·  December 20, 2026  ·  For doctors and assistants</p></td></tr>'
   '</table>')
 w('<table style="border-collapse:collapse;width:100%;border:none"><tr>'
   f'<td style="background:{GREEN};border:none;padding:0"><p style="font-size:3pt;line-height:1;margin:0">&nbsp;</p></td>'
@@ -160,14 +160,23 @@ table(["Part of Katahdin", "What it does"], [
 ], widths=["26%", "74%"], headbg=TEAL)
 
 # What's new
-section("★", "What's New", "Version 3.57 and earlier releases", color=ORANGE, newpage=False)
-callout("New in 3.57", [[
+section("★", "What's New", "Version 3.58 and earlier releases", color=ORANGE, newpage=False)
+callout("New in 3.58", [[
+    "**The Treatment Planning Climb.** Ryver now opens on seven base camps, from the patient presenting with problems to treatment starting. Hover over (or tap) a camp to see why it matters.",
+    "**A cleaner Ryver bar.** The Home button is gone. The bar reads + New Patient Case, Resume case, Branding, Treatment Planning Auxiliaries, Upload Fee Schedule and Doctor Settings, with Return to Main Screen on the right.",
+    "**Defaults live in Doctor Settings.** Set your default directives for every new case right in the Doctor Settings pop-up. Every new case starts from them, and you can still change any directive on a single case.",
+    "**Where the recommended strategy goes.** Second to last is the default because of the decoy effect (Dan Ariely, Predictably Irrational). Tap the (i) for why.",
+    "**Exams and training.** Exams included at each level now has a None (skip these exams) row and an Aesthetic analysis row. Advanced training is a grid of courses, and NECADE is no longer listed there (it stays a dental influencer choice).",
+]], kind="good")
+table(["Version", "What changed"], [
+    ["3.57", [
+
     "**Ryver.** Treatment planning is now called Ryver: Ryver · Dental Treatment Planning · powered by Dental Sherpa. That covers the button, the Chart Tools card and link, and the report footers. In Your Records by Date, Sherpa Plans is now Ryver Treatment Plans. Dental Sherpa stays as the clinical intelligence and mentor behind everything.",
     "**New subtitle.** Echo is now the Voice Charting and Chart Note Creator.",
     "**One email address.** Every email address in the app, including Submit Feedback, is now hello@katahdindental.com.",
     "**A friendlier first login.** Your doctor settings page opens with \"Welcome, Dr. X. Before our first hike up Katahdin together, let's prepare a few things.\" You don't have to change anything; it's your one guided chance to explore the defaults, and everything can be edited later from the menu.",
-]], kind="good")
-table(["Version", "What changed"], [
+
+    ]],
     ["3.56", [
 
     "**Straight to work.** Echo now opens right on the Set Up, Record and Results steps. The staircase picture and the Chart Less pitch moved to the Echo page of the Katahdin website.",
@@ -381,19 +390,23 @@ def perio():
 card("Perio Chart by Voice", "Chart Tool", perio, edge=DGREEN)
 
 def sherpa():
-    shot(NEW + "357-ryver.png", 400, 200, "Ryver home: The Treatment Planning Climb.")
-    p("Ryver turns an exam into a patient-ready Diagnostic and Treatment Strategy Report with a phased treatment plan. It opens with The Treatment Planning Climb: six base camps from the patient's first visit to the start of treatment. Every strategy lists its risks, benefits and alternatives, so the informed-consent conversation is documented, not just spoken.")
+    shot(NEW + "358-ryver.png", 400, 117, "Ryver home: The Treatment Planning Climb, seven base camps.")
+    p("Ryver turns an exam into a patient-ready Diagnostic and Treatment Strategy Report with a phased treatment plan. It opens with The Treatment Planning Climb: seven base camps, from the patient presenting with problems, through the diagnostic report, treatment plan presentation, the patient selecting a strategy, the doctor's final detailed plan and the patient accepting, to treatment starting. Every strategy lists its risks, benefits and alternatives, so the informed-consent conversation is documented, not just spoken.")
     steps([
         "**New Patient Case:** build the Problem List by typing or pasting, tapping teeth on the odontogram (or reading a photo or screenshot of it), speaking, uploading a file, or ticking Problem List Cues. **Organize the Problem List** sorts it and fills Case Details. **Load example** fills a fictitious sample case.",
         "**Case Details:** chief complaint, medical information, patient desires and goals, and doctor's considerations (never shown to the patient).",
         "**Diagnostic Directives (required):** Perio Diagnosis, Biomechanical Stress and Caries Risk. On Perio Diagnosis you can upload a picture of the perio chart.",
-        "**Doctor Directives:** strategy level, number of strategies, a \"Do nothing / monitor\" row, pros and cons, phasing, dental influencer, financials, treatment area, the patient's financial ability and the doctor's clinical experience. Defaults are set; change only what this case needs.",
+        "**Doctor Directives:** strategy level, number of strategies, a \"Do nothing / monitor\" row, pros and cons, phasing, dental influencer, financials, treatment area, the patient's financial ability and the doctor's clinical experience. They start from your Doctor Settings; change only what this case needs.",
         "**Patient Letter Directives:** patient dental IQ, Diagnostic Summary color bars, and tone.",
         "Tap **Build Diagnostic and Treatment Strategy Report**. Click any text to edit it.",
         "**Deliver:** export a PDF, Word file or Google Doc, **Print packet**, **Email to patient**, **Phone-friendly PDF** or **Consult presentation (PowerPoint)**. Check **PIE Sheets** to bundle them after the report.",
         "When the patient chooses a strategy, switch the mode to **Doctor-facing detailed summary** and tap Build Detailed Summary. After you've discussed it, tick Strategy discussed with the patient and tap Build Final Treatment Plan: every visit with its CDT codes, fees and timing, the consents to sign before treatment, and signature lines. Material selection in Ryver saves the doctor's own material defaults.",
     ])
-    p("Also on the Ryver bar: **Resume case**, **Branding** (each dentist's name, logo and colors on letters and presentations), **Treatment Planning Auxiliaries** and **Upload Fee Schedule** (your own fees as a CSV: CDT code, description, fee; no patient information). **Return to Main Screen** goes back.")
+    p("Also on the Ryver bar: **Resume case**, **Branding** (each dentist's name, logo and colors on letters and presentations), **Treatment Planning Auxiliaries** and **Upload Fee Schedule** (your own fees as a CSV: CDT code, description, fee; no patient information) and **Doctor Settings**. **Return to Main Screen** goes back.")
+    h2("Doctor Settings")
+    shot(NEW + "358-ryver-settings.png", 300, 282, "Doctor Settings on the Ryver bar: your default directives for new cases.")
+    p("**Doctor Settings** holds your defaults for every new case: Default directives for new cases (with **Reset to Katahdin defaults**), Where the recommended strategy goes, Exams included at each level, Advanced training, AGD standing, Clinical competency, Temporary teeth you offer, Material selection and Trailfinder Referrals. Changes save as you tap, and you can still change any directive on a single case.")
+    callout("Why second to last?", [["The recommended strategy sits second to last by default because of the decoy effect (Dan Ariely, Predictably Irrational): the most complete strategy beside it makes the recommendation feel balanced rather than extreme. Change the position in Doctor Settings."]], kind="sherpa")
 card("Ryver Dental Treatment Planning (Diagnostic and Treatment Strategy Report)", "Dental treatment planning, powered by Dental Sherpa", sherpa, edge="#7b4fc0")
 
 table(["Tool", "What it does"], [
