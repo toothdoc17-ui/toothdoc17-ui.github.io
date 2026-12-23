@@ -390,7 +390,7 @@ def perio():
 card("Perio Chart by Voice", "Chart Tool", perio, edge=DGREEN)
 
 def sherpa():
-    shot(NEW + "358-ryver.png", 400, 117, "Ryver home: The Treatment Planning Climb, seven base camps.")
+    shot(NEW + "370-ryver-home.jpg", 400, 117, "Ryver home: The Treatment Planning Climb, seven base camps.")
     p("Ryver turns an exam into a patient-ready Diagnostic and Treatment Strategy Report with a phased treatment plan. It opens with The Treatment Planning Climb: seven base camps, from the patient presenting with problems, through the diagnostic report, treatment plan presentation, the patient selecting a strategy, the doctor's final detailed plan and the patient accepting, to treatment starting. Every strategy lists its risks, benefits and alternatives, so the informed-consent conversation is documented, not just spoken.")
     steps([
         "**New Patient Case:** build the Problem List by typing or pasting, tapping teeth on the odontogram (or reading a photo or screenshot of it), speaking, uploading a file, or ticking Problem List Cues. **Organize the Problem List** sorts it and fills Case Details. **Load example** fills a fictitious sample case.",
@@ -404,7 +404,7 @@ def sherpa():
     ])
     p("Also on the Ryver bar: **Resume case**, **Branding** (each dentist's name, logo and colors on letters and presentations), **Treatment Planning Auxiliaries** and **Upload Fee Schedule** (your own fees as a CSV: CDT code, description, fee; no patient information) and **Doctor Settings**. **Return to Main Screen** goes back.")
     h2("Doctor Settings")
-    shot(NEW + "358-ryver-settings.png", 300, 282, "Doctor Settings on the Ryver bar: your default directives for new cases.")
+    shot(NEW + "370-ryver-settings.jpg", 300, 282, "Doctor Settings on the Ryver bar: your default directives for new cases.")
     p("**Doctor Settings** holds your defaults for every new case: Default directives for new cases (with **Reset to Katahdin defaults**), Where the recommended strategy goes, Exams included at each level, Advanced training, AGD standing, Clinical competency, Temporary teeth you offer, Material selection and Trailfinder Referrals. Changes save as you tap, and you can still change any directive on a single case.")
     callout("Why second to last?", [["The recommended strategy sits second to last by default because of the decoy effect (Dan Ariely, Predictably Irrational): the most complete strategy beside it makes the recommendation feel balanced rather than extreme. Change the position in Doctor Settings."]], kind="sherpa")
 card("Ryver Dental Treatment Planning (Diagnostic and Treatment Strategy Report)", "Dental treatment planning, powered by Dental Sherpa", sherpa, edge="#7b4fc0")
