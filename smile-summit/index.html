@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-site>
+<head>
+<meta charset="utf-8">
+<title>Smile Summit</title>
+<meta name="claude:search" content="Smile Summit is a smile makeover simulator for dental practices, part of the Katahdin suite. A doctor adds a smile photo, frames the mouth, chooses changes such as filling dark corners, closing gaps or a brighter shade by voice or typing, and gets a before and after to slide, save or show. It opens on a computer-made sample smile. Deep green header with green-to-orange buttons. Also called a smile design or cosmetic dentistry preview tool.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root,:root[data-theme]{color-scheme:light;--ink:#0f1a15;--soft:#3c4d45;--deep:#0f2a20;--line:#b9cbc1;--edge:#6d8278;--panel:#f0f7f3;--green:#0b6b4a;--go:linear-gradient(90deg,#2fc484,#f28c28);--purple:#6b3fb0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+header{background:var(--deep);color:#fff;padding:14px max(4vw,16px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header svg{width:52px;height:52px;flex:none}
+h1{margin:0;font-size:clamp(28px,3.4vw,38px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+header p{margin:3px 0 0;color:#d5e8de;font-size:15px}
+.acts{margin-left:auto}header .btn{color:#0f1a15}
+.tag{border:1px solid #9fd9bd;color:#e3f8ee;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);gap:28px;padding:22px max(4vw,16px) 44px;max-width:1500px;margin:auto;align-items:start}
+h2{font-size:18px;line-height:1.25;margin:0 0 10px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:44px;padding:9px 16px;border-radius:10px;border:1.5px solid var(--edge);background:#fff;font-weight:600}
+.btn:hover{background:var(--panel)}
+.go{border:0;background:var(--go);background-origin:border-box;color:#0f1a15;font-weight:700;box-shadow:0 3px 10px #0f2a2033}
+.go:hover{background:var(--go);filter:brightness(1.05)}
+.go:disabled{background:#dfe7e2;color:#3c4d45;box-shadow:none;filter:none;cursor:default}
+.big{width:100%;min-height:56px;font-size:19px}
+.seg{display:flex;flex-wrap:wrap;border:1.5px solid var(--edge);border-radius:10px;overflow:hidden}
+.seg button{flex:1 1 auto;min-height:44px;padding:6px 12px;border:0;background:#fff;font-weight:600;font-size:15px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg [aria-pressed=true]{background:var(--deep);color:#fff}
+.seg button:focus-visible{outline-offset:-4px}
+
+.cmp{position:relative;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:var(--deep);--x:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cmp .b{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 6px #0008;pointer-events:none}
+.cmp i::after{content:"";position:absolute;top:72%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='none' stroke='%230f2a20' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 15l-8 8 8 8M28 15l8 8-8 8'/%3E%3C/svg%3E");box-shadow:0 2px 8px #0007}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp:has(input:focus-visible){outline:3px solid var(--purple);outline-offset:2px}
+.cmp b{position:absolute;top:12px;padding:3px 12px;border-radius:99px;background:#0f2a20;color:#fff;font-size:15px;pointer-events:none}
+.cmp .lb{left:12px}.cmp .la{right:12px}
+.cmp[data-v=before] .b{clip-path:none}
+.cmp[data-v=before] :is(i,input,.la),.cmp[data-v=after] :is(i,input,.b,.lb){display:none}
+.cmp[data-v=side]{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border-radius:0}
+.cmp[data-v=side] img{position:static;aspect-ratio:3/2;height:auto;clip-path:none;border-radius:12px}
+.cmp[data-v=side] .b{order:-1}
+.cmp[data-v=side] :is(i,input){display:none}
+.cmp[data-v=side] .la{left:calc(50% + 15px);right:auto}
+.wait{position:absolute;inset:0;background:#0f2a20e8;color:#fff;display:grid;place-content:center;text-align:center;padding:20px;gap:12px;border-radius:14px}
+.wait p{margin:0;font-size:18px;font-weight:600}
+.wait div{height:10px;width:min(320px,70vw);border-radius:9px;background:#ffffff40;overflow:hidden;justify-self:center}
+.wait div::after{content:"";display:block;height:100%;width:40%;border-radius:9px;background:var(--go);animation:run 1.6s ease-in-out infinite alternate}
+@keyframes run{to{transform:translateX(150%)}}
+.bar{justify-content:space-between;margin:12px 0}
+.cap{margin:0 0 4px;font-weight:600}
+.fine{margin:0;font-size:14px;color:var(--soft)}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin:8px 0 0;padding:0;list-style:none}
+.strip li{position:relative}
+.strip .t{width:100%;padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;text-align:left;font-size:14px;font-weight:600}
+.strip .t span{display:block;padding:6px 9px}
+.strip img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 38%}
+.strip [aria-current=true]{border-color:var(--deep);box-shadow:0 0 0 2px var(--deep)}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--purple);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;padding:0;transition:transform .35s}
+.x:hover{transform:rotate(180deg)}
+.strip .x{position:absolute;top:4px;right:4px;width:30px;height:30px;font-size:16px}
+
+aside{display:grid;gap:20px}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;font-weight:700;font-size:16px;margin-bottom:8px}
+.say{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:14px}
+.say form{display:flex;gap:8px}
+.say input{flex:1;min-height:46px;border:1.5px solid var(--edge);border-radius:10px;padding:8px 12px;background:#fff}
+.mic{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:var(--go);background-origin:border-box;display:grid;place-items:center;padding:0}
+.mic.on{background:var(--purple);color:#fff;animation:pulse 1.2s infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 0 7px #6b3fb040}}
+.say p{margin:8px 0 0;font-size:14px;color:var(--soft)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{position:relative;min-height:46px;padding:8px 10px 8px 38px;border:1.5px solid var(--edge);border-radius:10px;background:#fff;text-align:left;font-weight:600;font-size:15px;line-height:1.25}
+.chip::before{content:"";position:absolute;left:11px;top:50%;width:18px;height:18px;margin-top:-9px;border:1.5px solid var(--edge);border-radius:5px;background:#fff}
+.chip[aria-pressed=true]{background:#e3f8ee;border-color:var(--green)}
+.chip[aria-pressed=true]::before{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5l3.4 3.4L14 5.6'/%3E%3C/svg%3E") center/18px no-repeat;border-color:var(--green)}
+[data-tip]:is(:hover,:focus-visible)::after{content:attr(data-tip);position:absolute;z-index:5;left:0;right:0;bottom:calc(100% + 6px);background:var(--deep);color:#fff;font-size:14px;font-weight:500;padding:8px 10px;border-radius:8px;pointer-events:none}
+.sh{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sh button{min-height:74px;border:1.5px solid var(--edge);border-radius:10px;background:#fff;font-size:14px;font-weight:600;padding:6px 4px;line-height:1.2}
+.sh u{display:block;width:30px;height:30px;margin:0 auto 5px;border:1px solid #8a8a7c;border-radius:9px 9px 12px 12px}
+.sh [aria-pressed=true]{background:#e3f8ee;border-color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green)}
+textarea{width:100%;min-height:64px;border:1.5px solid var(--edge);border-radius:10px;padding:9px 12px;background:#fff;resize:vertical}
+.stick{position:sticky;bottom:0;z-index:4;background:#fff;padding:10px 0;box-shadow:0 -8px 12px -6px #fff}
+#msg{margin:10px 0 0;font-weight:600}
+#msg.bad{color:#9b1c1c}
+
+.frame canvas{display:block;width:100%;aspect-ratio:3/2;border-radius:14px;background:var(--deep);cursor:grab;touch-action:none}
+.frame label{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;font-weight:600;min-height:44px}
+input[type=range]{accent-color:var(--green)}
+.drop{outline:4px dashed var(--purple);outline-offset:-10px}
+dialog{border:0;padding:16px;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--deep);color:#fff}
+dialog[open]{display:grid;grid-template-rows:auto 1fr auto;gap:12px}
+dialog .top{justify-content:space-between}
+dialog h2{margin:0;font-size:24px}
+dialog .hold{display:grid;place-items:center;overflow:hidden}
+dialog .cmp{width:min(100%,calc((100dvh - 150px)*1.5))}
+dialog .cmp:focus-within{outline-color:#fff}
+dialog p{margin:0;text-align:center}
+.steps{background:var(--panel);border-bottom:1px solid var(--line);padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.steps ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.steps li{display:flex;gap:8px;align-items:center;font-weight:600;font-size:15px;color:var(--ink);padding:5px 14px 5px 6px;border-radius:99px;border:1.5px solid var(--edge);background:#fff}
+.steps li b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#dfe7e2;color:#0f1a15;font-size:14px}
+.steps li.done b{background:var(--green);color:#fff}
+.steps li[aria-current]{background:var(--deep);border-color:var(--deep);color:#fff}.steps li[aria-current] b{background:linear-gradient(135deg,#2fc484,#f28c28);color:#0f1a15}
+.steps p{margin:0;font-weight:700}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.intake{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:12px;max-width:620px}
+.intake h2{font-size:24px;margin:0}.intake label{font-weight:700}.intake label span{font-weight:500}.nm{display:flex;gap:8px}.nm input{flex:1;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;padding:8px 12px;background:#fff}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding-top:16px}}
+@media(max-width:460px){.sh{grid-template-columns:1fr 1fr}.steps li{font-size:13px;padding:4px 10px 4px 4px}.acts{margin-left:0;width:100%}.acts .btn{flex:1}.bar>*{width:100%}}
+@media(max-width:900px){.ckw-fab{bottom:92px!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <svg viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#2fc484"/><stop offset="1" stop-color="#f28c28"/></linearGradient></defs><path d="M3 35 20 9l7 10 5-6 17 22z" fill="url(#g)"/><path d="M20 9l-6.4 9.8 4.2-1.6 3 3 3.4-3.2 2.4.6z" fill="#fff"/><path d="M7 38c10 11 28 11 38 0-3 0-35 0-38 0z" fill="#fff"/><path d="M16.500 38v6M26 38v8.200M35.500 38v6" stroke="#0f2a20" stroke-width="1.6"/></svg>
+ <div><h1>Smile Summit</h1><p>Show patients where their smile could go.</p></div>
+ <span class="tag">Sample, patients coming soon</span>
+ <div class="row acts"><a class="btn" id="home" href="../">Katahdin Main Menu</a><button class="btn" id="sample" hidden>See the Sample</button><button class="btn go" id="pick">Start New Patient</button><input type="file" id="file" accept="image/*" hidden></div>
+</header>
+<nav class="steps" aria-label="Steps for this patient"><ol id="steps"></ol><p id="whoNow"></p></nav>
+<main>
+ <section aria-label="Smile">
+  <div id="intake" class="intake" hidden>
+   <h2 tabindex="-1" id="inT">New Patient</h2>
+   <label for="pname">Patient Name <span>(optional)</span></label>
+   <div class="nm"><button type="button" class="mic" id="nmic" aria-label="Say the patient's name" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="pname" autocomplete="off" maxlength="60" placeholder="First and last name"></div>
+   <p class="fine" id="nmsg" role="status">The name goes in the saved picture's file name only. It is never sent with the photo.</p>
+   <button class="btn go big" id="add">Add Smile Photo</button>
+   <p class="fine">Take a photo or choose one. You can also drop it here.</p>
+  </div>
+  <div id="view">
+   <div style="position:relative"><div id="stage"></div>
+    <div class="wait" id="wait" hidden role="status"><p>Creating the smile</p><div></div><span id="secs"></span></div></div>
+   <div class="row bar">
+    <div class="seg" id="modes" role="group" aria-label="View"></div>
+    <div class="row"><button class="btn" id="show">Show Patient</button><button class="btn" id="save" hidden>Save Picture</button><button class="btn" id="copy">Copy Summary</button><button class="btn" id="swap" hidden>Change Photo</button></div>
+   </div>
+   <p class="cap" id="cap"></p>
+   <p class="fine" id="who"></p>
+   <p class="fine">Computer illustration for discussion. It does not predict or promise a treatment result.</p>
+   <h2 style="margin-top:22px">Versions</h2>
+   <ul class="strip" id="strip"></ul>
+   <button class="btn" id="again" hidden style="margin-top:12px">Try the Same Changes Again (Makes a New Picture)</button>
+   <div id="past" hidden><h2 style="margin-top:22px">Earlier Patients</h2><p class="fine">Kept until you close this page.</p><div class="row" id="pastL" style="margin-top:8px"></div></div>
+  </div>
+  <div class="frame" id="frame" hidden>
+   <h2>Frame the Smile</h2>
+   <canvas id="cv" width="1536" height="1024" tabindex="0" aria-label="Photo. Drag or use the arrow keys to move it."></canvas>
+   <label for="zoom">Zoom<input type="range" id="zoom" min="1" max="8" step=".01" value="1"></label>
+   <label for="tilt">Level<input type="range" id="tilt" min="-20" max="20" step=".25" value="0"></label>
+   <p class="fine" style="margin-bottom:12px">Drag until the mouth fills the frame. Only this framed area is used. The rest of the photo stays on this device.</p>
+   <div class="row"><button class="btn go" id="use">Use This Frame</button><button class="btn" id="cancel">Cancel</button></div>
+  </div>
+ </section>
+ <aside>
+  <section class="say">
+   <h2>Say It or Type It</h2>
+   <form id="cmd"><button type="button" class="mic" id="mic" aria-label="Speak your changes" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="words" autocomplete="off" aria-label="Changes in your own words" placeholder="Close the gap, brighter shade"><button class="btn">Apply</button></form>
+   <p id="heard" role="status">Try "pull them forward and fill the corners", then "create".</p>
+  </section>
+  <fieldset><legend>Quick Starts</legend><div class="chips" id="presets"></div></fieldset>
+  <fieldset><legend>Changes</legend><div class="chips" id="changes"></div></fieldset>
+  <fieldset><legend>Shade</legend><div class="sh" id="shade"></div><p class="fine" style="margin-top:6px">Shades are approximate on screen.</p></fieldset>
+  <fieldset><legend>Tooth Shape</legend><div class="seg" id="shape"></div></fieldset>
+  <fieldset><legend>Amount of Change</legend><div class="seg" id="amount"></div></fieldset>
+  <fieldset><legend>Teeth</legend><div class="seg" id="arch"></div></fieldset>
+  <div><label for="note" style="font-weight:700;display:block;margin-bottom:8px">Anything Else</label><textarea id="note" maxlength="300" placeholder="Make the lateral incisors a little shorter"></textarea></div>
+  <div class="stick"><button class="btn go big" id="make">Create Smile</button><p id="msg" role="status" hidden></p></div>
+  <p class="fine" id="route">This is a computer-made sample smile. Tap a Quick Start to see each version. Adding your own patients is coming soon.</p>
+ </aside>
+</main>
+<dialog id="big" aria-label="Before and after"><div class="row top"><h2>Your Smile Summit</h2><button class="x" id="shut" aria-label="Close">✕</button></div><div class="hold" id="hold"></div><p>Computer illustration for discussion. Actual results vary.</p></dialog>
+<script src="prompt.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
