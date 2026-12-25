@@ -1661,7 +1661,7 @@ body:has(#dlHeadOut[hidden]) .hm,body:has(#dlHeadOut:not([hidden])) :is(.ld,.rv,
   </div>
   <div class="legal">
    <span>&copy; 2026 Katahdin Dental. All rights reserved.</span>
-   <span>Website version 1.15</span>
+   <span>Website version 1.16</span>
   </div>
   <p class="fine">Katahdin drafts clinical documentation for review by a licensed dentist and does not replace professional judgment. CDT is a registered trademark of the American Dental Association. Katahdin Dental is not affiliated with Baxter State Park.</p>
   <p class="fine">Katahdin is not affiliated with or endorsed by Spear, Kois, Dawson, Pankey, LVI or the Academy of General Dentistry.</p>
@@ -2703,6 +2703,7 @@ const ldSeen=(el,fn)=>{const o=new IntersectionObserver(e=>{if(e.some(x=>x.isInt
 }
 </script>
 <style id="kframeCss">
+.kpanel [hidden],#dlPw[hidden]{display:none!important}
 /* Shared Katahdin frame (Nick, Dec 25 2026): one top bar, one settings wheel and one title band on every page. */
 :root{--kb:66px;--kg:clamp(16px,4vw,56px);--kw:1560px;--fbg:#fff;--fink:#0f1a15;--fsoft:#1c2a24;--fline:#cfdfd6;--ftile:#f3f8f5;--fhov:#e3f3ea}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-kf=light]){--fbg:#10211a;--fink:#eef6f2;--fsoft:#d5e4dc;--fline:#35514a;--ftile:#182d25;--fhov:#23423a}}
