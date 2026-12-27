@@ -26,8 +26,52 @@
 <meta name="theme-color" content="#0f2a20">
 <link rel="apple-touch-icon" href="assets/katahdin-icon.jpg">
 <!-- /share -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--fonts:<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Fraunces';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxCBTeO-U.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxCFTeO-U.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxCBTeO-U.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxCFTeO-U.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2) format('woff2');unicode-range:U+1F00-1FFF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2) format('woff2');unicode-range:U+1F00-1FFF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2) format('woff2');unicode-range:U+1F00-1FFF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2) format('woff2');unicode-range:U+1F00-1FFF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:800;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Inter';font-style:normal;font-weight:800;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-style:normal;font-weight:800;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2) format('woff2');unicode-range:U+1F00-1FFF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:800;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:800;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Inter';font-style:normal;font-weight:800;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:800;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fonts-->
 <style>
 :root{color-scheme:light;
 --bg:light-dark(#ffffff,#0a1712);--ink:light-dark(#0f2a20,#e8f2ec);--soft:light-dark(#1c2a24,#a9bdb2);
@@ -579,6 +623,181 @@ body:has(#dlHeadOut[hidden]) .hm,body:has(#dlHeadOut:not([hidden])) :is(.ld,.rv,
 @media(max-width:600px){body[data-v=top]:has(#dlHeadOut[hidden]) .fb-tab{display:none}}
 </style>
 <style>.ldx-e b,.ldx-e>span,.ldx-m i,.rv-m span,.rv-m em,.rv-k small,#dlArrow.dl-arrow span{color:#040806!important}</style>
+<!--opening-->
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<style>/* First look, a copy made by opening.py. Change the styles further down, never here. */
+.dl-hbtn{/**/background-origin:border-box}
+:root{/**/--ec1:#e3f8ee;/**/--ec2:#2fc484;/**/--ec3:#0e8f63;/**/--ec4:#0b5c40;/**/--cn1:#fff1e2;/**/--cn2:#f7a24f;/**/--cn3:#e07614;/**/--cn4:#d9680d;/**/--sh1:#f1eafa;/**/--sh2:#b89be0;/**/--sh3:#7b4fc0;/**/--sh4:#4b2f7a}
+.mk{/**/flex:none;/**/vertical-align:-4px;/**/margin-right:6px}
+nav a .mk{/**/margin-right:5px;/**/vertical-align:-3px}
+[data-view="voice-charting"] h1,[data-view="voice-charting"] h2{/**/color:#073c2a}
+[data-view="voice-charting"] .btn.go{/**/background:linear-gradient(120deg,var(--ec2),var(--ec3))!important;/**/color:#ffffff;/**/box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
+[data-view="cairn"] h1,[data-view="cairn"] h2{/**/color:#542805}
+[data-view="cairn"] .btn.go{/**/background:linear-gradient(120deg,var(--cn2),var(--cn3))!important;/**/color:#ffffff;/**/box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
+[data-view="ryver"] .btn.go{/**/box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
+.em-alt{/**/font-size:14px;/**/opacity:.9}
+.em-alt a{/**/color:inherit;/**/font-weight:600}
+.em-copy{/**/font:inherit;/**/font-weight:600;/**/color:inherit;/**/background:none;/**/border:0;/**/padding:0;/**/text-decoration:underline;/**/cursor:pointer}
+.em-p{/**/margin-top:6px}
+header nav a{/**/display:inline-flex;/**/align-items:center}
+.nl{/**/display:inline-flex;/**/flex-direction:column;/**/line-height:1.1}
+.nl b{/**/font-weight:700}
+.nl small{/**/font-size:10.5px;/**/font-weight:500;/**/opacity:.75;/**/letter-spacing:.01em;/**/white-space:nowrap}
+[data-view="ryver"] h1,[data-view="ryver"] h2{/**/color:light-dark(#16303d,#d7eefa)!important}
+:root{/**/--sb1:#fdeae5;/**/--sb2:#f0806a;/**/--sb3:#d4523b;/**/--sb4:#9e2f1e}
+[data-view="switchback"] h1,[data-view="switchback"] h2{/**/color:#611d11}
+[data-view="switchback"] .btn.go{/**/background:linear-gradient(120deg,#c4472f,#8f2b1b)!important;/**/color:#ffffff!important;/**/border:2px solid transparent;/**/box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
+header nav a[href="#switchback"][aria-current]{/**/background:#fdeae5}
+header nav a small{/**/opacity:1!important;/**/color:#1c2a24!important}
+[data-view="cairn"] h3,[data-view="cairn"] b{/**/color:#552803!important}
+[data-view="voice-charting"] .btn.go{/**/background:linear-gradient(120deg,#0b7a54,#085c3f)!important}
+[data-view="ryver"] .btn.go{/**/background:linear-gradient(120deg,#1f72a8,#144f7a)!important}
+[data-view="cairn"] .btn.go{/**/background:linear-gradient(120deg,#b35a0c,#8a4006)!important}
+@media (min-width:1341px){header nav{/**/gap:16px!important}
+header nav a{/**/padding:6px 8px!important}}
+@media (min-width:861px) and (max-width:1340px){header .wrap{/**/flex-wrap:wrap!important;/**/row-gap:4px!important}
+header nav{/**/order:3!important;/**/flex:1 0 100%!important;/**/flex-wrap:nowrap!important;/**/justify-content:space-between!important;/**/gap:6px!important;/**/margin:0!important}}
+header nav a .nl{/**/display:flex;/**/flex-direction:column;/**/line-height:1.15}
+header nav a b,header nav a small{/**/white-space:nowrap}
+.dl-hwrap{/**/display:inline-flex;/**/flex-direction:column;/**/align-items:center;/**/gap:2px;/**/flex:none}
+.dl-hout{/**/background:none;/**/border:0;/**/padding:1px 6px;/**/font:500 12.5px/1.2 Inter,sans-serif;/**/color:#1c2a24;/**/cursor:pointer;/**/text-decoration:underline;/**/text-underline-offset:2px}
+.dl-hout:hover{/**/color:#0f2a20}
+.dl-hout:focus-visible{/**/outline:2px solid #f28c28;/**/outline-offset:2px;/**/border-radius:4px}
+.dl-hbtn{/**/white-space:nowrap}
+main p,main li{/**/color:light-dark(#14211b,#e8f2ec)}
+[data-view="voice-charting"] p,[data-view="voice-charting"] li,[data-view="voice-charting"] span,[data-view="voice-charting"] small{/**/color:light-dark(#0f1a15,#eef5f1)}
+[data-view="ryver"] p,[data-view="ryver"] li{/**/color:light-dark(#10232d,#e8f2f7)}
+.btn.go:not([style*="color:#fff"]){/**/color:#050d09!important}
+header .dl-hbtn{/**/color:#050d09!important}
+[data-view="voice-charting"] .btn.go,.btn.go.ec{/**/background:linear-gradient(90deg,#065c3e,#04442d)!important;/**/color:#fff!important}
+[data-view="ryver"] .btn.go{/**/background:linear-gradient(90deg,#134d78,#0c3656)!important;/**/color:#fff!important}
+[data-view="cairn"] .btn.go{/**/background:linear-gradient(90deg,#7e3b05,#5f2c03)!important;/**/color:#fff!important}
+[data-view="switchback"] .btn.go{/**/background:linear-gradient(90deg,#8a2414,#6b1a0e)!important;/**/color:#fff!important}
+#access,#access *{/**/--access-ink:#050d09}
+#access p,#access a:not(.btn),#access button,#access strong,#access span{/**/color:#000!important}
+header .wm span{/**/color:#05452f!important}
+h1 em{/**/color:#086a46!important}
+[data-view="cairn"] h1,[data-view="cairn"] h2{/**/color:#a34804!important}
+.nl small{/**/opacity:1!important}
+:is(*,#_kg#_kg#_kg),:is(*,#_kg#_kg#_kg)::before,:is(*,#_kg#_kg#_kg)::after{/**/background-origin:border-box!important}
+[data-view="smile-summit"] h1,[data-view="smile-summit"] h2{/**/color:#1f1a08}
+[data-view="smile-summit"] .btn.go{/**/background:linear-gradient(90deg,#ffd447,#f2a705)!important;/**/color:#1a1400!important;/**/border:2px solid transparent}
+header nav a[href="#smile-summit"][aria-current]{/**/background:#fff3c4}
+@media (min-width:1341px){header nav{/**/gap:6px!important}
+header nav a{/**/padding:6px 5px!important}}
+.kpanel [hidden]{/**/display:none!important}
+:root{/**/--kb:66px;/**/--kg:clamp(16px,4vw,56px);/**/--kw:1560px;/**/--fbg:#fff;/**/--fink:#0f1a15;/**/--fsoft:#1c2a24;/**/--fline:#cfdfd6;/**/--ftile:#f3f8f5;/**/--fhov:#e3f3ea}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-kf=light]){/**/--fbg:#10211a;/**/--fink:#eef6f2;/**/--fsoft:#d5e4dc;/**/--fline:#35514a;/**/--ftile:#182d25;/**/--fhov:#23423a}}
+:root[data-theme=dark]:not([data-kf=light]){/**/--fbg:#10211a;/**/--fink:#eef6f2;/**/--fsoft:#d5e4dc;/**/--fline:#35514a;/**/--ftile:#182d25;/**/--fhov:#23423a}
+html body.kf{/**/padding-top:var(--kb);/**/padding-left:0}
+html{/**/scroll-padding-top:calc(var(--kb) + 12px)}
+.kbar,.kpanel,.kbar *,.kpanel *{/**/box-sizing:border-box}
+.kbar{/**/position:fixed;/**/inset:0 0 auto 0;/**/margin:0!important;/**/height:var(--kb);/**/z-index:45;/**/display:flex;/**/align-items:center;/**/gap:12px;/**/padding:0 clamp(12px,2.2vw,32px);/**/background:var(--fbg);/**/color:var(--fink);/**/border-bottom:1px solid var(--fline);/**/font:400 15px/1.2 Inter,system-ui,sans-serif}
+.kb-brand{/**/display:flex;/**/align-items:center;/**/gap:10px;/**/color:inherit;/**/text-decoration:none;/**/flex:none}
+.kb-brand img{/**/width:40px;/**/height:40px;/**/border-radius:10px;/**/display:block}
+.kb-brand b{/**/display:block;/**/font-size:20px;/**/font-weight:800;/**/line-height:1;/**/letter-spacing:-.02em}
+.kb-brand small{/**/display:block;/**/font-size:11px;/**/font-weight:600;/**/letter-spacing:.3em;/**/margin-top:3px;/**/color:var(--fsoft)}
+.kb-nav{/**/display:flex;/**/align-items:center;/**/justify-content:center;/**/gap:4px;/**/flex:1 1 auto;/**/min-width:0}
+.kb-nav>:is(a,button){/**/display:inline-flex;/**/align-items:center;/**/gap:6px;/**/flex:none;/**/padding:7px 9px;/**/margin:0;/**/border:0;/**/border-radius:12px;/**/background:none;/**/box-shadow:none;/**/color:var(--fink);/**/font:700 15px/1.15 Inter,system-ui,sans-serif;/**/text-align:left;/**/text-decoration:none;/**/cursor:pointer;/**/min-height:44px}
+.kb-nav svg{/**/width:20px;/**/height:20px;/**/flex:none}
+.kb-nav small{/**/display:block;/**/font-size:10.5px;/**/font-weight:500;/**/color:var(--fsoft);/**/white-space:nowrap}
+.kb-nav b{/**/display:block;/**/font-weight:700;/**/white-space:nowrap}
+.kb-nav>:hover{/**/background:var(--fhov)}
+.kb-nav>[aria-current]{/**/background:var(--ac,#def5ea);/**/color:#0f1a15}
+.kb-nav>[aria-current] small{/**/color:#1c2a24}
+.kb-nav2{/**/display:none}
+.kb-r{/**/display:flex;/**/align-items:center;/**/gap:12px;/**/flex:none;/**/margin-left:auto}
+.kb-who{/**/display:flex;/**/align-items:center;/**/gap:9px;/**/padding:4px 6px;/**/border:0;/**/border-radius:10px;/**/background:none;/**/color:var(--fink);/**/font:inherit;/**/text-align:left;/**/text-decoration:none;/**/cursor:pointer;/**/white-space:nowrap;/**/min-height:44px}
+.kb-who i{/**/width:9px;/**/height:9px;/**/border-radius:50%;/**/background:#2fc484;/**/box-shadow:0 0 0 3px rgba(47,196,132,.25);/**/flex:none}
+.kb-who small{/**/display:block;/**/font-size:11px;/**/font-weight:500;/**/color:var(--fsoft)}
+.kb-who b{/**/display:block;/**/font-size:15px;/**/font-weight:800;/**/margin-top:2px}
+.kb-who.out i,.kb-who.out small{/**/display:none}
+.kb-who.out b{/**/margin:0;/**/text-decoration:underline;/**/text-underline-offset:3px;/**/font-weight:700}
+.kb-wheel{/**/display:inline-flex!important;/**/position:static!important;/**/align-items:center;/**/gap:8px;/**/flex:none;/**/min-height:44px;/**/margin:0;/**/padding:0 16px 0 12px;/**/border:0;/**/border-radius:999px;/**/background:linear-gradient(120deg,#2fc484,#f28c28);/**/background-origin:border-box;/**/color:#050d09;/**/font:700 15px/1 Inter,system-ui,sans-serif;/**/cursor:pointer;/**/box-shadow:0 2px 8px rgba(15,42,32,.18)}
+.kb-wheel svg{/**/width:24px;/**/height:24px;/**/transition:transform .45s}
+.kb-wheel:hover svg,.kb-wheel[aria-expanded=true] svg{/**/transform:rotate(60deg)}
+.kbar :focus-visible,.kpanel :focus-visible,.kb-nav2 :focus-visible{/**/outline:3px solid #7b4fc0;/**/outline-offset:2px}
+.kscrim{/**/display:none;/**/margin:0!important}
+.kpanel{/**/display:none;/**/position:fixed;/**/z-index:10002;/**/top:calc(var(--kb) + 8px);/**/right:clamp(8px,2.2vw,32px);/**/width:min(600px,calc(100vw - 16px));/**/max-height:calc(100dvh - var(--kb) - 20px);/**/overflow-y:auto;/**/overscroll-behavior:contain;/**/margin:0!important;/**/padding:16px 18px 18px;/**/border:1px solid var(--fline);/**/border-radius:20px;/**/background:var(--fbg);/**/color:var(--fink);/**/box-shadow:0 24px 60px rgba(6,20,14,.35);/**/font:400 15px/1.3 Inter,system-ui,sans-serif}
+.kp-top{/**/display:flex;/**/align-items:center;/**/gap:12px;/**/min-height:36px}
+.kp-top h2{/**/margin:0;/**/font:800 19px/1.2 Inter,system-ui,sans-serif;/**/color:var(--fink);/**/letter-spacing:-.01em}
+.kp-x{/**/flex:none;/**/margin-left:auto;/**/width:36px;/**/height:36px;/**/padding:0;/**/border:0;/**/border-radius:50%;/**/background:#6b3fa0;/**/color:#fff;/**/font:700 16px/1 Inter,sans-serif;/**/cursor:pointer;/**/transition:transform .4s}
+.kp-x:hover{/**/transform:rotate(180deg)}
+.kp-g{/**/margin:14px 0 0;/**/padding:0;/**/border:0;/**/display:grid;/**/grid-template-columns:repeat(2,minmax(0,1fr));/**/gap:8px}
+.kp-g>h3{/**/grid-column:1/-1;/**/margin:0;/**/font:700 14px/1.2 Inter,system-ui,sans-serif;/**/color:var(--fsoft)}
+.kpanel :is(.kx-item,.kp-i){/**/all:unset;/**/box-sizing:border-box;/**/cursor:pointer;/**/display:flex;/**/align-items:center;/**/gap:11px;/**/min-height:56px;/**/padding:7px 10px;/**/border:1px solid var(--fline);/**/border-radius:14px;/**/background:var(--ftile);/**/color:var(--fink);/**/transform:none;/**/box-shadow:none}
+.kpanel :is(.kx-item,.kp-i):is(:hover,.on){/**/background:var(--fhov);/**/border-color:#1f8f62;/**/transform:none;/**/box-shadow:none}
+.kpanel :is(.kx-item,.kp-i):focus-visible{/**/outline:3px solid #7b4fc0;/**/outline-offset:2px}
+.kpanel :is(.kx-item,.kp-i)>:is(img,.ck-ico,.kp-ic){/**/flex:none;/**/width:40px;/**/height:40px;/**/border-radius:11px;/**/box-shadow:none;/**/margin:0}
+.kp-ic{/**/display:grid;/**/place-items:center;/**/background:linear-gradient(135deg,#2fc484,#f28c28);/**/color:#0f1a15}
+.kp-ic svg{/**/width:22px;/**/height:22px}
+.kpanel b{/**/display:block;/**/font-size:15px;/**/font-weight:700;/**/line-height:1.2;/**/color:var(--fink)}
+.kpanel :is(.kx-item,.kp-i) small{/**/display:block;/**/margin-top:2px;/**/font-size:13px;/**/line-height:1.25;/**/color:var(--fsoft)}
+.kp-help{/**/grid-template-columns:repeat(3,minmax(0,1fr))}
+.kp-help .kp-i{/**/min-height:44px;/**/justify-content:center;/**/text-align:center}
+.kp-tipline{/**/grid-column:1/-1;/**/margin:0;/**/padding:9px 12px;/**/border-radius:12px;/**/background:var(--fhov);/**/font-size:14px;/**/color:var(--fink)}
+.kp-out{/**/display:flex;/**/align-items:center;/**/gap:10px;/**/margin-top:14px;/**/padding-top:12px;/**/border-top:1px solid var(--fline);/**/font-size:15px}
+.kp-out b{/**/display:inline}
+.kp-out button{/**/margin-left:auto;/**/min-height:40px;/**/padding:0 16px;/**/border:1.5px solid #1f8f62;/**/border-radius:999px;/**/background:var(--fbg);/**/color:var(--fink);/**/font:700 14px/1 Inter,sans-serif;/**/cursor:pointer}
+@media(max-width:1340px){.kb-nav small{/**/display:none}
+.kb-nav{/**/gap:2px}
+.kb-nav>:is(a,button){/**/padding:7px 8px}}
+@media(max-width:1130px){.kbar>.kb-nav{/**/display:none}
+.kb-nav2{/**/display:flex;/**/flex-wrap:nowrap;/**/justify-content:flex-start;/**/gap:4px;/**/margin:0!important;/**/padding:5px clamp(8px,2vw,24px);/**/overflow-x:auto;/**/scrollbar-width:none;/**/background:var(--fbg);/**/border-bottom:1px solid var(--fline)}
+.kb-nav2::-webkit-scrollbar{/**/display:none}}
+@media(max-width:640px){:root{/**/--kb:58px}
+.kbar{/**/gap:8px;/**/padding:0 10px}
+.kb-brand{/**/gap:8px}
+.kb-brand img{/**/width:36px;/**/height:36px}
+.kb-brand b{/**/font-size:17px}
+.kb-brand small{/**/font-size:9px}
+.kb-r{/**/gap:6px}
+.kb-who small{/**/display:none}
+.kb-who b{/**/font-size:14px;/**/margin:0}
+.kb-wheel{/**/padding:0 10px}
+.kb-wheel span{/**/position:absolute;/**/width:1px;/**/height:1px;/**/overflow:hidden;/**/clip-path:inset(50%)}
+.kpanel{/**/padding:14px 12px 16px}
+.kpanel :is(.kx-item,.kp-i){/**/gap:9px;/**/padding:7px 8px}
+.kpanel :is(.kx-item,.kp-i)>:is(img,.ck-ico,.kp-ic){/**/width:34px;/**/height:34px}
+.kpanel b{/**/font-size:14px}
+.kpanel .kp-g:not(.kp-help) :is(.kx-item,.kp-i) small{/**/font-size:12px}}
+@media(prefers-reduced-motion:reduce){.kb-wheel svg,.kp-x{/**/transition:none}}
+.kpanel button.kp-x,.kpanel .kp-x:hover{/**/min-height:36px!important;/**/padding:0!important}
+@media(min-width:1131px){.kb-nav2{/**/display:none!important}}
+html body>header{/**/display:none!important}
+.kb-who small{/**/display:none}
+.kb-who b{/**/margin:0}
+html.kat-known #kbWho{visibility:hidden}html.kat-known :is(.ld,.rv,.mo,.lp-cta){display:none}</style>
+<script>
+// Already logged in on this device: what is only for someone who isn't stays out of sight while the page is still opening (Dec 26 2026).
+// As soon as the page itself knows who it is, it decides, so a login that has ended shows as before.
+(function(){
+  var h = document.documentElement, known = false;
+  try {
+    var L = localStorage, s = L.getItem("katahdin.authOn") === "1" && /\.github\.io$/.test(location.hostname) ? JSON.parse(L.getItem("katahdin.session") || "null") || {} : null;
+    known = s ? !!(s.token && s.exp > Date.now()) : !!L.getItem("katahdin.doctor");
+  } catch (e) {}
+  if (!known) return;
+  function sure(){ var b = document.getElementById("dlHead"); return !b || b.textContent.trim() !== "Doctor Login"; }
+  function check(n){ if (n && !sure()) setTimeout(check, 50, n - 1); else h.classList.remove("kat-known"); }
+  h.classList.add("kat-known");
+  document.addEventListener("DOMContentLoaded", function(){ setTimeout(check, 0, 10); });
+  setTimeout(check, 8000, 0);
+})();
+</script>
+<script>
+// A logged-in doctor is about to open Echo or Ryver: their page is fetched quietly once this one is done, so it opens right away (Dec 26 2026).
+// The pictures of the other sections load then too, instead of together with the first screen. Not when the device is set to save data.
+addEventListener("load", function(){
+  setTimeout(function(){
+    if (navigator.connection && navigator.connection.saveData) return;
+    document.querySelectorAll("img[data-later]").forEach(function(i){ i.loading = "eager"; });
+    try { if (localStorage.getItem("katahdin.doctor")) fetch("katahdin-dental/", { priority: "low" }).then(function(r){ return r.text(); }).catch(function(){}); } catch (e) {}
+  }, 1500);
+});
+</script>
+<!--/opening-->
 </head>
 <body class="kf">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m-ryver" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#e3f3fb"/><path d="M10 30 L20 14 L26 22 L30 17 L38 30Z" fill="#9fd3ec"/>
@@ -1130,10 +1349,10 @@ body:has(#dlHeadOut[hidden]) .hm,body:has(#dlHeadOut:not([hidden])) :is(.ld,.rv,
     <div class="arrows"><button type="button" id="prev" aria-label="Previous picture">&#8592;</button><button type="button" id="next" aria-label="Next picture">&#8594;</button></div>
    </div>
    <div class="reel" id="reel">
-    <figure><img src="assets/staircase.jpg" alt="Cartoon teeth climbing a staircase from paper charts to typing at night, templates, do-it-yourself AI, and Katahdin at the top"><figcaption><b>From paper chart to the summit</b>Paper, late-night typing, templates, DIY AI, then Katahdin: talk, done.</figcaption></figure>
-    <figure><img src="assets/hike-prep.jpg" alt="Hike Preparation setup screen where the doctor customizes the hiking experience with Simple Mode, Cue Card Mode and Lawyer Mode"><figcaption><b>Hike Preparation</b>Gathering the equipment for a successful hike: customize your hiking experience with Simple, Cue Card or Lawyer Mode.</figcaption></figure>
-    <figure><img src="assets/sherpa-case.jpg" alt="Ryver case page with diagnostic and doctor directives"><figcaption><b>Ryver case page</b>Diagnosis first: diagnostic directives in, treatment strategies out.</figcaption></figure>
-    <figure><img src="assets/ryver-deck.jpg" alt="Two consult presentation slides made by Ryver: the patient's problem list, diagnosis first, and three treatment strategies from simplest to most complete with fees"><figcaption><b>Consult presentation</b>Abbreviated sample: a patient-ready slide deck built from the same case, plus a patient-friendly summary for the patient (emailing it automatically is planned).</figcaption></figure>
+    <figure><img data-later loading="lazy" src="assets/staircase.jpg" alt="Cartoon teeth climbing a staircase from paper charts to typing at night, templates, do-it-yourself AI, and Katahdin at the top"><figcaption><b>From paper chart to the summit</b>Paper, late-night typing, templates, DIY AI, then Katahdin: talk, done.</figcaption></figure>
+    <figure><img data-later loading="lazy" src="assets/hike-prep.jpg" alt="Hike Preparation setup screen where the doctor customizes the hiking experience with Simple Mode, Cue Card Mode and Lawyer Mode"><figcaption><b>Hike Preparation</b>Gathering the equipment for a successful hike: customize your hiking experience with Simple, Cue Card or Lawyer Mode.</figcaption></figure>
+    <figure><img data-later loading="lazy" src="assets/sherpa-case.jpg" alt="Ryver case page with diagnostic and doctor directives"><figcaption><b>Ryver case page</b>Diagnosis first: diagnostic directives in, treatment strategies out.</figcaption></figure>
+    <figure><img data-later loading="lazy" src="assets/ryver-deck.jpg" alt="Two consult presentation slides made by Ryver: the patient's problem list, diagnosis first, and three treatment strategies from simplest to most complete with fees"><figcaption><b>Consult presentation</b>Abbreviated sample: a patient-ready slide deck built from the same case, plus a patient-friendly summary for the patient (emailing it automatically is planned).</figcaption></figure>
    </div>
    <p class="note" style="color:#d3e3da">Screens show sample patients only.</p>
   </div>
@@ -1297,7 +1516,7 @@ body:has(#dlHeadOut[hidden]) .hm,body:has(#dlHeadOut:not([hidden])) :is(.ld,.rv,
      <div><b>CDT</b><span>procedure codes suggested with every note</span></div>
     </div>
    </div>
-   <img src="assets/staircase.jpg" alt="Katahdin at the top of the charting staircase">
+   <img data-later loading="lazy" src="assets/staircase.jpg" alt="Katahdin at the top of the charting staircase">
   </div>
  </div>
 
@@ -1313,7 +1532,7 @@ body:has(#dlHeadOut[hidden]) .hm,body:has(#dlHeadOut:not([hidden])) :is(.ld,.rv,
    <h1>Chart Less. Document Better. Practice at a Higher Level... Live More.</h1>
    <p class="lead">Unlike other voice transcription in dentistry, Echo, the voice charting part of Katahdin, guides you through each appointment for maximum medical-legal compliance. When the visit ends, a legal-friendly chart note, customized your way, is waiting for your review. Fewer late nights writing long notes. Less worry about gaps in your documentation. More evenings with your family.</p>
    </div>
-   <img class="big echo-art" src="assets/echo.jpg" alt="A voice rises from a microphone, echoes off Mount Katahdin at dawn and comes back as a finished chart note" width="600" height="380">
+   <img data-later loading="lazy" class="big echo-art" src="assets/echo.jpg" alt="A voice rises from a microphone, echoes off Mount Katahdin at dawn and comes back as a finished chart note" width="600" height="380">
    </div>
   </div>
  </div>
@@ -1339,7 +1558,7 @@ body:has(#dlHeadOut[hidden]) .hm,body:has(#dlHeadOut:not([hidden])) :is(.ld,.rv,
     <h2>One visit, start to finish</h2>
     <ol class="steps"><li><i>1</i><div><b>Hike Preparation</b><span>Before our first hike up Katahdin together, we prepare a few things. The first time you log in, Echo walks you through your settings. You don't have to change any of them: this is your chance to explore the defaults, and everything can be edited later.</span></div></li><li><i>2</i><div><b>Pick the visit and press record</b><span>Choose the appointment type. Hands-free voice commands run the recorder.</span></div></li><li><i>3</i><div><b>The cue card guides compliance</b><span>A live checklist for each visit type covers the clinical and medical-legal record, diagnosis first, then risks and benefits, and materials used.</span><button type="button" class="sg" data-sg="voice"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-13 4 8 3-5 5 10z" fill="#f28c28"/></svg>Dental Sherpa guidance</button></div></li><li><i>4</i><div><b>The note writes itself</b><span>ATEN notes for treatment, SOAP notes for exams, with suggested CDT codes. Audio, transcript and note file themselves in the doctor's own folders.</span></div></li><li><i>5</i><div><b>Review, then paste</b><span>Read and edit the note, then paste it into your practice management software before the next patient sits down.</span></div></li></ol>
    </div>
-   <div><img class="shot" src="assets/hike-prep.jpg" alt="Hike Preparation: customize your hiking experience screen"><p class="note">Sample doctor shown.</p></div>
+   <div><img data-later loading="lazy" class="shot" src="assets/hike-prep.jpg" alt="Hike Preparation: customize your hiking experience screen"><p class="note">Sample doctor shown.</p></div>
   </div>
  </div>
  <div class="band" style="background:var(--panel)">
@@ -1456,7 +1675,7 @@ body:has(#dlHeadOut[hidden]) .hm,body:has(#dlHeadOut:not([hidden])) :is(.ld,.rv,
    <p class="lead">Add a smile photo, say the changes you have in mind, and compare before and after with the patient beside you. It's hard to say yes to a smile you can't picture.</p>
    <div class="cta"><a class="btn go" href="smile-summit/">Try the Sample Smile</a> <a class="btn" href="#ss-how">See How It Works</a></div>
    </div>
-   <figure class="ss-fig"><div class="ss-pic"><img src="assets/smile-before.jpg" alt="Sample smile before" width="900" height="600"><img class="ss-after" src="assets/smile-after.jpg" alt="Sample smile after" width="900" height="600"><i></i><span class="l">Before</span><span class="r">After</span></div>
+   <figure class="ss-fig"><div class="ss-pic"><img data-later loading="lazy" src="assets/smile-before.jpg" alt="Sample smile before" width="900" height="600"><img data-later loading="lazy" class="ss-after" src="assets/smile-after.jpg" alt="Sample smile after" width="900" height="600"><i></i><span class="l">Before</span><span class="r">After</span></div>
     <input type="range" min="0" max="100" value="50" aria-label="Slide between before and after"><figcaption>A computer-made sample smile, not a real person. Slide to compare.</figcaption></figure>
    </div>
   </div>
@@ -1651,7 +1870,7 @@ body:has(#dlHeadOut[hidden]) .hm,body:has(#dlHeadOut:not([hidden])) :is(.ld,.rv,
  <div class="wrap">
   <div class="top">
    <div class="about">
-    <a class="brand" href="#top"><img src="assets/katahdin-icon.jpg" alt=""><span class="wm"><b>Katahdin</b><span>DENTAL</span></span></a>
+    <a class="brand" href="#top"><img data-later loading="lazy" src="assets/katahdin-icon.jpg" alt=""><span class="wm"><b>Katahdin</b><span>DENTAL</span></span></a>
     <p>The Katahdin Dental Efficiency Suite: Ryver, Echo, Dental Sherpa, Smile Summit, Cairn and Switchback. Clinical and business software for dental practices, designed by a dentist and proven chairside.</p>
     <div class="seals"><span>Voice first</span><span>Compliance guided</span><span>Made in Maine</span><span>Diagnosis first</span><span>Built in a working practice</span><span>CDT coded</span></div>
    </div>
@@ -1661,7 +1880,7 @@ body:has(#dlHeadOut[hidden]) .hm,body:has(#dlHeadOut:not([hidden])) :is(.ld,.rv,
   </div>
   <div class="legal">
    <span>&copy; 2026 Katahdin Dental. All rights reserved.</span>
-   <span>Website version 1.16</span>
+   <span>Website version 1.17</span>
   </div>
   <p class="fine">Katahdin drafts clinical documentation for review by a licensed dentist and does not replace professional judgment. CDT is a registered trademark of the American Dental Association. Katahdin Dental is not affiliated with Baxter State Park.</p>
   <p class="fine">Katahdin is not affiliated with or endorsed by Spear, Kois, Dawson, Pankey, LVI or the Academy of General Dentistry.</p>
@@ -2858,5 +3077,28 @@ html body>header{display:none!important}
   paint();
 })();
 </script>
+<script id="katOffline">
+// This page opens without the website too (Nick, Dec 26 2026): sw.js, next to the front page, keeps a copy of it on this device. The website
+// is always asked first, so a new version shows as soon as it is published; the copy is used only when the website doesn't answer.
+(function(){
+  var sw = navigator.serviceWorker, touched = false; if (!sw || !/\.github\.io$/.test(location.hostname)) return;
+  ["pointerdown", "keydown"].forEach(function(n){ addEventListener(n, function(){ touched = true; }, { capture: true, once: true }); });
+  // A newer version arrived just after the copy opened. It shows now only if nobody has touched anything yet, and once in 5 minutes at
+  // most; otherwise the next time.
+  function again(){ try { var t = +sessionStorage.getItem("katNewer") || 0; if (Date.now() - t < 300000) return false; sessionStorage.setItem("katNewer", Date.now()); return true; } catch (e) { return false; } }
+  sw.addEventListener("message", function(e){ if (e.data && e.data.kat === "newer" && !touched && document.visibilityState === "visible" && again()) location.reload(); });
+  function mine(u){ return u.indexOf(location.origin + "/") === 0 ? /\.(jpe?g|png|svg|js|css|woff2?)$/.test(u) && !/\/sw\.js$|\/katahdin-dental\//.test(u) : /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u); }
+  function start(){
+    sw.register("/sw.js", { updateViaCache: "none" }).then(function(){ return sw.ready; }).then(function(r){
+      setTimeout(function(){   // once the pictures further down are there too
+        var files = performance.getEntriesByType("resource").map(function(x){ return x.name; }).filter(mine);
+        if (r.active) r.active.postMessage({ kat: "good", page: location.pathname, mark: document.title, files: files, light: true });
+      }, 5000);
+    }).catch(function(){});
+  }
+  if (document.readyState === "complete") start(); else addEventListener("load", start);
+})();
+</script>
 </body>
 </html>
+<!--katahdin:end-->
